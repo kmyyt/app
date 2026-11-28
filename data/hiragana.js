@@ -591,7 +591,7 @@
         { d: 'M 66 20 L 72 26', tip: '4획: 오른쪽 위에 점을 찍습니다.' }
       ],
       words: [
-        { emoji: '🍐', jp: 'なし', romaji: 'nasi', meaning: '배(과일)' },
+        { emoji: '🍐', jp: 'なし', romaji: 'nashi', meaning: '배(과일)' },
         { emoji: '🫕', jp: 'なべ', romaji: 'nabe', meaning: '전골, 냄비' },
         { emoji: '😢', jp: 'なみだ', romaji: 'namida', meaning: '눈물' }
       ],
@@ -1388,7 +1388,7 @@
         { emoji: '🏢', jp: 'ろうか', romaji: 'rouka', meaning: '복도' },
         { emoji: '🤖', jp: 'ろぼっと', romaji: 'robotto', meaning: '로봇' },
         { emoji: '🚀', jp: 'ろけっと', romaji: 'roketto', meaning: '로켓' },
-        { emoji: '6️⃣, jp: 'ろく', romaji: 'roku', meaning: '육 / 6' },
+        { emoji: '6️⃣, jp: 'ろく', romaji: 'roku', meaning: '육 / '6' },
         { emoji: '👴', jp: 'ろうじん', romaji: 'roujin', meaning: '노인' },
         { emoji: '🔓', jp: 'ろっく', romaji: 'rokku', meaning: '잠금 / 록' },
         { emoji: '🔤', jp: 'ろーまじ', romaji: 'roomaji', meaning: '로마자' }
