@@ -81,6 +81,7 @@
 html,
 body {
   min-height: 100%;
+  overscroll-behavior-y: none;
   font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 14px;
   background-color: var(--bg-page);
