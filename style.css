@@ -81,16 +81,29 @@
 html,
 body {
   min-height: 100%;
-  overscroll-behavior-y: none;
-  font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 14px;
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  line-height: 1.45;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  height: auto;
   overflow-x: hidden;
-  overflow-wrap: break-word;
-  word-break: keep-all;
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-shell {
+  min-height: 100vh;
+  height: auto;
+  overflow: visible;
+}
+
+.main-wrapper {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  height: auto;
+  overflow: visible;
+}
+
+.content-area {
+  overflow: visible;
 }
 
 .jp-font {
@@ -646,7 +659,7 @@ body.hide-hints .hint-mask:hover {
   height: 8px;
   border-radius: 999px;
   background: var(--border);
-  /*overflow: hidden;>> 스크롤*/
+  overflow: hidden;
 }
 
 .progress-bar-fill,
