@@ -4,9 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeCategory = 'hiragana';
   let activeDashUtil = 'favorites';
 
-
-  
-  
   function getAllItems() {
     if (window.ContentDB && typeof window.ContentDB.getAllItems === 'function') {
       return window.ContentDB.getAllItems();
@@ -46,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function applyTheme(theme) {
     const resolved = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', resolved);
+    document.documentElement.style.colorScheme = resolved;
     DB.savePreferences({ theme: resolved });
 
     const desktopBtn = document.getElementById('themeToggleDesktop');
@@ -181,7 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.cat-nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      // 현재 보고 있던 하위 탭(대시보드/학습/퀴즈/문법/작문)을 유지한 채 영역만 독립 전환
       switchCategory(btn.dataset.cat, false);
     });
   });
@@ -334,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="card" style="padding:14px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
               <div>
                 <strong class="jp-font" style="font-size:1.25rem;">${w.jp}</strong>
-                <span style="font-size:0.82rem; color:#dc2626; font-weight:700; margin-left:6px;">오답 ${w.wrongCount || 1}회</span>
+                <span style="font-size:0.82rem; color:var(--danger); font-weight:700; margin-left:6px;">오답 ${w.wrongCount || 1}회</span>
                 <div style="font-size:0.86rem;"><span class="hint-mask">${w.romaji}</span> · <span class="meaning-mask">${w.meaning}</span></div>
               </div>
               <button type="button" class="btn del-wrong-btn" data-id="${w.itemId || w.id}" style="padding:5px 10px;">해제</button>
@@ -480,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
           fb.textContent = `🎉 정확합니다! (${ex.answer} / ${ex.romaji})`;
           renderDashboard();
         } else {
-          fb.style.color = '#dc2626';
+          fb.style.color = 'var(--danger)';
           fb.textContent = `❌ 다시 시도해 보세요. 모범 답안: ${ex.answer} (${ex.romaji})`;
         }
       });
