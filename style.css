@@ -646,7 +646,7 @@ body.hide-hints .hint-mask:hover {
   height: 8px;
   border-radius: 999px;
   background: var(--border);
-  overflow: hidden;
+  /*overflow: hidden;>> 스크롤*/
 }
 
 .progress-bar-fill,
