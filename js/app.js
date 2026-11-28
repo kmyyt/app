@@ -4,26 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeCategory = 'hiragana';
   let activeDashUtil = 'favorites';
 
-  // 모바일 당겨서 새로고침(Pull-to-Refresh) 방지
-let touchStartY = 0;
-
-document.addEventListener('touchstart', e => {
-  if (e.touches.length === 1) {
-    touchStartY = e.touches[0].clientY;
-  }
-}, { passive: true });
-
-document.addEventListener('touchmove', e => {
-  const currentY = e.touches[0].clientY;
-  const isPullingDown = currentY > touchStartY;
-  const isAtTop = (window.scrollY || document.documentElement.scrollTop || 0) <= 0;
-
-  // 가로 스와이프 탭(.kana-swipe-tabs)이나 그리기 캔버스(#traceCanvas)는 제외
-  const insideHorizontalScroll = e.target.closest('.kana-swipe-tabs, .primary-top-tabs');
-  if (isAtTop && isPullingDown && !insideHorizontalScroll) {
-    e.preventDefault();
-  }
-}, { passive: false });
 
   
   
