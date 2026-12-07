@@ -23,12 +23,17 @@
       ],
       words: [
         { emoji: '🌅', jp: 'あさ', romaji: 'asa', meaning: '아침' },
+        { emoji: '🌧️', jp: 'あめ', romaji: 'ame', meaning: '비 / 사탕' },
         { emoji: '🦶', jp: 'あし', romaji: 'ashi', meaning: '발 / 다리' },
-        { emoji: '🍬', jp: 'あめ', romaji: 'ame', meaning: '사탕 / 비' }
+        { emoji: '♨️', jp: 'あつい', romaji: 'atsui', meaning: '덥다 / 뜨겁다' },
+        { emoji: '👋', jp: 'ありがとう', romaji: 'arigatou', meaning: '고마워 / 감사합니다' }
       ],
       examples: [
-        { jp: 'あさが きました。', romaji: 'asa ga kimashita.', meaning: '아침이 왔습니다.' },
-        { jp: 'あめを たべます。', romaji: 'ame o tabemasu.', meaning: '사탕을 먹습니다.' }
+        { jp: 'あさごはんを たべます。', romaji: 'asagohan o tabemasu.', meaning: '아침밥을 먹습니다.' },
+        { jp: 'きょうは あめが ふっています。', romaji: 'kyou wa ame ga futte imasu.', meaning: '오늘은 비가 내리고 있습니다.' },
+        { jp: 'たくさん あるいて あしが いたいです。', romaji: 'takusan aruite ashi ga itai desu.', meaning: '많이 걸어서 다리가 아픕니다.' },
+        { jp: 'おちゃが とても あついです。', romaji: 'ocha ga totemo atsui desu.', meaning: '차가 매우 뜨겁습니다.' },
+        { jp: 'しんせつに してくれて ありがとう。', romaji: 'shinsetsu ni shite kurete arigatou.', meaning: '친절하게 해줘서 고마워.' }
       ]
     },
     {
@@ -50,12 +55,18 @@
         { d: 'M 72 28 C 76 46, 78 64, 74 78', tip: '2획: 오른쪽 획을 위에서 아래로 살짝 휘어 긋습니다.' }
       ],
       words: [
-        { emoji: '🐕', jp: 'いぬ', romaji: 'inu', meaning: '개 / 강아지' },
-        { emoji: '🏠', jp: 'いえ', romaji: 'ie', meaning: '집' }
+        { emoji: '🚶', jp: 'いく', romaji: 'iku', meaning: '가다' },
+        { emoji: '💴', jp: 'いくら', romaji: 'ikura', meaning: '얼마' },
+        { emoji: '🪑', jp: 'いす', romaji: 'isu', meaning: '의자' },
+        { emoji: '🏠', jp: 'いえ', romaji: 'ie', meaning: '집' },
+        { emoji: '🐕', jp: 'いぬ', romaji: 'inu', meaning: '개 / 강아지' }
       ],
       examples: [
-        { jp: 'いぬが います。', romaji: 'inu ga imasu.', meaning: '강아지가 있습니다.' },
-        { jp: 'いえに かえります。', romaji: 'ie ni kaerimasu.', meaning: '집에 돌아갑니다.' }
+        { jp: 'あした とうきょうへ いきます。', romaji: 'ashita toukyou e ikimasu.', meaning: '내일 도쿄에 갑니다.' },
+        { jp: 'これは いくらですか。', romaji: 'kore wa ikura desu ka.', meaning: '이것은 얼마입니까?' },
+        { jp: 'この いすに すわっても いいですか。', romaji: 'kono isu ni suwatte mo ii desu ka.', meaning: '이 의자에 앉아도 될까요?' },
+        { jp: 'いえに かえります。', romaji: 'ie ni kaerimasu.', meaning: '집에 돌아갑니다.' },
+        { jp: 'かわいい いぬが います。', romaji: 'kawaii inu ga imasu.', meaning: '귀여운 강아지가 있습니다.' }
       ]
     },
     {
@@ -78,12 +89,17 @@
       ],
       words: [
         { emoji: '🌊', jp: 'うみ', romaji: 'umi', meaning: '바다' },
-        { emoji: '🐇', jp: 'うさぎ', romaji: 'usagi', meaning: '토끼' },
+        { emoji: '⬆️', jp: 'うえ', romaji: 'ue', meaning: '위' },
+        { emoji: '🍜', jp: 'うどん', romaji: 'udon', meaning: '우동' },
+        { emoji: ' 뒤', jp: 'うしろ', romaji: 'ushiro', meaning: '뒤' },
         { emoji: '🎶', jp: 'うた', romaji: 'uta', meaning: '노래' }
       ],
       examples: [
-        { jp: 'うみが きれいです。', romaji: 'umi ga kirei desu.', meaning: '바다가 예쁩니다.' },
-        { jp: 'うさぎが います。', romaji: 'usagi ga imasu.', meaning: '토끼가 있습니다.' }
+        { jp: 'うみの ちかくの ほてるに とまります。', romaji: 'umi no chikaku no hoteru ni tomarimasu.', meaning: '바다 근처 호텔에 묵습니다.' },
+        { jp: 'つくえの うえに きっぷが あります。', romaji: 'tsukue no ue ni kippu ga arimasu.', meaning: '책상 위에 승차권이 있습니다.' },
+        { jp: 'あたたかい うどんを たべます。', romaji: 'atatakai udon o tabemasu.', meaning: '따뜻한 우동을 먹습니다.' },
+        { jp: 'えきの うしろに ばすていが あります。', romaji: 'eki no ushiro ni basutei ga arimasu.', meaning: '역 뒤편에 버스 정류장이 있습니다.' },
+        { jp: 'にほんの うたを ききます。', romaji: 'nihon no uta o kikimasu.', meaning: '일본 노래를 듣습니다.' }
       ]
     },
     {
@@ -106,12 +122,17 @@
       ],
       words: [
         { emoji: '🚉', jp: 'えき', romaji: 'eki', meaning: '역' },
+        { emoji: '🎬', jp: 'えいが', romaji: 'eiga', meaning: '영화' },
+        { emoji: '✏️', jp: 'えんぴつ', romaji: 'enpitsu', meaning: '연필' },
         { emoji: '🖼️', jp: 'え', romaji: 'e', meaning: '그림' },
-        { emoji: '✏️', jp: 'えんぴつ', romaji: 'enpitsu', meaning: '연필' }
+        { emoji: '💴', jp: 'ひゃくえん', romaji: 'hyakuen', meaning: '100엔' }
       ],
       examples: [
-        { jp: 'えきへ いきます。', romaji: 'eki e ikimasu.', meaning: '역으로 갑니다.' },
-        { jp: 'えを かきます。', romaji: 'e o kakimasu.', meaning: '그림을 그립니다.' }
+        { jp: 'えきまで あるいて ごふんです。', romaji: 'eki made aruite gofun desu.', meaning: '역까지 걸어서 5분입니다.' },
+        { jp: 'しゅうまつに えいがを みます。', romaji: 'shuumatsu ni eiga o mimasu.', meaning: '주말에 영화를 봅니다.' },
+        { jp: 'えんぴつで じを かきます。', romaji: 'enpitsu de ji o kakimasu.', meaning: '연필로 글자를 씁니다.' },
+        { jp: 'びじゅつかんで えを みます。', romaji: 'bijutsukan de e o mimasu.', meaning: '미술관에서 그림을 봅니다.' },
+        { jp: 'この おちゃは ひゃくえんです。', romaji: 'kono ocha wa hyakuen desu.', meaning: '이 차는 100엔입니다.' }
       ]
     },
     {
@@ -134,13 +155,18 @@
         { d: 'M 78 18 L 84 24', tip: '3획: 오른쪽 위에 점을 찍습니다.' }
       ],
       words: [
-        { emoji: '🍵', jp: 'おちゃ', romaji: 'ocha', meaning: '차(녹차 등)' },
-        { emoji: '🌙', jp: 'おおきい', romaji: 'ookii', meaning: '크다' },
-        { emoji: '🌸', jp: 'おはな', romaji: 'ohana', meaning: '꽃(정중 표현)' }
+        { emoji: '🍵', jp: 'おちゃ', romaji: 'ocha', meaning: '차 (녹차 등)' },
+        { emoji: '💰', jp: 'おかね', romaji: 'okane', meaning: '돈' },
+        { emoji: '😋', jp: 'おいしい', romaji: 'oishii', meaning: '맛있다' },
+        { emoji: '🐘', jp: 'おおきい', romaji: 'ookii', meaning: '크다' },
+        { emoji: '🎁', jp: 'おみやげ', romaji: 'omiyage', meaning: '기념품 / 선물' }
       ],
       examples: [
-        { jp: 'おちゃを のみます。', romaji: 'ocha o nomimasu.', meaning: '차를 마십니다.' },
-        { jp: 'おはなが きれいです。', romaji: 'ohana ga kirei desu.', meaning: '꽃이 예쁩니다.' }
+        { jp: 'あたたかい おちゃを のみます。', romaji: 'atatakai ocha o nomimasu.', meaning: '따뜻한 차를 마십니다.' },
+        { jp: 'ぎんこうで おかねを おろします。', romaji: 'ginkou de okane o oroshimasu.', meaning: '은행에서 돈을 인출합니다.' },
+        { jp: 'この らーめんは とても おいしいです。', romaji: 'kono raamen wa totemo oishii desu.', meaning: '이 라멘은 매우 맛있습니다.' },
+        { jp: 'おおきい にもつを あずけます。', romaji: 'ookii nimotsu o azukemasu.', meaning: '큰 짐을 맡깁니다.' },
+        { jp: 'くうこうで おみやげを かいます。', romaji: 'kuukou de omiyage o kaimasu.', meaning: '공항에서 기념품을 삽니다.' }
       ]
     },
 
@@ -165,13 +191,18 @@
         { d: 'M 72 26 L 82 44', tip: '3획: 오른쪽에 짧은 획을 긋습니다.' }
       ],
       words: [
-        { emoji: '🔑', jp: 'かぎ', romaji: 'kagi', meaning: '열쇠' },
+        { emoji: '🛍️', jp: 'かう', romaji: 'kau', meaning: '사다' },
+        { emoji: '👜', jp: 'かばん', romaji: 'kaban', meaning: '가방' },
         { emoji: '🌂', jp: 'かさ', romaji: 'kasa', meaning: '우산' },
-        { emoji: '👦', jp: 'かれ', romaji: 'kare', meaning: '그 / 남자친구' }
+        { emoji: '🔑', jp: 'かぎ', romaji: 'kagi', meaning: '열쇠' },
+        { emoji: '👨‍👩‍👧‍👦', jp: 'かぞく', romaji: 'kazoku', meaning: '가족' }
       ],
       examples: [
-        { jp: 'かさが あります。', romaji: 'kasa ga arimasu.', meaning: '우산이 있습니다.' },
-        { jp: 'かぎを わすれました。', romaji: 'kagi o wasuremashita.', meaning: '열쇠를 잊어버렸습니다.' }
+        { jp: 'こんびにで おべんとうを かいます。', romaji: 'konbini de obentou o kaimasu.', meaning: '편의점에서 도시락을 삽니다.' },
+        { jp: 'かばんの なかに ぱすぽーとが あります。', romaji: 'kaban no naka ni pasupooto ga arimasu.', meaning: '가방 안에 여권이 있습니다.' },
+        { jp: 'あめが ふるので かさを さします。', romaji: 'ame ga furu node kasa o sashimasu.', meaning: '비가 오므로 우산을 씁니다.' },
+        { jp: 'へやの かぎを かえします。', romaji: 'heya no kagi o kaeshimasu.', meaning: '방 열쇠를 반납합니다.' },
+        { jp: 'かぞくと いっしょに りょこうします。', romaji: 'kazoku to issho ni ryokou shimasu.', meaning: '가족과 함께 여행합니다.' }
       ]
     },
     {
@@ -194,13 +225,18 @@
         { d: 'M 52 14 L 56 64 C 38 66, 30 74, 38 82 C 46 88, 64 84, 72 78', tip: '3획: 세로축을 내린 뒤 기타 바디처럼 아래 곡선을 긋습니다.' }
       ],
       words: [
-        { emoji: '🌳', jp: 'き', romaji: 'ki', meaning: '나무' },
-        { emoji: '🚉', jp: 'えき', romaji: 'eki', meaning: '역' },
-        { emoji: '👂', jp: 'きく', romaji: 'kiku', meaning: '듣다 / 묻다' }
+        { emoji: '🎫', jp: 'きっぷ', romaji: 'kippu', meaning: '표 / 승차권' },
+        { emoji: '✨', jp: 'きれい', romaji: 'kirei', meaning: '예쁘다 / 깨끗하다' },
+        { emoji: '👂', jp: 'きく', romaji: 'kiku', meaning: '듣다 / 묻다' },
+        { emoji: '🧥', jp: 'きる', romaji: 'kiru', meaning: '입다' },
+        { emoji: '🌳', jp: 'き', romaji: 'ki', meaning: '나무' }
       ],
       examples: [
-        { jp: 'おおきな きが あります。', romaji: 'ookina ki ga arimasu.', meaning: '큰 나무가 있습니다.' },
-        { jp: 'おんがくを ききます。', romaji: 'ongaku o kikimasu.', meaning: '음악을 듣습니다.' }
+        { jp: 'しんかんせんの きっぷを かいます。', romaji: 'shinkansen no kippu o kaimasu.', meaning: '신칸센 승차권을 삽니다.' },
+        { jp: 'ふじさんが とても きれいです。', romaji: 'fujisan ga totemo kirei desu.', meaning: '후지산이 매우 예쁩니다.' },
+        { jp: 'えきいんに みちを ききます。', romaji: 'ekiin ni michi o kikimasu.', meaning: '역무원에게 길을 묻습니다.' },
+        { jp: 'さむいので こーとを きます。', romaji: 'samui node kooto o kimasu.', meaning: '추워서 코트를 입습니다.' },
+        { jp: 'こうえんに おおきな きが あります。', romaji: 'kouen ni ookina ki ga arimasu.', meaning: '공원에 큰 나무가 있습니다.' }
       ]
     },
     {
@@ -221,14 +257,18 @@
         { d: 'M 66 22 L 32 50 L 68 80', tip: '1획: 왼쪽으로 꺾였다가 오른쪽 아래로 뻗는 한 획으로 씁니다.' }
       ],
       words: [
+        { emoji: '✈️', jp: 'くうこう', romaji: 'kuukou', meaning: '공항' },
+        { emoji: '🚗', jp: 'くるま', romaji: 'kuruma', meaning: '자동차' },
         { emoji: '👟', jp: 'くつ', romaji: 'kutsu', meaning: '신발' },
-        { emoji: '☁️', jp: 'くも', romaji: 'kumo', meaning: '구름 / 거미' },
-        { emoji: '🐻', jp: 'くま', romaji: 'kuma', meaning: '곰' },
-		{ emoji: '🧦', jp: 'くつした', romaji: 'kutsushita', meaning: '양말' }
+        { emoji: '💊', jp: 'くすり', romaji: 'kusuri', meaning: '약' },
+        { emoji: '🌏', jp: 'くに', romaji: 'kuni', meaning: '나라' }
       ],
       examples: [
-        { jp: 'あたらしい くつを かいます。', romaji: 'atarashii kutsu o kaimasu.', meaning: '새 신발을 삽니다.' },
-        { jp: 'しろい くもが うかんでいます。', romaji: 'shiroi kumo ga ukande imasu.', meaning: '하얀 구름이 떠 있습니다.' }
+        { jp: 'ばすで くうこうへ いきます。', romaji: 'basu de kuukou e ikimasu.', meaning: '버스로 공항에 갑니다.' },
+        { jp: 'くるまを かります。', romaji: 'kuruma o karimasu.', meaning: '차를 빌립니다(렌터카).' },
+        { jp: 'げんかんで くつを ぬぎます。', romaji: 'genkan de kutsu o nugimasu.', meaning: '현관에서 신발을 벗습니다.' },
+        { jp: 'やっきょくで くすりを かいます。', romaji: 'yakkyoku de kusuri o kaimasu.', meaning: '약국에서 약을 삽니다.' },
+        { jp: 'わたしの くには かんこくです。', romaji: 'watashi no kuni wa kankoku desu.', meaning: '제 나라는 한국입니다.' }
       ]
     },
     {
@@ -252,11 +292,17 @@
       ],
       words: [
         { emoji: '🍰', jp: 'けーき', romaji: 'keeki', meaning: '케이크' },
-        { emoji: '⏰', jp: 'とけい', romaji: 'tokei', meaning: '시계' }
+        { emoji: '⏰', jp: 'とけい', romaji: 'tokei', meaning: '시계' },
+        { emoji: '📱', jp: 'けいたい', romaji: 'keitai', meaning: '휴대폰' },
+        { emoji: '🏞️', jp: 'けしき', romaji: 'keshiki', meaning: '경치 / 풍경' },
+        { emoji: '🌅', jp: 'けさ', romaji: 'kesa', meaning: '오늘 아침' }
       ],
       examples: [
-        { jp: 'けーきを たべます。', romaji: 'keeki o tabemasu.', meaning: '케이크를 먹습니다.' },
-        { jp: 'とけいを みます。', romaji: 'tokei o mimasu.', meaning: '시계를 봅니다.' }
+        { jp: 'かふぇで けーきを たべます。', romaji: 'kafe de keeki o tabemasu.', meaning: '카페에서 케이크를 먹습니다.' },
+        { jp: 'とけいを みて じかんを かくにんします。', romaji: 'tokei o mite jikan o kakunin shimasu.', meaning: '시계를 보고 시간을 확인합니다.' },
+        { jp: 'けいたいで しゃしんを とります。', romaji: 'keitai de shashin o torimasu.', meaning: '휴대폰으로 사진을 찍습니다.' },
+        { jp: 'やまの うえから けしきを みます。', romaji: 'yama no ue kara keshiki o mimasu.', meaning: '산 위에서 경치를 봅니다.' },
+        { jp: 'けさ はやく おきました。', romaji: 'kesa hayaku okimashita.', meaning: '오늘 아침 일찍 일어났습니다.' }
       ]
     },
     {
@@ -278,13 +324,18 @@
         { d: 'M 28 62 C 28 76, 48 78, 72 72', tip: '2획: 코끼리 배처럼 아래쪽을 둥글게 긋습니다.' }
       ],
       words: [
+        { emoji: '📍', jp: 'ここ', romaji: 'koko', meaning: '여기' },
+        { emoji: '☕', jp: 'こーひー', romaji: 'koohii', meaning: '커피' },
+        { emoji: '🏪', jp: 'こんびに', romaji: 'konbini', meaning: '편의점' },
         { emoji: '👶', jp: 'こども', romaji: 'kodomo', meaning: '어린이 / 아이' },
-        { emoji: '❤️', jp: 'こころ', romaji: 'kokoro', meaning: '마음' },
-        { emoji: '🗣️', jp: 'こえ', romaji: 'koe', meaning: '목소리' }
+        { emoji: '🗣️', jp: 'ことば', romaji: 'kotoba', meaning: '말 / 단어' }
       ],
       examples: [
-        { jp: 'こどもが あそんでいます。', romaji: 'kodomo ga asonde imasu.', meaning: '아이가 놀고 있습니다.' },
-        { jp: 'げんきな こえですね。', romaji: 'genki na koe desu ne.', meaning: '활기찬 목소리네요.' }
+        { jp: 'ここは とうきょうえきです。', romaji: 'koko wa toukyoueki desu.', meaning: '여기는 도쿄역입니다.' },
+        { jp: 'あさ こーひーを のみます。', romaji: 'asa koohii o nomimasu.', meaning: '아침에 커피를 마십니다.' },
+        { jp: 'こんびにで みずを かいます。', romaji: 'konbini de mizu o kaimasu.', meaning: '편의점에서 물을 삽니다.' },
+        { jp: 'こどもが こうえんで あそんでいます。', romaji: 'kodomo ga kouen de asonde imasu.', meaning: '아이가 공원에서 놀고 있습니다.' },
+        { jp: 'にほんごの ことばを おぼえます。', romaji: 'nihongo no kotoba o oboemasu.', meaning: '일본어 단어를 외웁니다.' }
       ]
     },
 
@@ -311,11 +362,16 @@
       words: [
         { emoji: '🐟', jp: 'さかな', romaji: 'sakana', meaning: '생선 / 물고기' },
         { emoji: '🌸', jp: 'さくら', romaji: 'sakura', meaning: '벚꽃' },
-        { emoji: '🌅', jp: 'あさ', romaji: 'asa', meaning: '아침' }
+        { emoji: '🥶', jp: 'さむい', romaji: 'samui', meaning: '춥다' },
+        { emoji: '🚶', jp: 'さんぽ', romaji: 'sanpo', meaning: '산책' },
+        { emoji: '🍶', jp: 'おさけ', romaji: 'osake', meaning: '술 / 사케' }
       ],
       examples: [
-        { jp: 'さかなを やきます。', romaji: 'sakana o yakimasu.', meaning: '생선을 굽습니다.' },
-        { jp: 'さくらが さきました。', romaji: 'sakura ga sakimashita.', meaning: '벚꽃이 피었습니다.' }
+        { jp: 'しんせんな さかなを たべます。', romaji: 'shinsen na sakana o tabemasu.', meaning: '신선한 생선을 먹습니다.' },
+        { jp: 'はるに さくらが さきます。', romaji: 'haru ni sakura ga sakimasu.', meaning: '봄에 벚꽃이 핍니다.' },
+        { jp: 'ふゆの よるは とても さむいです。', romaji: 'fuyu no yoru wa totemo samui desu.', meaning: '겨울밤은 매우 춥습니다.' },
+        { jp: 'まちを ゆっくり さんぽします。', romaji: 'machi o yukkuri sanpo shimasu.', meaning: '거리를 천천히 산책합니다.' },
+        { jp: 'にほんの おさけを のみます。', romaji: 'nihon no osake o nomimasu.', meaning: '일본 술을 마십니다.' }
       ]
     },
     {
@@ -336,12 +392,18 @@
         { d: 'M 38 18 C 34 44, 34 72, 48 80 C 60 86, 74 76, 78 64', tip: '1획: 낚시바늘처럼 위에서 아래로 내려와 오른쪽으로 휘어 올립니다.' }
       ],
       words: [
+        { emoji: '🚄', jp: 'しんかんせん', romaji: 'shinkansen', meaning: '신칸센 (고속열차)' },
         { emoji: '🤍', jp: 'しろい', romaji: 'shiroi', meaning: '하얗다' },
-        { emoji: '📖', jp: 'じしょ', romaji: 'jisho', meaning: '사전' }
+        { emoji: '🧂', jp: 'しお', romaji: 'shio', meaning: '소금' },
+        { emoji: '👇', jp: 'した', romaji: 'shita', meaning: '아래' },
+        { emoji: '💼', jp: 'しごと', romaji: 'shigoto', meaning: '일 / 직업' }
       ],
       examples: [
-        { jp: 'ちずを みます。', romaji: 'chizu o mimasu.', meaning: '지도를 봅니다.' },
-        { jp: 'しろい ねこが います。', romaji: 'shiroi neko ga imasu.', meaning: '하얀 고양이가 있습니다.' }
+        { jp: 'しんかんせんで おおさかへ いきます。', romaji: 'shinkansen de oosaka e ikimasu.', meaning: '신칸센으로 오사카에 갑니다.' },
+        { jp: 'しろい しゃつを かいます。', romaji: 'shiroi shatsu o kaimasu.', meaning: '하얀 셔츠를 삽니다.' },
+        { jp: 'しおらーめんを ちゅうもんします。', romaji: 'shioraamen o chuumon shimasu.', meaning: '시오(소금) 라멘을 주문합니다.' },
+        { jp: 'てーぶるの したに かばんが あります。', romaji: 'teeburu no shita ni kaban ga arimasu.', meaning: '테이블 아래에 가방이 있습니다.' },
+        { jp: 'まいにち しごとが いそがしいです。', romaji: 'mainichi shigoto ga isogashii desu.', meaning: '매일 일이 바쁩니다.' }
       ]
     },
     {
@@ -363,13 +425,18 @@
         { d: 'M 56 16 L 56 56 C 56 68, 42 70, 42 58 C 42 46, 62 46, 62 64 C 62 78, 48 86, 36 88', tip: '2획: 세로로 내려와 스프링 고리를 감고 아래로 뻗습니다.' }
       ],
       words: [
-        { emoji: '🍉', jp: 'すいか', romaji: 'suika', meaning: '수박' },
         { emoji: '🍣', jp: 'すし', romaji: 'sushi', meaning: '초밥' },
-        { emoji: '🎼', jp: 'すき', romaji: 'suki', meaning: '좋아함' }
+        { emoji: '❤️', jp: 'すき', romaji: 'suki', meaning: '좋아함' },
+        { emoji: '🙋', jp: 'すみません', romaji: 'sumimasen', meaning: '실례합니다 / 저기요 / 죄송합니다' },
+        { emoji: '🪑', jp: 'すわる', romaji: 'suwaru', meaning: '앉다' },
+        { emoji: '🤏', jp: 'すこし', romaji: 'sukoshi', meaning: '조금' }
       ],
       examples: [
-        { jp: 'すいかを たべます。', romaji: 'suika o tabemasu.', meaning: '수박을 먹습니다.' },
-        { jp: 'すしが すきです。', romaji: 'sushi ga suki desu.', meaning: '초밥을 좋아합니다.' }
+        { jp: 'おすしを たべに いきます。', romaji: 'osushi o tabe ni ikimasu.', meaning: '초밥을 먹으러 갑니다.' },
+        { jp: 'にほんの りょこうが すきです。', romaji: 'nihon no ryokou ga suki desu.', meaning: '일본 여행을 좋아합니다.' },
+        { jp: 'すみません、えきは どこですか。', romaji: 'sumimasen, eki wa doko desu ka.', meaning: '저기요, 역은 어디입니까?' },
+        { jp: 'まどがわの せきに すわります。', romaji: 'madogawa no seki ni suwarimasu.', meaning: '창가 자리에 앉습니다.' },
+        { jp: 'にほんごが すこし はなせます。', romaji: 'nihongo ga sukoshi hanasemasu.', meaning: '일본어를 조금 말할 수 있습니다.' }
       ]
     },
     {
@@ -392,13 +459,18 @@
         { d: 'M 62 18 L 62 56', tip: '3획: 오른쪽 세로획을 위에서 아래로 긋습니다.' }
       ],
       words: [
-        { emoji: '🌍', jp: 'せかい', romaji: 'sekai', meaning: '세계' },
         { emoji: '👩‍🏫', jp: 'せんせい', romaji: 'sensei', meaning: '선생님' },
-        { emoji: '신체 등', jp: 'せなか', romaji: 'senaka', meaning: '등' }
+        { emoji: '🌍', jp: 'せかい', romaji: 'sekai', meaning: '세계' },
+        { emoji: '💺', jp: 'せき', romaji: 'seki', meaning: '자리 / 좌석' },
+        { emoji: '📏', jp: 'せまい', romaji: 'semai', meaning: '좁다' },
+        { emoji: '🧼', jp: 'せっけん', romaji: 'sekken', meaning: '비누' }
       ],
       examples: [
-        { jp: 'せんせいに あいます。', romaji: 'sensei ni aimasu.', meaning: '선생님을 만납니다.' },
-        { jp: 'せかいを りょこうします。', romaji: 'sekai o ryokou shimasu.', meaning: '세계를 여행합니다.' }
+        { jp: 'せんせいに しつもんします。', romaji: 'sensei ni shitsumon shimasu.', meaning: '선생님께 질문합니다.' },
+        { jp: 'せかいじゅうから かんこうきゃくが きます。', romaji: 'sekaijuu kara kankoukyaku ga kimasu.', meaning: '전 세계에서 관광객이 옵니다.' },
+        { jp: 'この せきは あいていますか。', romaji: 'kono seki wa aite imasu ka.', meaning: '이 자리는 비어 있습니까?' },
+        { jp: 'みちが せまいので きを つけます。', romaji: 'michi ga semai node ki o tsukemasu.', meaning: '길이 좁으니 조심합니다.' },
+        { jp: 'せっけんで てを あらいます。', romaji: 'sekken de te o araimasu.', meaning: '비누로 손을 씻습니다.' }
       ]
     },
     {
@@ -420,11 +492,17 @@
       ],
       words: [
         { emoji: '🌌', jp: 'そら', romaji: 'sora', meaning: '하늘' },
-        { emoji: '外', jp: 'そと', romaji: 'soto', meaning: '밖' }
+        { emoji: '🚪', jp: 'そと', romaji: 'soto', meaning: '밖' },
+        { emoji: '👉', jp: 'そこ', romaji: 'soko', meaning: '거기' },
+        { emoji: '🍜', jp: 'そば', romaji: 'soba', meaning: '메밀국수 / 곁' },
+        { emoji: '🧹', jp: 'そうじ', romaji: 'souji', meaning: '청소' }
       ],
       examples: [
-        { jp: 'そらが あおいです。', romaji: 'sora ga aoi desu.', meaning: '하늘이 파랗습니다.' },
-        { jp: 'そとに でます。', romaji: 'soto ni demasu.', meaning: '밖에 나갑니다.' }
+        { jp: 'きょうは そらが あおいです。', romaji: 'kyou wa sora ga aoi desu.', meaning: '오늘은 하늘이 파랗습니다.' },
+        { jp: 'そとは あめが ふっています。', romaji: 'soto wa ame ga futte imasu.', meaning: '밖은 비가 내리고 있습니다.' },
+        { jp: 'えきは すぐ そこです。', romaji: 'eki wa sugu soko desu.', meaning: '역은 바로 거기입니다.' },
+        { jp: 'おひるに そばを たべます。', romaji: 'ohiru ni soba o tabemasu.', meaning: '점심에 메밀국수를 먹습니다.' },
+        { jp: 'ほてるの へやを そうじします。', romaji: 'hoteru no heya o souji shimasu.', meaning: '호텔 방을 청소합니다.' }
       ]
     },
 
@@ -450,13 +528,18 @@
         { d: 'M 48 64 C 54 76, 68 80, 78 76', tip: '4획: 오른쪽 아래 곡선을 부드럽게 이어 씁니다.' }
       ],
       words: [
-        { emoji: '🥚', jp: 'たまご', romaji: 'tamago', meaning: '달걀 / 계란' },
-        { emoji: '🎋', jp: 'たけ', romaji: 'take', meaning: '대나무' },
-        { emoji: '👣', jp: 'たび', romaji: 'tabi', meaning: '여행' }
+        { emoji: '🍽️', jp: 'たべる', romaji: 'taberu', meaning: '먹다' },
+        { emoji: '🗼', jp: 'たかい', romaji: 'takai', meaning: '높다 / 비싸다' },
+        { emoji: '😆', jp: 'たのしい', romaji: 'tanoshii', meaning: '즐겁다' },
+        { emoji: '🚕', jp: 'たくしー', romaji: 'takushii', meaning: '택시' },
+        { emoji: '🥚', jp: 'たまご', romaji: 'tamago', meaning: '달걀 / 계란' }
       ],
       examples: [
-        { jp: 'たまごを たべます。', romaji: 'tamago o tabemasu.', meaning: '달걀을 먹습니다.' },
-        { jp: 'たのしい たびでした。', romaji: 'tanoshii tabi deshita.', meaning: '즐거운 여행이었습니다.' }
+        { jp: 'おいしい りょうりを たべます。', romaji: 'oishii ryouri o tabemasu.', meaning: '맛있는 요리를 먹습니다.' },
+        { jp: 'とうきょうたわーは とても たかいです。', romaji: 'toukyoutawaa wa totemo takai desu.', meaning: '도쿄타워는 매우 높습니다.' },
+        { jp: 'にほんの りょこうは たのしいです。', romaji: 'nihon no ryokou wa tanoshii desu.', meaning: '일본 여행은 즐겁습니다.' },
+        { jp: 'えきから たくしーに のります。', romaji: 'eki kara takushii ni norimasu.', meaning: '역에서 택시를 탑니다.' },
+        { jp: 'あさごはんに たまごを たべます。', romaji: 'asagohan ni tamago o tabemasu.', meaning: '아침밥으로 달걀을 먹습니다.' }
       ]
     },
     {
@@ -478,13 +561,18 @@
         { d: 'M 48 14 L 44 48 C 58 42, 74 46, 74 64 C 74 78, 56 84, 38 78', tip: '2획: 세로로 내려온 뒤 치타 곡선처럼 감아 씁니다.' }
       ],
       words: [
-        { emoji: '🥛', jp: 'ちち', romaji: 'chichi', meaning: '아버지 / 젖' },
         { emoji: '🗺️', jp: 'ちず', romaji: 'chizu', meaning: '지도' },
-        { emoji: '⚡', jp: 'ちから', romaji: 'chikara', meaning: '힘' }
+        { emoji: '🚇', jp: 'ちかてつ', romaji: 'chikatetsu', meaning: '지하철' },
+        { emoji: '📍', jp: 'ちかい', romaji: 'chikai', meaning: '가깝다' },
+        { emoji: '🐭', jp: 'ちいさい', romaji: 'chiisai', meaning: '작다' },
+        { emoji: '👨', jp: 'ちち', romaji: 'chichi', meaning: '아버지' }
       ],
       examples: [
-        { jp: 'ちちが かえりました。', romaji: 'chichi ga kaerimashita.', meaning: '아버지가 돌아오셨습니다.' },
-        { jp: 'ちからが つきます。', romaji: 'chikara ga tsukimasu.', meaning: '힘이 생깁니다.' }
+        { jp: 'ちずを みて ほてるを さがします。', romaji: 'chizu o mite hoteru o sagashimasu.', meaning: '지도를 보고 호텔을 찾습니다.' },
+        { jp: 'ちかてつに のって しんじゅくへ いきます。', romaji: 'chikatetsu ni notte shinjuku e ikimasu.', meaning: '지하철을 타고 신주쿠에 갑니다.' },
+        { jp: 'ほてるは えきから ちかいです。', romaji: 'hoteru wa eki kara chikai desu.', meaning: '호텔은 역에서 가깝습니다.' },
+        { jp: 'ちいさい おみやげを いくつか かいます。', romaji: 'chiisai omiyage o ikutsuka kaimasu.', meaning: '작은 기념품을 몇 개 삽니다.' },
+        { jp: 'ちちは かいしゃいんです。', romaji: 'chichi wa kaishain desu.', meaning: '아버지는 회사원입니다.' }
       ]
     },
     {
@@ -505,13 +593,18 @@
         { d: 'M 24 38 C 46 28, 76 32, 74 56 C 72 72, 54 80, 38 84', tip: '1획: 부추 앞부분 곡선처럼 부드럽게 휘어 감아 내립니다.' }
       ],
       words: [
+        { emoji: '🧊', jp: 'つめたい', romaji: 'tsumetai', meaning: '차갑다' },
+        { emoji: '😫', jp: 'つかれる', romaji: 'tsukareru', meaning: '피곤하다' },
+        { emoji: '➡️', jp: 'つぎ', romaji: 'tsugi', meaning: '다음' },
         { emoji: '🌙', jp: 'つき', romaji: 'tsuki', meaning: '달' },
-        { emoji: '💅', jp: 'つめ', romaji: 'tsume', meaning: '손톱' },
-        { emoji: '🧊', jp: 'つめたい', romaji: 'tsumetai', meaning: '차갑다' }
+        { emoji: '📱', jp: 'つかう', romaji: 'tsukau', meaning: '사용하다 / 쓰다' }
       ],
       examples: [
-        { jp: 'つきが きれいです。', romaji: 'tsuki ga kirei desu.', meaning: '달이 예쁩니다.' },
-        { jp: 'みずが つめたいです。', romaji: 'mizu ga tsumetai desu.', meaning: '물이 차갑습니다.' }
+        { jp: 'つめたい おちゃを ください。', romaji: 'tsumetai ocha o kudasai.', meaning: '차가운 녹차 주세요.' },
+        { jp: 'きょうは すこし つかれました。', romaji: 'kyou wa sukoshi tsukaremashita.', meaning: '오늘은 조금 피곤합니다.' },
+        { jp: 'つぎの えきで おります。', romaji: 'tsugi no eki de orimasu.', meaning: '다음 역에서 내립니다.' },
+        { jp: 'よぞらに きれいな つきが でています。', romaji: 'yozora ni kirei na tsuki ga dete imasu.', meaning: '밤하늘에 예쁜 달이 떠 있습니다.' },
+        { jp: 'ここで くれじっとかーどを つかえますか。', romaji: 'koko de kurejittokaado o tsukaemasu ka.', meaning: '여기서 신용카드를 사용할 수 있습니까?' }
       ]
     },
     {
@@ -532,13 +625,18 @@
         { d: 'M 24 28 C 46 24, 66 22, 76 22 C 56 34, 42 52, 44 68 C 46 80, 60 82, 72 78', tip: '1획: 테이프가 풀리듯 가로로 뻗은 뒤 아래 곡선으로 이어 씁니다.' }
       ],
       words: [
+        { emoji: '🌤️', jp: 'てんき', romaji: 'tenki', meaning: '날씨' },
         { emoji: '✋', jp: 'て', romaji: 'te', meaning: '손' },
+        { emoji: '🍽️', jp: 'てーぶる', romaji: 'teeburu', meaning: '테이블 / 식탁' },
         { emoji: '✉️', jp: 'てがみ', romaji: 'tegami', meaning: '편지' },
-        { emoji: '🌤️', jp: 'てんき', romaji: 'tenki', meaning: '날씨' }
+        { emoji: '🤝', jp: 'てつだう', romaji: 'tetsudau', meaning: '돕다' }
       ],
       examples: [
-        { jp: 'てを あらいます。', romaji: 'te o araimasu.', meaning: '손을 씻습니다.' },
-        { jp: 'てがみを かきます。', romaji: 'tegami o kakimasu.', meaning: '편지를 씁니다.' }
+        { jp: 'あしたは いい てんきに なるでしょう。', romaji: 'ashita wa ii tenki ni naru deshou.', meaning: '내일은 좋은 날씨가 되겠지요.' },
+        { jp: 'ごはんの まえに てを あらいます。', romaji: 'gohan no mae ni te o araimasu.', meaning: '식사 전에 손을 씻습니다.' },
+        { jp: 'まどがわの てーぶるに あんないします。', romaji: 'madogawa no teeburu ni annai shimasu.', meaning: '창가 테이블로 안내합니다.' },
+        { jp: 'ともだちに てがみを かきます。', romaji: 'tomodachi ni tegami o kakimasu.', meaning: '친구에게 편지를 씁니다.' },
+        { jp: 'にもつを もつのを てつだいます。', romaji: 'nimotsu o motsu no o tetsudaimasu.', meaning: '짐 드는 것을 도와줍니다.' }
       ]
     },
     {
@@ -559,13 +657,18 @@
         { d: 'M 42 18 L 42 54 C 58 46, 74 52, 74 66 C 74 78, 54 84, 36 76 C 26 70, 28 56, 42 52', tip: '1획: 세로획을 내린 뒤 토끼 귀 곡선을 감아 씁니다.' }
       ],
       words: [
-        { emoji: '🐦', jp: 'とり', romaji: 'tori', meaning: '새' },
+        { emoji: '🚻', jp: 'といれ', romaji: 'toire', meaning: '화장실' },
+        { emoji: '🧑‍🤝‍🧑', jp: 'ともだち', romaji: 'tomodachi', meaning: '친구' },
+        { emoji: '🏨', jp: 'とまる', romaji: 'tomaru', meaning: '묵다 / 숙박하다 / 멈추다' },
         { emoji: '⏰', jp: 'とけい', romaji: 'tokei', meaning: '시계' },
-        { emoji: '🧑‍🤝‍🧑', jp: 'ともだち', romaji: 'tomodachi', meaning: '친구' }
+        { emoji: '🐦', jp: 'とり', romaji: 'tori', meaning: '새' }
       ],
       examples: [
-        { jp: 'ともだちと あそびます。', romaji: 'tomodachi to asobimasu.', meaning: '친구와 놉니다.' },
-        { jp: 'とりが とんでいます。', romaji: 'tori ga tonde imasu.', meaning: '새가 날고 있습니다.' }
+        { jp: 'すみません、といれは どこですか。', romaji: 'sumimasen, toire wa doko desu ka.', meaning: '실례합니다, 화장실은 어디입니까?' },
+        { jp: 'ともだちと いっしょに かいものを します。', romaji: 'tomodachi to issho ni kaimono o shimasu.', meaning: '친구와 함께 쇼핑을 합니다.' },
+        { jp: 'えきの まえの ほてるに とまります。', romaji: 'eki no mae no hoteru ni tomarimasu.', meaning: '역 앞 호텔에 묵습니다.' },
+        { jp: 'とけいの まえで まちあわせをします。', romaji: 'tokei no mae de machiawase o shimasu.', meaning: '시계 앞에서 만나기로 합니다.' },
+        { jp: 'こうえんに とりが たくさん います。', romaji: 'kouen ni tori ga takusan imasu.', meaning: '공원에 새가 많이 있습니다.' }
       ]
     },
 
@@ -591,16 +694,18 @@
         { d: 'M 66 20 L 72 26', tip: '4획: 오른쪽 위에 점을 찍습니다.' }
       ],
       words: [
-        { emoji: '🍐', jp: 'なし', romaji: 'nashi', meaning: '배(과일)' },
-        { emoji: '🫕', jp: 'なべ', romaji: 'nabe', meaning: '전골, 냄비' },
-        { emoji: '😢', jp: 'なみだ', romaji: 'namida', meaning: '눈물' }
+        { emoji: '🏷️', jp: 'なまえ', romaji: 'namae', meaning: '이름' },
+        { emoji: '📦', jp: 'なか', romaji: 'naka', meaning: '안 / 속' },
+        { emoji: '☀️', jp: 'なつ', romaji: 'natsu', meaning: '여름' },
+        { emoji: '🍲', jp: 'なべ', romaji: 'nabe', meaning: '전골 / 냄비' },
+        { emoji: '📏', jp: 'ながい', romaji: 'nagai', meaning: '길다' }
       ],
       examples: [
-        { jp: 'なつやすみが すきです。', romaji: 'natsuyasumi ga suki desu.', meaning: '여름방학을 좋아합니다.' },
-        { jp: 'なまえを かきます。', romaji: 'namae o kakimasu.', meaning: '이름을 씁니다.' },
-		{ jp: 'なしを たべます。', romaji: 'nashi o tabemasu.', meaning: '배를 먹습니다.' },
-        { jp: 'なべを つくります。', romaji: 'nabe o tsukurimasu.', meaning: '나베를 만듭니다.' },
-        { jp: 'なみだが でます。', romaji: 'namida ga demasu.', meaning: '눈물이 납니다.' }
+        { jp: 'ここに おなまえを かいて ください。', romaji: 'koko ni onamae o kaite kudasai.', meaning: '여기에 성함을 적어 주세요.' },
+        { jp: 'かばんの なかを みせます。', romaji: 'kaban no naka o misemasu.', meaning: '가방 안을 보여줍니다.' },
+        { jp: 'なつやすみに ほっかいどうへ いきます。', romaji: 'natsuyasumi ni hokkaidou e ikimasu.', meaning: '여름방학에 홋카이도에 갑니다.' },
+        { jp: 'ふゆに あたたかい なべを たべます。', romaji: 'fuyu ni atatakai nabe o tabemasu.', meaning: '겨울에 따뜻한 전골을 먹습니다.' },
+        { jp: 'しんかんせんで ながい とんねるを とおります。', romaji: 'shinkansen de nagai tonneru o toorimasu.', meaning: '신칸센으로 긴 터널을 지나갑니다.' }
       ]
     },
     {
@@ -613,7 +718,7 @@
       pronTip: '"니"라고 발음합니다.',
       mnemonic: '바구니 모양을 떠올리며 "니(ni)"를 기억해 보세요.',
       mnemonicQuiz: {
-        q: '「니」의 연상 기법으로 알맞은 것은?',
+        q: '「に」의 연상 기법으로 알맞은 것은?',
         choices: ['바구니', '나비', '그네'],
         answer: 0
       },
@@ -623,13 +728,18 @@
         { d: 'M 46 68 C 56 76, 72 76, 80 70', tip: '3획: 바구니 아래쪽 곡선을 부드럽게 긋습니다.' }
       ],
       words: [
-        { emoji: '🥕', jp: 'にんじん', romaji: 'ninjin', meaning: '당근' },
-        { emoji: '🧳', jp: 'にもつ', romaji: 'nimotsu', meaning: '짐' },
-        { emoji: '🎎', jp: 'にんぎょう', romaji: 'ningyou', meaning: '인형' }
+        { emoji: '🇯🇵', jp: 'にほん', romaji: 'nihon', meaning: '일본' },
+        { emoji: '🧳', jp: 'にもつ', romaji: 'nimotsu', meaning: '짐 / 수하물' },
+        { emoji: '🥩', jp: 'にく', romaji: 'niku', meaning: '고기' },
+        { emoji: '☀️', jp: 'にちようび', romaji: 'nichiyoubi', meaning: '일요일' },
+        { emoji: '🥕', jp: 'にんじん', romaji: 'ninjin', meaning: '당근' }
       ],
       examples: [
-        { jp: 'にんじんを たべます。', romaji: 'ninjin o tabemasu.', meaning: '당근을 먹습니다.' },
-        { jp: 'にもつが おもいです。', romaji: 'nimotsu ga omoi desu.', meaning: '짐이 무겁습니다.' }
+        { jp: 'にほんの たべものは おいしいです。', romaji: 'nihon no tabemono wa oishii desu.', meaning: '일본 음식은 맛있습니다.' },
+        { jp: 'ほてるに にもつを あずけます。', romaji: 'hoteru ni nimotsu o azukemasu.', meaning: '호텔에 짐을 맡깁니다.' },
+        { jp: 'やきにくやで おいしい にくを たべます。', romaji: 'yakinikuya de oishii niku o tabemasu.', meaning: '고깃집에서 맛있는 고기를 먹습니다.' },
+        { jp: 'にちようびに かんこうに いきます。', romaji: 'nichiyoubi ni kankou ni ikimasu.', meaning: '일요일에 관광하러 갑니다.' },
+        { jp: 'かれーに にんじんを いれます。', romaji: 'karee ni ninjin o iremasu.', meaning: '카레에 당근을 넣습니다.' }
       ]
     },
     {
@@ -651,14 +761,16 @@
         { d: 'M 20 40 C 44 34, 74 36, 74 56 C 74 70, 56 76, 48 66 C 42 58, 56 48, 66 58 C 74 68, 66 82, 54 84', tip: '2획: 가로선과 누에 고리 곡선을 이어 씁니다.' }
       ],
       words: [
-        { emoji: '🧵', jp: 'ぬう', romaji: 'nuu', meaning: '바느질하다 / 꿰매다' },
+        { emoji: '👟', jp: 'ぬぐ', romaji: 'nugu', meaning: '벗다 (신발·옷 등)' },
+        { emoji: '🧸', jp: 'ぬいぐるみ', romaji: 'nuigurumi', meaning: '봉제 인형' },
         { emoji: '🐶', jp: 'いぬ', romaji: 'inu', meaning: '개 / 강아지' },
-        { emoji: '🧸', jp: 'ぬいぐるみ', romaji: 'nuigurumi', meaning: '봉제 인형' }
+        { emoji: '🧵', jp: 'ぬう', romaji: 'nuu', meaning: '꿰매다 / 바느질하다' }
       ],
       examples: [
-        { jp: 'あたらしい ふくを ぬいます。', romaji: 'atarashii fuku o nuimasu.', meaning: '새 옷을 꿰맵니다.' },
-        { jp: 'いぬが 走っています。', romaji: 'inu ga hashitte imasu.', meaning: '강아지가 달리고 있습니다.' },
-		{ jp: 'ぬいぐるみを だきます。', romaji: 'nuigurumi o dakimasu.', meaning: '봉제 인형을 안습니다.' }
+        { jp: 'りょかんの いりぐちで くつを ぬぎます。', romaji: 'ryokan no iriguchi de kutsu o nugimasu.', meaning: '료칸 입구에서 신발을 벗습니다.' },
+        { jp: 'おみやげに ぬいぐるみを かいます。', romaji: 'omiyage ni nuigurumi o kaimasu.', meaning: '기념품으로 인형을 삽니다.' },
+        { jp: 'こうえんで いぬが はしっています。', romaji: 'kouen de inu ga hashitte imasu.', meaning: '공원에서 강아지가 달리고 있습니다.' },
+        { jp: 'とれた ぼたんを ぬいます。', romaji: 'toreta botan o nuimasu.', meaning: '떨어진 단추를 꿰맵니다.' }
       ]
     },
     {
@@ -680,13 +792,16 @@
         { d: 'M 22 34 C 42 32, 68 28, 72 34 C 74 42, 42 58, 26 68 C 44 56, 68 54, 72 68 C 74 78, 64 82, 58 76', tip: '2획: 그네 줄과 흔들리는 곡선을 이어 씁니다.' }
       ],
       words: [
+        { emoji: '😴', jp: 'ねる', romaji: 'neru', meaning: '자다' },
+        { emoji: '🏷️', jp: 'ねだん', romaji: 'nedan', meaning: '가격 / 값' },
         { emoji: '🐱', jp: 'ねこ', romaji: 'neko', meaning: '고양이' },
-        { emoji: '😴', jp: 'ねる', romaji: 'neru', meaning: '자다 / 눕다' },
-        { emoji: '根', jp: 'ねっこ', romaji: 'nekko', meaning: '뿌리' }
+        { emoji: '👔', jp: 'ねくたい', romaji: 'nekutai', meaning: '넥타이' }
       ],
       examples: [
-        { jp: 'ねこが ねています。', romaji: 'neko ga nete imasu.', meaning: '고양이가 자고 있습니다.' },
-        { jp: 'はやく ねます。', romaji: 'hayaku nemasu.', meaning: '일찍 잡니다.' }
+        { jp: 'つかれたので はやく ねます。', romaji: 'tsukareta node hayaku nemasu.', meaning: '피곤해서 일찍 잡니다.' },
+        { jp: 'この ふくの ねだんを みます。', romaji: 'kono fuku no nedan o mimasu.', meaning: '이 옷의 가격을 봅니다.' },
+        { jp: 'まちで かわいい ねこを みました。', romaji: 'machi de kawaii neko o mimashita.', meaning: '거리에서 귀여운 고양이를 보았습니다.' },
+        { jp: 'ちちに ねくたいを かいます。', romaji: 'chichi ni nekutai o kaimasu.', meaning: '아버지께 넥타이를 삽니다.' }
       ]
     },
     {
@@ -707,23 +822,18 @@
         { d: 'M 54 24 C 36 24, 22 40, 24 58 C 26 72, 42 74, 56 64 C 70 54, 76 34, 62 24 C 54 18, 46 20, 40 24', tip: '1획: 높은음자리표처럼 한 획으로 둥글게 감아 씁니다.' }
       ],
       words: [
-		{ emoji: '🥛', jp: 'のみもの', romaji: 'nomimono', meaning: '마실 것 / 음료' },
-        { emoji: '🚌', jp: 'のりもの', romaji: 'norimono', meaning: '탈것 / 교통수단' },
-        { emoji: '🍙', jp: 'のり', romaji: 'nori', meaning: '김' },
-        { emoji: '🥤', jp: 'のむ', romaji: 'nomu', meaning: '마시다' },
         { emoji: '🚃', jp: 'のる', romaji: 'noru', meaning: '타다' },
-        { emoji: '⛰️', jp: 'のぼる', romaji: 'noboru', meaning: '오르다 / 올라가다' },
-        { emoji: '😌', jp: 'のんびり', romaji: 'nonbiri', meaning: '느긋하게 / 한가로이' }
-
+        { emoji: '🥤', jp: 'のむ', romaji: 'nomu', meaning: '마시다' },
+        { emoji: '🥛', jp: 'のみもの', romaji: 'nomimono', meaning: '마실 것 / 음료' },
+        { emoji: '🚉', jp: 'のりば', romaji: 'noriba', meaning: '타는 곳 / 승강장' },
+        { emoji: '🍙', jp: 'のり', romaji: 'nori', meaning: '김' }
       ],
       examples: [
-		{ jp: 'のみものを のみます。', romaji: 'nomimono o nomimasu.', meaning: '음료를 마십니다.' },
-        { jp: 'のりものに のります。', romaji: 'norimono ni norimasu.', meaning: '탈것에 탑니다.' },
-        { jp: 'のりを たべます。', romaji: 'nori o tabemasu.', meaning: '김을 먹습니다.' },
-        { jp: 'みずを のみます。', romaji: 'mizu o nomimasu.', meaning: '물을 마십니다.' },
-        { jp: 'でんしゃに のります。', romaji: 'densha ni norimasu.', meaning: '전철을 탑니다.' },
-        { jp: 'やまに のぼります。', romaji: 'yama ni noborimasu.', meaning: '산에 오릅니다.' },
-        { jp: 'のんびり やすみます。', romaji: 'nonbiri yasumimasu.', meaning: '느긋하게 쉽니다.' }
+        { jp: 'えきから でんしゃに のります。', romaji: 'eki kara densha ni norimasu.', meaning: '역에서 전철을 탑니다.' },
+        { jp: 'つめたい みずを のみます。', romaji: 'tsumetai mizu o nomimasu.', meaning: '차가운 물을 마십니다.' },
+        { jp: 'じどうはんばいきで のみものを かいます。', romaji: 'jidouhanbaiki de nomimono o kaimasu.', meaning: '자판기에서 음료를 삽니다.' },
+        { jp: 'ばすの のりばは どこですか。', romaji: 'basu no noriba wa doko desu ka.', meaning: '버스 타는 곳은 어디입니까?' },
+        { jp: 'おにぎりに のりを まきます。', romaji: 'onigiri ni nori o makimasu.', meaning: '주먹밥에 김을 쌉니다.' }
       ]
     },
 
@@ -748,13 +858,18 @@
         { d: 'M 62 24 L 64 68 C 64 78, 46 80, 42 70 C 38 62, 56 56, 76 66', tip: '3획: 지팡이 대와 곡선 부분을 이어 씁니다.' }
       ],
       words: [
+        { emoji: '🥢', jp: 'はし', romaji: 'hashi', meaning: '젓가락 / 다리' },
         { emoji: '🌸', jp: 'はな', romaji: 'hana', meaning: '꽃 / 코' },
-        { emoji: '☀️', jp: 'はれ', romaji: 'hare', meaning: '맑음 / 감' },
-        { emoji: '🏃', jp: 'はしる', romaji: 'hashiru', meaning: '달리다' }
+        { emoji: '☀️', jp: 'はれ', romaji: 'hare', meaning: '맑음' },
+        { emoji: '🏃', jp: 'はしる', romaji: 'hashiru', meaning: '달리다' },
+        { emoji: '⏰', jp: 'はやい', romaji: 'hayai', meaning: '빠르다 / 이르다' }
       ],
       examples: [
-        { jp: 'きょうは はれです。', romaji: 'kyou wa hare desu.', meaning: '오늘은 맑습니다.' },
-        { jp: 'こうえんを はしります。', romaji: 'kouen o hashirimasu.', meaning: '공원을 달립니다.' }
+        { jp: 'はしで さらだを たべます。', romaji: 'hashi de sarada o tabemasu.', meaning: '젓가락으로 샐러드를 먹습니다.' },
+        { jp: 'こうえんに きれいな はなが さいています。', romaji: 'kouen ni kirei na hana ga saite imasu.', meaning: '공원에 예쁜 꽃이 피어 있습니다.' },
+        { jp: 'きょうは はれで とても あたたかいです。', romaji: 'kyou wa hare de totemo atatakai desu.', meaning: '오늘은 맑아서 매우 따뜻합니다.' },
+        { jp: 'あぶないですから ほーむを はしりません。', romaji: 'abunai desu kara hoomu o hashirimasen.', meaning: '위험하므로 승강장을 달리지 않습니다.' },
+        { jp: 'しんかんせんは とても はやいです。', romaji: 'shinkansen wa totemo hayai desu.', meaning: '신칸센은 매우 빠릅니다.' }
       ]
     },
     {
@@ -775,13 +890,18 @@
         { d: 'M 26 26 C 38 22, 46 28, 38 46 C 30 62, 34 78, 52 78 C 68 78, 76 66, 76 54', tip: '1획: 코 모양 곡선을 부드럽게 이어 한 획으로 씁니다.' }
       ],
       words: [
-        { emoji: '☀️', jp: 'ひ', romaji: 'hi', meaning: '해 / 날 / 불' },
+        { emoji: '✈️', jp: 'ひこうき', romaji: 'hikouki', meaning: '비행기' },
+        { emoji: '⬅️', jp: 'ひだり', romaji: 'hidari', meaning: '왼쪽' },
         { emoji: '👤', jp: 'ひと', romaji: 'hito', meaning: '사람' },
-        { emoji: '🗺️', jp: 'ひがし', romaji: 'higashi', meaning: '동쪽' }
+        { emoji: '🕛', jp: 'ひるごはん', romaji: 'hirugohan', meaning: '점심밥' },
+        { emoji: '🏟️', jp: 'ひろい', romaji: 'hiroi', meaning: '넓다' }
       ],
       examples: [
-        { jp: 'たくさんの ひとが います。', romaji: 'takusan no hito ga imasu.', meaning: '많은 사람이 있습니다.' },
-        { jp: 'ひがしから ひが でます。', romaji: 'higashi kara hi ga demasu.', meaning: '동쪽에서 해가 뜹니다.' }
+        { jp: 'ひこうきで とうきょうへ いきます。', romaji: 'hikouki de toukyou e ikimasu.', meaning: '비행기로 도쿄에 갑니다.' },
+        { jp: 'つぎの しんごうを ひだりに まがります。', romaji: 'tsugi no shingou o hidari ni magarimasu.', meaning: '다음 신호등에서 왼쪽으로 돕니다.' },
+        { jp: 'えきの まえに ひとが たくさん います。', romaji: 'eki no mae ni hito ga takusan imasu.', meaning: '역 앞에 사람이 많이 있습니다.' },
+        { jp: 'しぶやで ひるごはんを たべます。', romaji: 'shibuya de hirugohan o tabemasu.', meaning: '시부야에서 점심밥을 먹습니다.' },
+        { jp: 'この ほてるの へやは ひろいです。', romaji: 'kono hoteru no heya wa hiroi desu.', meaning: '이 호텔 방은 넓습니다.' }
       ]
     },
     {
@@ -805,24 +925,20 @@
         { d: 'M 72 36 C 78 36, 82 42, 78 46', tip: '4획: 오른쪽 작은 점을 찍습니다.' }
       ],
       words: [
-		{ emoji: '🚢', jp: 'ふね', romaji: 'fune', meaning: '배 / 선박' },
-        { emoji: '❄️', jp: 'ふゆ', romaji: 'fuyu', meaning: '겨울' },
-        { emoji: '🎈', jp: 'ふうせん', romaji: 'fuusen', meaning: '풍선' },
-        { emoji: '✉️', jp: 'ふうとう', romaji: 'fuutou', meaning: '봉투' },
         { emoji: '🗻', jp: 'ふじさん', romaji: 'fujisan', meaning: '후지산' },
+        { emoji: '🛍️', jp: 'ふくろ', romaji: 'fukuro', meaning: '봉투 / 주머니' },
         { emoji: '👕', jp: 'ふく', romaji: 'fuku', meaning: '옷 / 의복' },
-        { emoji: '🛌', jp: 'ふとん', romaji: 'futon', meaning: '이불' },
+        { emoji: '❄️', jp: 'ふゆ', romaji: 'fuyu', meaning: '겨울' },
+        { emoji: '🚢', jp: 'ふね', romaji: 'fune', meaning: '배 / 선박' },
         { emoji: '🌧️', jp: 'ふる', romaji: 'furu', meaning: '(비·눈이) 내리다' }
       ],
       examples: [
-		{ jp: 'ふねに のります。', romaji: 'fune ni norimasu.', meaning: '배를 탑니다.' },
-        { jp: 'ふゆは さむいです。', romaji: 'fuyu wa samui desu.', meaning: '겨울은 춥습니다.' },
-        { jp: 'ふうせんが あります。', romaji: 'fuusen ga arimasu.', meaning: '풍선이 있습니다.' },
-        { jp: 'ふうとうを かいます。', romaji: 'fuutou o kaimasu.', meaning: '봉투를 삽니다.' },
-        { jp: 'ふじさんを みます。', romaji: 'fujisan o mimasu.', meaning: '후지산을 봅니다.' },
-        { jp: 'ふくを きます。', romaji: 'fuku o kimasu.', meaning: '옷을 입습니다.' },
-        { jp: 'ふとんで ねます。', romaji: 'futon de nemasu.', meaning: '이불에서 잡니다.' },
-        { jp: 'あめが ふります。', romaji: 'ame ga furimasu.', meaning: '비가 내립니다.' }
+        { jp: 'しんかんせんから ふじさんが みえます。', romaji: 'shinkansen kara fujisan ga miemasu.', meaning: '신칸센에서 후지산이 보입니다.' },
+        { jp: 'れじぶくろを ひとつ ください。', romaji: 'rejibukuro o hitotsu kudasai.', meaning: '비닐봉투 하나 주세요.' },
+        { jp: 'おみせで あたらしい ふくを かいます。', romaji: 'omise de atarashii fuku o kaimasu.', meaning: '가게에서 새 옷을 삽니다.' },
+        { jp: 'ふゆは おんせんが きもちいいです。', romaji: 'fuyu wa onsen ga kimochi ii desu.', meaning: '겨울에는 온천이 기분 좋습니다.' },
+        { jp: 'ふねに のって しまへ いきます。', romaji: 'fune ni notte shima e ikimasu.', meaning: '배를 타고 섬에 갑니다.' },
+        { jp: 'ごごから あめが ふります。', romaji: 'gogo kara ame ga furimasu.', meaning: '오후부터 비가 내립니다.' }
       ]
     },
     {
@@ -844,21 +960,17 @@
       ],
       words: [
         { emoji: '🚪', jp: 'へや', romaji: 'heya', meaning: '방' },
-        { emoji: '🐍', jp: 'へび', romaji: 'hebi', meaning: '뱀' },
-        { emoji: '🕊️', jp: 'へいわ', romaji: 'heiwa', meaning: '평화' },
+        { emoji: '➡️', jp: '〜へ', romaji: '~e', meaning: '~으로 / ~에 (방향 조사)' },
         { emoji: '✏️', jp: 'へた', romaji: 'heta', meaning: '서투름 / 못함' },
-        { emoji: '😲', jp: 'へん', romaji: 'hen', meaning: '이상함 / 괴상함' },
-        { emoji: '📉', jp: 'へる', romaji: 'heru', meaning: '줄다 / 감소하다' },
-        { emoji: '🔔', jp: 'べる', romaji: 'beru', meaning: '벨 / 종' }
+        { emoji: '😲', jp: 'へん', romaji: 'hen', meaning: '이상함 / 이상하다' },
+        { emoji: '🕊️', jp: 'へいわ', romaji: 'heiwa', meaning: '평화' }
       ],
       examples: [
-        { jp: 'へやに はいります。', romaji: 'heya ni hairimasu.', meaning: '방에 들어갑니다.' },
-        { jp: 'へびが います。', romaji: 'hebi ga imasu.', meaning: '뱀이 있습니다.' },
-        { jp: 'へいわを ねがいます。', romaji: 'heiwa o negaimasu.', meaning: '평화를 바랍니다.' },
-        { jp: 'うたが へたです。', romaji: 'uta ga heta desu.', meaning: '노래를 못합니다.' },
-        { jp: 'へんな おとが します。', romaji: 'hen na oto ga shimasu.', meaning: '이상한 소리가 납니다.' },
-        { jp: 'おかねが へります。', romaji: 'okane ga herimasu.', meaning: '돈이 줄어듭니다.' },
-        { jp: 'べるが なります。', romaji: 'beru ga narimasu.', meaning: '벨이 울립니다.' }
+        { jp: 'ほてるの へやに はいります。', romaji: 'hoteru no heya ni hairimasu.', meaning: '호텔 방에 들어갑니다.' },
+        { jp: 'あした きょうとへ いきます。', romaji: 'ashita kyouto e ikimasu.', meaning: '내일 교토로 갑니다.' },
+        { jp: 'わたしは うたが へたです。', romaji: 'watashi wa uta ga heta desu.', meaning: '저는 노래를 못합니다.' },
+        { jp: 'へんな おとが きこえます。', romaji: 'hen na oto ga kikoemasu.', meaning: '이상한 소리가 들립니다.' },
+        { jp: 'へいわな こうえんを さんぽします。', romaji: 'heiwa na kouen o sanpo shimasu.', meaning: '평화로운 공원을 산책합니다.' }
       ]
     },
     {
@@ -882,13 +994,18 @@
         { d: 'M 60 16 L 62 70 C 62 80, 44 82, 40 72 C 36 64, 54 58, 76 68', tip: '4획: 세로획과 호랑이 무늬 곡선을 이어 씁니다.' }
       ],
       words: [
-        { emoji: '⭐', jp: 'ほし', romaji: 'hoshi', meaning: '별' },
+        { emoji: '🏨', jp: 'ほてる', romaji: 'hoteru', meaning: '호텔' },
         { emoji: '📕', jp: 'ほん', romaji: 'hon', meaning: '책' },
-        { emoji: '🏨', jp: 'ほてる', romaji: 'hoteru', meaning: '호텔' }
+        { emoji: '🥺', jp: 'ほしい', romaji: 'hoshii', meaning: '갖고 싶다 / 원하다' },
+        { emoji: '⭐', jp: 'ほし', romaji: 'hoshi', meaning: '별' },
+        { emoji: '📖', jp: 'ほんや', romaji: 'honya', meaning: '서점' }
       ],
       examples: [
-        { jp: 'ほんを よみます。', romaji: 'hon o yomimasu.', meaning: '책을 읽습니다.' },
-        { jp: 'よるに ほしが ひかります。', romaji: 'yoru ni hoshi ga hikarimasu.', meaning: '밤에 별이 빛납니다.' }
+        { jp: 'えきの ちかくの ほてるに とまります。', romaji: 'eki no chikaku no hoteru ni tomarimasu.', meaning: '역 근처 호텔에 묵습니다.' },
+        { jp: 'ひこうきの なかで ほんを よみます。', romaji: 'hikouki no naka de hon o yomimasu.', meaning: '비행기 안에서 책을 읽습니다.' },
+        { jp: 'あたらしい かばんが ほしいです。', romaji: 'atarashii kaban ga hoshii desu.', meaning: '새 가방을 갖고 싶습니다.' },
+        { jp: 'よるに ほしが きれいに みえます。', romaji: 'yoru ni hoshi ga kirei ni miemasu.', meaning: '밤에 별이 예쁘게 보입니다.' },
+        { jp: 'ほんやで がいどぶっくを かいます。', romaji: 'honya de gaidobukku o kaimasu.', meaning: '서점에서 가이드북을 삽니다.' }
       ]
     },
 
@@ -913,24 +1030,18 @@
         { d: 'M 54 16 L 56 66 C 56 78, 36 80, 34 68 C 32 58, 54 56, 74 68', tip: '3획: 세로획을 내리고 마라톤 주자처럼 아래 곡선을 긋습니다.' }
       ],
       words: [
-        { emoji: '🪟', jp: 'まど', romaji: 'mado', meaning: '창문' },
-        { emoji: '🏙️', jp: 'まち', romaji: 'machi', meaning: '마을 / 거리 / 도시' },
-        { emoji: '🧣', jp: 'まふらー', romaji: 'mafuraa', meaning: '목도리 / 머플러' },
-        { emoji: '🍣', jp: 'まぐろ', romaji: 'maguro', meaning: '참치' },
-        { emoji: '🫘', jp: 'まめ', romaji: 'mame', meaning: '콩' },
-        { emoji: '⭕', jp: 'まる', romaji: 'maru', meaning: '동그라미 / 원' },
         { emoji: '⏳', jp: 'まつ', romaji: 'matsu', meaning: '기다리다' },
-        { emoji: '🙇', jp: 'まもる', romaji: 'mamoru', meaning: '지키다' }
+        { emoji: '🏙️', jp: 'まち', romaji: 'machi', meaning: '마을 / 거리 / 도시' },
+        { emoji: '🪟', jp: 'まど', romaji: 'mado', meaning: '창문' },
+        { emoji: '↪️', jp: 'まがる', romaji: 'magaru', meaning: '돌다 / 꺾다' },
+        { emoji: '📅', jp: 'まいにち', romaji: 'mainichi', meaning: '매일' }
       ],
       examples: [
-        { jp: 'まどを あけます。', romaji: 'mado o akemasu.', meaning: '창문을 엽니다.' },
-        { jp: 'まちを あるきます。', romaji: 'machi o arukimasu.', meaning: '거리를 걷습니다.' },
-        { jp: 'まふらーを まきます。', romaji: 'mafuraa o makimasu.', meaning: '목도리를 두릅니다.' },
-        { jp: 'まぐろを たべます。', romaji: 'maguro o tabemasu.', meaning: '참치를 먹습니다.' },
-        { jp: 'まめを かいます。', romaji: 'mame o kaimasu.', meaning: '콩을 삽니다.' },
-        { jp: 'まるを かきます。', romaji: 'maru o kakimasu.', meaning: '동그라미를 그립니다.' },
-        { jp: 'ともだちを まちます。', romaji: 'tomodachi o machimasu.', meaning: '친구를 기다립니다.' },
-        { jp: 'やくそくを まもります。', romaji: 'yakusoku o mamorimasu.', meaning: '약속을 지킵니다.' }
+        { jp: 'ちょっと まって ください。', romaji: 'chotto matte kudasai.', meaning: '잠깐 기다려 주세요.' },
+        { jp: 'にぎやかな まちを あるきます。', romaji: 'nigiyaka na machi o arukimasu.', meaning: '활기찬 거리를 걷습니다.' },
+        { jp: 'へやの まどを あけます。', romaji: 'heya no mado o akemasu.', meaning: '방 창문을 엽니다.' },
+        { jp: 'かどを みぎに まがります。', romaji: 'kado o migi ni magarimasu.', meaning: '모퉁이에서 오른쪽으로 돕니다.' },
+        { jp: 'まいにち にほんごを つかいます。', romaji: 'mainichi nihongo o tsukaimasu.', meaning: '매일 일본어를 사용합니다.' }
       ]
     },
     {
@@ -953,23 +1064,17 @@
       ],
       words: [
         { emoji: '💧', jp: 'みず', romaji: 'mizu', meaning: '물' },
-        { emoji: '👂', jp: 'みみ', romaji: 'mimi', meaning: '귀' },
+        { emoji: '➡️', jp: 'みぎ', romaji: 'migi', meaning: '오른쪽' },
         { emoji: '🛣️', jp: 'みち', romaji: 'michi', meaning: '길 / 도로' },
         { emoji: '🏪', jp: 'みせ', romaji: 'mise', meaning: '가게 / 상점' },
-        { emoji: '🍊', jp: 'みかん', romaji: 'mikan', meaning: '귤' },
-        { emoji: '🟢', jp: 'みどり', romaji: 'midori', meaning: '초록색 / 녹색' },
-        { emoji: '➡️', jp: 'みぎ', romaji: 'migi', meaning: '오른쪽' },
         { emoji: '👀', jp: 'みる', romaji: 'miru', meaning: '보다' }
       ],
       examples: [
-        { jp: 'みずを のみます。', romaji: 'mizu o nomimasu.', meaning: '물을 마십니다.' },
-        { jp: 'みみが いたいです。', romaji: 'mimi ga itai desu.', meaning: '귀가 아픕니다.' },
-        { jp: 'みちを わたります。', romaji: 'michi o watarimasu.', meaning: '길을 건넙니다.' },
-        { jp: 'みせに はいります。', romaji: 'mise ni hairimasu.', meaning: '가게에 들어갑니다.' },
-        { jp: 'みかんを たべます。', romaji: 'mikan o tabemasu.', meaning: '귤을 먹습니다.' },
-        { jp: 'みどりが すきです。', romaji: 'midori ga suki desu.', meaning: '초록색을 좋아합니다.' },
-        { jp: 'みぎに まがります。', romaji: 'migi ni magarimasu.', meaning: '오른쪽으로 돕니다.' },
-        { jp: 'えいがを みます。', romaji: 'eiga o mimasu.', meaning: '영화를 봅니다.' }
+        { jp: 'おみずを もう いっぱい ください。', romaji: 'omizu o mou ippai kudasai.', meaning: '물 한 잔 더 주세요.' },
+        { jp: 'えきは みぎに あります。', romaji: 'eki wa migi ni arimasu.', meaning: '역은 오른쪽에 있습니다.' },
+        { jp: 'この みちを まっすぐ いきます。', romaji: 'kono michi o massugu ikimasu.', meaning: '이 길을 따라 똑바로 갑니다.' },
+        { jp: 'おみやげの みせに はいります。', romaji: 'omiyage no mise ni hairimasu.', meaning: '기념품 가게에 들어갑니다.' },
+        { jp: 'おてらや じんじゃを みます。', romaji: 'otera ya jinja o mimasu.', meaning: '절이나 신사를 구경합니다.' }
       ]
     },
     {
@@ -992,24 +1097,18 @@
         { d: 'M 74 44 L 80 54', tip: '3획: 오른쪽에 작은 점을 찍습니다.' }
       ],
       words: [
-        { emoji: '🐛', jp: 'むし', romaji: 'mushi', meaning: '벌레 / 곤충' },
-        { emoji: '🏘️', jp: 'むら', romaji: 'mura', meaning: '마을 / 촌' },
-        { emoji: '💜', jp: 'むらさき', romaji: 'murasaki', meaning: '보라색 / 자주색' },
-        { emoji: '🫁', jp: 'むね', romaji: 'mune', meaning: '가슴' },
-        { emoji: '👦', jp: 'むすこ', romaji: 'musuko', meaning: '아들' },
-        { emoji: '👧', jp: 'むすめ', romaji: 'musume', meaning: '딸' },
         { emoji: '🤯', jp: 'むずかしい', romaji: 'muzukashii', meaning: '어렵다' },
+        { emoji: '👉', jp: 'むこう', romaji: 'mukou', meaning: '저쪽 / 건너편' },
+        { emoji: '🆓', jp: 'むりょう', romaji: 'muryou', meaning: '무료' },
+        { emoji: '🏘️', jp: 'むら', romaji: 'mura', meaning: '마을 / 촌' },
         { emoji: '🚫', jp: 'むり', romaji: 'muri', meaning: '무리 / 불가능' }
       ],
       examples: [
-        { jp: 'むしが います。', romaji: 'mushi ga imasu.', meaning: '벌레가 있습니다.' },
-        { jp: 'むらに すみます。', romaji: 'mura ni sumimasu.', meaning: '마을에 삽니다.' },
-        { jp: 'むらさきが きれいです。', romaji: 'murasaki ga kirei desu.', meaning: '보라색이 예쁩니다.' },
-        { jp: 'むねが どきどきします。', romaji: 'mune ga dokidoki shimasu.', meaning: '가슴이 두근두근합니다.' },
-        { jp: 'むすこは がくせいです。', romaji: 'musuko wa gakusei desu.', meaning: '아들은 학생입니다.' },
-        { jp: 'むすめと あそびます。', romaji: 'musume to asobimasu.', meaning: '딸과 놉니다.' },
-        { jp: 'にほんごは むずかしいです。', romaji: 'nihongo wa muzukashii desu.', meaning: '일본어는 어렵습니다.' },
-        { jp: 'むりを しないで ください。', romaji: 'muri o shinaide kudasai.', meaning: '무리하지 마세요.' }
+        { jp: 'にほんごは むずかしいですが たのしいです。', romaji: 'nihongo wa muzukashii desu ga tanoshii desu.', meaning: '일본어는 어렵지만 재미있습니다.' },
+        { jp: 'どうろの むこうに こんびにが あります。', romaji: 'douro no mukou ni konbini ga arimasu.', meaning: '도로 건너편에 편의점이 있습니다.' },
+        { jp: 'この びじゅつかんは むりょうです。', romaji: 'kono bijutsukan wa muryou desu.', meaning: '이 미술관은 무료입니다.' },
+        { jp: 'しずかな むらを たびします。', romaji: 'shizuka na mura o tabi shimasu.', meaning: '조용한 마을을 여행합니다.' },
+        { jp: 'むりを しないで ゆっくり やすみます。', romaji: 'muri o shinaide yukkuri yasumimasu.', meaning: '무리하지 않고 천천히 쉽니다.' }
       ]
     },
     {
@@ -1031,22 +1130,18 @@
         { d: 'M 22 36 C 44 26, 76 32, 76 56 C 76 74, 54 84, 34 78 C 22 74, 24 58, 44 54 C 60 52, 72 64, 78 76', tip: '2획: 메기 얼굴과 수염 곡선을 이어 씁니다.' }
       ],
       words: [
-        { emoji: '👀', jp: 'め', romaji: 'me', meaning: '눈' },
-        { emoji: '👓', jp: 'めがね', romaji: 'megane', meaning: '안경' },
-        { emoji: '🍜', jp: 'めん', romaji: 'men', meaning: '면 / 국수' },
-        { emoji: '📛', jp: 'めいし', romaji: 'meishi', meaning: '명함' },
-        { emoji: '📩', jp: 'めーる', romaji: 'meeru', meaning: '메일 / 이메일' },
         { emoji: '📋', jp: 'めにゅー', romaji: 'menyuu', meaning: '메뉴' },
-        { emoji: '🐑', jp: 'めえめえ', romaji: 'meemee', meaning: '메에메에 (양 울음소리)' }
+        { emoji: '👓', jp: 'めがね', romaji: 'megane', meaning: '안경' },
+        { emoji: '👀', jp: 'め', romaji: 'me', meaning: '눈' },
+        { emoji: '📩', jp: 'めーる', romaji: 'meeru', meaning: '메일 / 이메일' },
+        { emoji: '🍜', jp: 'らーめん', romaji: 'raamen', meaning: '라멘' }
       ],
       examples: [
-        { jp: 'めが おおきいです。', romaji: 'me ga ookii desu.', meaning: '눈이 큽니다.' },
-        { jp: 'めがねを かけます。', romaji: 'megane o kakemasu.', meaning: '안경을 씁니다.' },
-        { jp: 'めんを たべます。', romaji: 'men o tabemasu.', meaning: '면을 먹습니다.' },
-        { jp: 'めいしを わたします。', romaji: 'meishi o watashimasu.', meaning: '명함을 건넵니다.' },
-        { jp: 'めーるを おくります。', romaji: 'meeru o okurimasu.', meaning: '메일을 보냅니다.' },
-        { jp: 'めにゅーを みます。', romaji: 'menyuu o mimasu.', meaning: '메뉴를 봅니다.' },
-        { jp: 'ひつじが めえめえと なきます。', romaji: 'hitsuji ga meemee to nakimasu.', meaning: '양이 메에메에 하고 웁니다.' }
+        { jp: 'かんこくごの めにゅーは ありますか。', romaji: 'kankokugo no menyuu wa arimasu ka.', meaning: '한국어 메뉴판이 있습니까?' },
+        { jp: 'めがねを かけて ちずを みます。', romaji: 'megane o kakete chizu o mimasu.', meaning: '안경을 쓰고 지도를 봅니다.' },
+        { jp: 'めが つかれました。', romaji: 'me ga tsukaremashita.', meaning: '눈이 피곤합니다.' },
+        { jp: 'ほてるから よやくの めーるが きました。', romaji: 'hoteru kara yoyaku no meeru ga kimashita.', meaning: '호텔에서 예약 메일이 왔습니다.' },
+        { jp: 'よるに おいしい らーめんを たべます。', romaji: 'yoru ni oishii raamen o tabemasu.', meaning: '밤에 맛있는 라멘을 먹습니다.' }
       ]
     },
     {
@@ -1069,24 +1164,18 @@
         { d: 'M 22 52 L 64 50', tip: '3획: 아래 가로선을 긋습니다.' }
       ],
       words: [
-        { emoji: '🌲', jp: 'もり', romaji: 'mori', meaning: '숲' },
-        { emoji: '🍑', jp: 'もも', romaji: 'momo', meaning: '복숭아' },
-        { emoji: '📦', jp: 'もの', romaji: 'mono', meaning: '물건 / 것' },
-        { emoji: '🚪', jp: 'もん', romaji: 'mon', meaning: '문 / 대문' },
-        { emoji: '❓', jp: 'もんだい', romaji: 'mondai', meaning: '문제' },
-        { emoji: '🔥', jp: 'もえる', romaji: 'moeru', meaning: '타다 / 불타다' },
         { emoji: '🛍️', jp: 'もつ', romaji: 'motsu', meaning: '들다 / 가지다' },
-        { emoji: '🔙', jp: 'もどる', romaji: 'modoru', meaning: '돌아가다 / 되돌아오다' }
+        { emoji: '🔙', jp: 'もどる', romaji: 'modoru', meaning: '돌아가다 / 되돌아오다' },
+        { emoji: '📦', jp: 'もの', romaji: 'mono', meaning: '물건 / 것' },
+        { emoji: '🍑', jp: 'もも', romaji: 'momo', meaning: '복숭아' },
+        { emoji: '🌲', jp: 'もり', romaji: 'mori', meaning: '숲' }
       ],
       examples: [
-        { jp: 'もりを あるきます。', romaji: 'mori o arukimasu.', meaning: '숲을 걷습니다.' },
-        { jp: 'ももを たべます。', romaji: 'momo o tabemasu.', meaning: '복숭아를 먹습니다.' },
-        { jp: 'ものを おきます。', romaji: 'mono o okimasu.', meaning: '물건을 놓습니다.' },
-        { jp: 'もんを しめます。', romaji: 'mon o shimemasu.', meaning: '문을 닫습니다.' },
-        { jp: 'もんだいを ときます。', romaji: 'mondai o tokimasu.', meaning: '문제를 풉니다.' },
-        { jp: 'ひが もえます。', romaji: 'hi ga moemasu.', meaning: '불이 탑니다.' },
-        { jp: 'かばんを もちます。', romaji: 'kaban o mochimasu.', meaning: '가방을 듭니다.' },
-        { jp: 'いえに もどります。', romaji: 'ie ni modorimasu.', meaning: '집으로 돌아갑니다.' }
+        { jp: 'ぱすぽーとを もって いきます。', romaji: 'pasupooto o motte ikimasu.', meaning: '여권을 가지고 갑니다.' },
+        { jp: 'ゆうがたに ほてるへ もどります。', romaji: 'yuugata ni hoteru e modorimasu.', meaning: '저녁 무렵에 호텔로 돌아갑니다.' },
+        { jp: 'わすれものが ないように します。', romaji: 'wasuremono ga nai you ni shimasu.', meaning: '두고 온 물건이 없도록 합니다.' },
+        { jp: 'あまい ももを たべます。', romaji: 'amai momo o tabemasu.', meaning: '달콤한 복숭아를 먹습니다.' },
+        { jp: 'じんじゃの まわりに もりがあります。', romaji: 'jinja no mawari ni mori ga arimasu.', meaning: '신사 주변에 숲이 있습니다.' }
       ]
     },
 
@@ -1111,24 +1200,18 @@
         { d: 'M 58 22 L 62 76', tip: '3획: 오른쪽 세로획을 긋습니다.' }
       ],
       words: [
+        { emoji: '😴', jp: 'やすみ', romaji: 'yasumi', meaning: '휴식 / 휴일' },
+        { emoji: '💰', jp: 'やすい', romaji: 'yasui', meaning: '싸다 (저렴하다)' },
         { emoji: '⛰️', jp: 'やま', romaji: 'yama', meaning: '산' },
         { emoji: '🥬', jp: 'やさい', romaji: 'yasai', meaning: '채소 / 야채' },
-        { emoji: '🏠', jp: 'やね', romaji: 'yane', meaning: '지붕' },
-        { emoji: '🤝', jp: 'やくそく', romaji: 'yakusoku', meaning: '약속' },
-        { emoji: '😴', jp: 'やすみ', romaji: 'yasumi', meaning: '휴식 / 휴일 / 방학' },
-        { emoji: '💰', jp: 'やすい', romaji: 'yasui', meaning: '싸다 (가격이 저렴하다)' },
-        { emoji: '😊', jp: 'やさしい', romaji: 'yasashii', meaning: '상냥하다 / 쉽다' },
-        { emoji: '🔥', jp: 'やく', romaji: 'yaku', meaning: '굽다 / 태우다' }
+        { emoji: '😊', jp: 'やさしい', romaji: 'yasashii', meaning: '상냥하다 / 친절하다' }
       ],
       examples: [
-        { jp: 'やまに のぼります。', romaji: 'yama ni noborimasu.', meaning: '산에 오릅니다.' },
-        { jp: 'やさいを たべます。', romaji: 'yasai o tabemasu.', meaning: '채소를 먹습니다.' },
-        { jp: 'やねの うえに ねこが います。', romaji: 'yane no ue ni neko ga imasu.', meaning: '지붕 위에 고양이가 있습니다.' },
-        { jp: 'やくそくを まもります。', romaji: 'yakusoku o mamorimasu.', meaning: '약속을 지킵니다.' },
-        { jp: 'あしたは やすみです。', romaji: 'ashita wa yasumi desu.', meaning: '내일은 휴일입니다.' },
-        { jp: 'この かばんは やすいです。', romaji: 'kono kaban wa yasui desu.', meaning: '이 가방은 쌉니다.' },
-        { jp: 'せんせいは やさしいです。', romaji: 'sensei wa yasashii desu.', meaning: '선생님은 상냥합니다.' },
-        { jp: 'にくを やきます。', romaji: 'niku o yakimasu.', meaning: '고기를 굽습니다.' }
+        { jp: 'あしたは おみせが やすみです。', romaji: 'ashita wa omise ga yasumi desu.', meaning: '내일은 가게가 휴일입니다.' },
+        { jp: 'この おみやげは やすくて いいです。', romaji: 'kono omiyage wa yasukute ii desu.', meaning: '이 기념품은 싸고 좋습니다.' },
+        { jp: 'ふじさんは にほんで いちばん たかい やまです。', romaji: 'fujisan wa nihon de ichiban takai yama desu.', meaning: '후지산은 일본에서 가장 높은 산입니다.' },
+        { jp: 'しんせんな やさいを たべます。', romaji: 'shinsen na yasai o tabemasu.', meaning: '신선한 채소를 먹습니다.' },
+        { jp: 'ほてるの ひとが とても やさしいです。', romaji: 'hoteru no hito ga totemo yasashii desu.', meaning: '호텔 직원이 매우 친절합니다.' }
       ]
     },
     {
@@ -1150,24 +1233,18 @@
         { d: 'M 24 52 C 42 36, 76 36, 76 62 C 76 76, 56 80, 44 74', tip: '2획: 업어치기 곡선처럼 둥글게 휘어 감아 씁니다.' }
       ],
       words: [
+        { emoji: '🐢', jp: 'ゆっくり', romaji: 'yukkuri', meaning: '천천히 / 느긋하게' },
+        { emoji: '♨️', jp: 'おゆ', romaji: 'oyu', meaning: '뜨거운 물 / 온천물' },
         { emoji: '❄️', jp: 'ゆき', romaji: 'yuki', meaning: '눈' },
-        { emoji: '🌙', jp: 'ゆめ', romaji: 'yume', meaning: '꿈' },
-        { emoji: '👆', jp: 'ゆび', romaji: 'yubi', meaning: '손가락' },
-        { emoji: '💍', jp: 'ゆびわ', romaji: 'yubiwa', meaning: '반지' },
-        { emoji: '♨️', jp: 'ゆ', romaji: 'yu', meaning: '뜨거운 물 / 온천물' },
         { emoji: '🌆', jp: 'ゆうがた', romaji: 'yuugata', meaning: '저녁 무렵 / 해질녘' },
-        { emoji: '📮', jp: 'ゆうびんきょく', romaji: 'yuubinkyoku', meaning: '우체국' },
-        { emoji: '🐢', jp: 'ゆっくり', romaji: 'yukkuri', meaning: '천천히 / 느긋하게' }
+        { emoji: '📮', jp: 'ゆうびんきょく', romaji: 'yuubinkyoku', meaning: '우체국' }
       ],
       examples: [
-        { jp: 'ゆきが ふります。', romaji: 'yuki ga furimasu.', meaning: '눈이 내립니다.' },
-        { jp: 'ゆめを みます。', romaji: 'yume o mimasu.', meaning: '꿈을 꿉니다.' },
-        { jp: 'ゆびを けがしました。', romaji: 'yubi o kegashimashita.', meaning: '손가락을 다쳤습니다.' },
-        { jp: 'ゆびわを はめます。', romaji: 'yubiwa o hamemasu.', meaning: '반지를 낍니다.' },
-        { jp: 'おゆを わかします。', romaji: 'oyu o wakashimasu.', meaning: '뜨거운 물을 끓입니다.' },
-        { jp: 'ゆうがたに かえります。', romaji: 'yuugata ni kaerimasu.', meaning: '저녁 무렵에 돌아갑니다.' },
-        { jp: 'ゆうびんきょくへ いきます。', romaji: 'yuubinkyoku e ikimasu.', meaning: '우체국에 갑니다.' },
-        { jp: 'ゆっくり はなします。', romaji: 'yukkuri hanashimasu.', meaning: '천천히 이야기합니다.' }
+        { jp: 'すみません、ゆっくり はなして ください。', romaji: 'sumimasen, yukkuri hanashite kudasai.', meaning: '죄송하지만, 천천히 말씀해 주세요.' },
+        { jp: 'おんせんの おゆは あたたかいです。', romaji: 'onsen no oyu wa atatakai desu.', meaning: '온천물은 따뜻합니다.' },
+        { jp: 'ふゆに ゆきが たくさん ふります。', romaji: 'fuyu ni yuki ga takusan furimasu.', meaning: '겨울에 눈이 많이 내립니다.' },
+        { jp: 'ゆうがたに ほてるへ かえります。', romaji: 'yuugata ni hoteru e kaerimasu.', meaning: '저녁 무렵에 호텔로 돌아갑니다.' },
+        { jp: 'ゆうびんきょくで きってを かいます。', romaji: 'yuubinkyoku de kitte o kaimasu.', meaning: '우체국에서 우표를 삽니다.' }
       ]
     },
     {
@@ -1189,24 +1266,18 @@
         { d: 'M 48 18 L 52 72 C 52 80, 32 82, 26 72 C 22 64, 38 58, 66 68', tip: '2획: 세로로 내려와 요트 선체 모양의 곡선을 긋습니다.' }
       ],
       words: [
+        { emoji: '🍽️', jp: 'よやく', romaji: 'yoyaku', meaning: '예약' },
         { emoji: '🌃', jp: 'よる', romaji: 'yoru', meaning: '밤' },
-        { emoji: '↔️', jp: 'よこ', romaji: 'yoko', meaning: '옆 / 가로' },
+        { emoji: '📅', jp: 'よてい', romaji: 'yotei', meaning: '예정 / 일정' },
         { emoji: '📖', jp: 'よむ', romaji: 'yomu', meaning: '읽다' },
-        { emoji: '🗣️', jp: 'よぶ', romaji: 'yobu', meaning: '부르다' },
-        { emoji: '👍', jp: 'よい', romaji: 'yoi', meaning: '좋다' },
-        { emoji: '🥺', jp: 'よわい', romaji: 'yowai', meaning: '약하다' },
-        { emoji: '📅', jp: 'よてい', romaji: 'yotei', meaning: '예정 / 계획' },
-        { emoji: '🍽️', jp: 'よやく', romaji: 'yoyaku', meaning: '예약' }
+        { emoji: '↔️', jp: 'よこ', romaji: 'yoko', meaning: '옆 / 가로' }
       ],
       examples: [
-        { jp: 'よるに べんきょうします。', romaji: 'yoru ni benkyou shimasu.', meaning: '밤에 공부합니다.' },
-        { jp: 'よこに すわります。', romaji: 'yoko ni suwarimasu.', meaning: '옆에 앉습니다.' },
-        { jp: 'ほんを よみます。', romaji: 'hon o yomimasu.', meaning: '책을 읽습니다.' },
-        { jp: 'ともだちを よびます。', romaji: 'tomodachi o yobimasu.', meaning: '친구를 부릅니다.' },
-        { jp: 'てんきが よいです。', romaji: 'tenki ga yoi desu.', meaning: '날씨가 좋습니다.' },
-        { jp: 'かぜに よわいです。', romaji: 'kaze ni yowai desu.', meaning: '감기에 약합니다.' },
+        { jp: 'よやくした やまだです。', romaji: 'yoyaku shita yamada desu.', meaning: '예약한 야마다입니다.' },
+        { jp: 'よるに まちの やけいを みます。', romaji: 'yoru ni machi no yakei o mimasu.', meaning: '밤에 거리의 야경을 봅니다.' },
         { jp: 'あしたの よていを かくにんします。', romaji: 'ashita no yotei o kakunin shimasu.', meaning: '내일 일정을 확인합니다.' },
-        { jp: 'ホテルを よやくします。', romaji: 'hoteru o yoyaku shimasu.', meaning: '호텔을 예약합니다.' }
+        { jp: 'めにゅーを よみます。', romaji: 'menyuu o yomimasu.', meaning: '메뉴를 읽습니다.' },
+        { jp: 'えきの よこに かふぇが あります。', romaji: 'eki no yoko ni kafe ga arimasu.', meaning: '역 옆에 카페가 있습니다.' }
       ]
     },
 
@@ -1231,23 +1302,17 @@
       ],
       words: [
         { emoji: '🍜', jp: 'らーめん', romaji: 'raamen', meaning: '라멘' },
-        { emoji: '📻', jp: 'らじお', romaji: 'rajio', meaning: '라디오' },
         { emoji: '🗓️', jp: 'らいしゅう', romaji: 'raishuu', meaning: '다음 주' },
-        { emoji: '📆', jp: 'らいげつ', romaji: 'raigetsu', meaning: '다음 달' },
         { emoji: '🎍', jp: 'らいねん', romaji: 'rainen', meaning: '내년' },
-        { emoji: '😌', jp: 'らく', romaji: 'raku', meaning: '편함 / 안락함' },
-        { emoji: '🦁', jp: 'らいおん', romaji: 'raion', meaning: '사자' },
-        { emoji: '🎒', jp: 'らんどせる', romaji: 'randoseru', meaning: '란도셀 (초등학생 책가방)' }
+        { emoji: '😌', jp: 'らく', romaji: 'raku', meaning: '편함 / 수월함' },
+        { emoji: '📻', jp: 'らじお', romaji: 'rajio', meaning: '라디오' }
       ],
       examples: [
-        { jp: 'らーめんを たべます。', romaji: 'raamen o tabemasu.', meaning: '라멘을 먹습니다.' },
-        { jp: 'らじおを ききます。', romaji: 'rajio o kikimasu.', meaning: '라디오를 듣습니다.' },
-        { jp: 'らいしゅう とうきょうへ いきます。', romaji: 'raishuu toukyou e ikimasu.', meaning: '다음 주에 도쿄에 갑니다.' },
-        { jp: 'らいげつ しけんが あります。', romaji: 'raigetsu shiken ga arimasu.', meaning: '다음 달에 시험이 있습니다.' },
-        { jp: 'らいねん にほんへ いきます。', romaji: 'rainen nihon e ikimasu.', meaning: '내년에 일본에 갑니다.' },
-        { jp: 'この いすは らくです。', romaji: 'kono isu wa raku desu.', meaning: '이 의자는 편합니다.' },
-        { jp: 'どうぶつえんで らいおんを みました。', romaji: 'doubutsuen de raion o mimashita.', meaning: '동물원에서 사자를 보았습니다.' },
-        { jp: 'あかい らんどせるを せおいます。', romaji: 'akai randoseru o seoimasu.', meaning: '빨간 란도셀을 멥니다.' }
+        { jp: 'ゆうめいな みせで らーめんを たべます。', romaji: 'yuumei na mise de raamen o tabemasu.', meaning: '유명한 가게에서 라멘을 먹습니다.' },
+        { jp: 'らいしゅう また にほんへ きます。', romaji: 'raishuu mata nihon e kimasu.', meaning: '다음 주에 다시 일본에 옵니다.' },
+        { jp: 'らいねんは おきなわへ いきたいです。', romaji: 'rainen wa okinawa e ikitai desu.', meaning: '내년에는 오키나와에 가고 싶습니다.' },
+        { jp: 'たくしーで いくと らくです。', romaji: 'takushii de iku to raku desu.', meaning: '택시로 가면 편합니다.' },
+        { jp: 'あさ らじおを ききます。', romaji: 'asa rajio o kikimasu.', meaning: '아침에 라디오를 듣습니다.' }
       ]
     },
     {
@@ -1269,24 +1334,18 @@
         { d: 'M 68 22 C 74 44, 72 68, 48 80', tip: '2획: 오른쪽 획을 길게 내리며 아래로 휘어 긋습니다.' }
       ],
       words: [
-        { emoji: '🍎', jp: 'りんご', romaji: 'ringo', meaning: '사과' },
-        { emoji: '🍳', jp: 'りょうり', romaji: 'ryouri', meaning: '요리' },
         { emoji: '✈️', jp: 'りょこう', romaji: 'ryokou', meaning: '여행' },
-        { emoji: '🐿️', jp: 'りす', romaji: 'risu', meaning: '다람쥐' },
-        { emoji: '💡', jp: 'りゆう', romaji: 'riyuu', meaning: '이유' },
-        { emoji: '👪', jp: 'りょうしん', romaji: 'ryoushin', meaning: '부모님' },
-        { emoji: '🏛️', jp: 'りっぱ', romaji: 'rippa', meaning: '훌륭함 / 멋짐' },
-        { emoji: '🔄', jp: 'りよう', romaji: 'riyou', meaning: '이용' }
+        { emoji: '🍳', jp: 'りょうり', romaji: 'ryouri', meaning: '요리' },
+        { emoji: '🍎', jp: 'りんご', romaji: 'ringo', meaning: '사과' },
+        { emoji: '🔄', jp: 'りよう', romaji: 'riyou', meaning: '이용' },
+        { emoji: '👪', jp: 'りょうしん', romaji: 'ryoushin', meaning: '부모님' }
       ],
       examples: [
-        { jp: 'りんごを たべます。', romaji: 'ringo o tabemasu.', meaning: '사과를 먹습니다.' },
-        { jp: 'りょうりを つくります。', romaji: 'ryouri o tsukurimasu.', meaning: '요리를 만듭니다.' },
-        { jp: 'にほんへ りょこうに いきます。', romaji: 'nihon e ryokou ni ikimasu.', meaning: '일본으로 여행을 갑니다.' },
-        { jp: 'こうえんで りすを みました。', romaji: 'kouen de risu o mimashita.', meaning: '공원에서 다람쥐를 보았습니다.' },
-        { jp: 'りゆうを せつめいします。', romaji: 'riyuu o setsumei shimasu.', meaning: '이유를 설명합니다.' },
-        { jp: 'りょうしんは げんきです。', romaji: 'ryoushin wa genki desu.', meaning: '부모님은 건강하십니다.' },
-        { jp: 'りっぱな たてものです。', romaji: 'rippa na tatemono desu.', meaning: '훌륭한 건물입니다.' },
-        { jp: 'ちかてつを りようします。', romaji: 'chikatetsu o riyou shimasu.', meaning: '지하철을 이용합니다.' }
+        { jp: 'ともだちと にほんへ りょこうに いきます。', romaji: 'tomodachi to nihon e ryokou ni ikimasu.', meaning: '친구와 일본으로 여행을 갑니다.' },
+        { jp: 'おいしい にほんりょうりを たべます。', romaji: 'oishii nihonryouri o tabemasu.', meaning: '맛있는 일본 요리를 먹습니다.' },
+        { jp: 'あかい りんごを かいます。', romaji: 'akai ringo o kaimasu.', meaning: '빨간 사과를 삽니다.' },
+        { jp: 'ちかてつを りようして いきます。', romaji: 'chikatetsu o riyou shite ikimasu.', meaning: '지하철을 이용해서 갑니다.' },
+        { jp: 'りょうしんに おみやげを わたします。', romaji: 'ryoushin ni omiyage o watashimasu.', meaning: '부모님께 기념품을 드립니다.' }
       ]
     },
     {
@@ -1307,24 +1366,18 @@
         { d: 'M 28 24 L 68 22 L 36 52 C 54 46, 76 52, 76 68 C 76 80, 56 84, 44 76 C 38 72, 46 64, 56 68', tip: '1획: 캥거루 주머니 고리를 감아 마무리하는 한 획으로 씁니다.' }
       ],
       words: [
-        { emoji: '🏠', jp: 'るす', romaji: 'rusu', meaning: '부재중 / 집 비움' },
-        { emoji: '📞', jp: 'るすばんでんわ', romaji: 'rusubandenwa', meaning: '자동응답전화' },
+        { emoji: '🚶', jp: 'あるく', romaji: 'aruku', meaning: '걷다' },
+        { emoji: '🌙', jp: 'よる', romaji: 'yoru', meaning: '밤' },
         { emoji: '📋', jp: 'るーる', romaji: 'ruuru', meaning: '규칙 / 룰' },
-        { emoji: '💎', jp: 'るびー', romaji: 'rubii', meaning: '루비' },
-        { emoji: '🔁', jp: 'るーぷ', romaji: 'ruupu', meaning: '반복 / 루프' },
         { emoji: '🗺️', jp: 'るーと', romaji: 'ruuto', meaning: '경로 / 루트' },
-        { emoji: '👯', jp: 'るいじ', romaji: 'ruiji', meaning: '유사 / 비슷함' },
-        { emoji: '🎶', jp: 'るんるん', romaji: 'runrun', meaning: '룰루랄라 (신나는 모양)' }
+        { emoji: '🏠', jp: 'るす', romaji: 'rusu', meaning: '부재중' }
       ],
       examples: [
-        { jp: 'きょうは るすです。', romaji: 'kyou wa rusu desu.', meaning: '오늘은 부재중입니다.' },
-        { jp: 'るすばんでんわに メッセージを いれます。', romaji: 'rusubandenwa ni messeeji o iremasu.', meaning: '자동응답전화에 메시지를 남깁니다.' },
-        { jp: 'るーるを まもります。', romaji: 'ruuru o mamorimasu.', meaning: '규칙을 지킵니다.' },
-        { jp: 'あかい るびーが ひかります。', romaji: 'akai rubii ga hikarimasu.', meaning: '빨간 루비가 빛납니다.' },
-        { jp: 'おなじ きょくが るーぷします。', romaji: 'onaji kyoku ga ruupu shimasu.', meaning: '같은 곡이 반복됩니다.' },
-        { jp: 'あたらしい るーとを さがします。', romaji: 'atarashii ruuto o sagashimasu.', meaning: '새로운 경로를 찾습니다.' },
-        { jp: 'るいじした もんだいを ときます。', romaji: 'ruiji shita mondai o tokimasu.', meaning: '유사한 문제를 풉니다.' },
-        { jp: 'るんるんで でかけます。', romaji: 'runrun de dekakemasu.', meaning: '룰루랄라 신나게 외출합니다.' }
+        { jp: 'えきから ほてるまで あるきます。', romaji: 'eki kara hoteru made arukimasu.', meaning: '역에서 호텔까지 걸어갑니다.' },
+        { jp: 'よるに ともだちと ごはんを たべます。', romaji: 'yoru ni tomodachi to gohan o tabemasu.', meaning: '밤에 친구와 밥을 먹습니다.' },
+        { jp: 'でんしゃの なかの るーるを まもります。', romaji: 'densha no naka no ruuru o mamorimasu.', meaning: '전철 안의 규칙을 지킵니다.' },
+        { jp: 'かんこうの るーとを きめます。', romaji: 'kankou no ruuto o kimemasu.', meaning: '관광 경로를 정합니다.' },
+        { jp: 'きょうは いえが るすです。', romaji: 'kyou wa ie ga rusu desu.', meaning: '오늘은 집이 부재중입니다.' }
       ]
     },
     {
@@ -1346,24 +1399,18 @@
         { d: 'M 24 38 C 44 26, 74 28, 74 44 C 74 56, 42 64, 34 62 C 48 64, 62 76, 78 76', tip: '2획: 레슬링 자세 곡선과 뻗은 다리를 이어 씁니다.' }
       ],
       words: [
-        { emoji: '🍋', jp: 'れもん', romaji: 'remon', meaning: '레몬' },
-        { emoji: '🧊', jp: 'れいぞうこ', romaji: 'reizouko', meaning: '냉장고' },
-        { emoji: '📜', jp: 'れきし', romaji: 'rekishi', meaning: '역사' },
-        { emoji: '✍️', jp: 'れんしゅう', romaji: 'renshuu', meaning: '연습' },
-        { emoji: '📱', jp: 'れんらく', romaji: 'renraku', meaning: '연락' },
-        { emoji: '🍽️', jp: 'れすとらん', romaji: 'resutoran', meaning: '레스토랑 / 식당' },
         { emoji: '🧾', jp: 'れしーと', romaji: 'reshiito', meaning: '영수증' },
-        { emoji: '🚶', jp: 'れつ', romaji: 'retsu', meaning: '줄 / 대열' }
+        { emoji: '🍽️', jp: 'れすとらん', romaji: 'resutoran', meaning: '레스토랑 / 식당' },
+        { emoji: '🚶', jp: 'れつ', romaji: 'retsu', meaning: '줄 / 대열' },
+        { emoji: '📱', jp: 'れんらく', romaji: 'renraku', meaning: '연락' },
+        { emoji: '✍️', jp: 'れんしゅう', romaji: 'renshuu', meaning: '연습' }
       ],
       examples: [
-        { jp: 'れもんを しぼります。', romaji: 'remon o shiborimasu.', meaning: '레몬을 짭니다.' },
-        { jp: 'れいぞうこに ぎゅうにゅうが あります。', romaji: 'reizouko ni gyuunyuu ga arimasu.', meaning: '냉장고에 우유가 있습니다.' },
-        { jp: 'にほんの れきしを べんきょうします。', romaji: 'nihon no rekishi o benkyou shimasu.', meaning: '일본의 역사를 공부합니다.' },
-        { jp: 'まいにち かんじを れんしゅうします。', romaji: 'mainichi kanji o renshuu shimasu.', meaning: '매일 한자를 연습합니다.' },
-        { jp: 'ともだちに れんらくします。', romaji: 'tomodachi ni renraku shimasu.', meaning: '친구에게 연락합니다.' },
+        { jp: 'れしーとを ください。', romaji: 'reshiito o kudasai.', meaning: '영수증 주세요.' },
         { jp: 'れすとらんで ばんごはんを たべます。', romaji: 'resutoran de bangohan o tabemasu.', meaning: '레스토랑에서 저녁밥을 먹습니다.' },
-        { jp: 'れしーとを もらいます。', romaji: 'reshiito o moraimasu.', meaning: '영수증을 받습니다.' },
-        { jp: 'れつに ならびます。', romaji: 'retsu ni narabimasu.', meaning: '줄을 섭니다.' }
+        { jp: 'にんきの おみせの れつに ならびます。', romaji: 'ninki no omise no retsu ni narabimasu.', meaning: '인기 가게의 줄에 섭니다.' },
+        { jp: 'ほてるに れんらくします。', romaji: 'hoteru ni renraku shimasu.', meaning: '호텔에 연락합니다.' },
+        { jp: 'にほんごの かいわを れんしゅうします。', romaji: 'nihongo no kaiwa o renshuu shimasu.', meaning: '일본어 회화를 연습합니다.' }
       ]
     },
     {
@@ -1384,23 +1431,18 @@
         { d: 'M 28 24 L 68 22 L 36 52 C 54 46, 76 52, 76 68 C 76 80, 52 84, 36 78', tip: '1획: 롤러 스케이트 바퀴처럼 둥글게 감아 한 획으로 씁니다.' }
       ],
       words: [
-        { emoji: '🕯️', jp: 'ろうそく', romaji: 'rousoku', meaning: '양초' },
+        { emoji: '🏨', jp: 'ろびー', romaji: 'robii', meaning: '로비' },
+        { emoji: '6️⃣', jp: 'ろく', romaji: 'roku', meaning: '육 (6)' },
         { emoji: '🏢', jp: 'ろうか', romaji: 'rouka', meaning: '복도' },
-        { emoji: '🤖', jp: 'ろぼっと', romaji: 'robotto', meaning: '로봇' },
-        { emoji: '🚀', jp: 'ろけっと', romaji: 'roketto', meaning: '로켓' },
-        { emoji: '👴', jp: 'ろうじん', romaji: 'roujin', meaning: '노인' },
-        { emoji: '🔓', jp: 'ろっく', romaji: 'rokku', meaning: '잠금 / 록' },
+        { emoji: '🛣️', jp: 'どうろ', romaji: 'douro', meaning: '도로' },
         { emoji: '🔤', jp: 'ろーまじ', romaji: 'roomaji', meaning: '로마자' }
       ],
       examples: [
-        { jp: 'ろうそくに ひを つけます。', romaji: 'rousoku ni hi o tsukemasu.', meaning: '양초에 불을 붙입니다.' },
-        { jp: 'ろうかを はしりません。', romaji: 'rouka o hashirimasen.', meaning: '복도를 달리지 않습니다.' },
-        { jp: 'ろぼっとを つくります。', romaji: 'robotto o tsukurimasu.', meaning: '로봇을 만듭니다.' },
-        { jp: 'ろけっとが うちゅうへ とびます。', romaji: 'roketto ga uchuu e tobimasu.', meaning: '로켓이 우주로 날아갑니다.' },
-        { jp: 'りんごが ろっこ あります。', romaji: 'ringo ga rokko arimasu.', meaning: '사과가 6개 있습니다.' },
-        { jp: 'ろうじんに せきを ゆずります。', romaji: 'roujin ni seki o yuzurimasu.', meaning: '노인에게 자리를 양보합니다.' },
-        { jp: 'どあを ろっくします。', romaji: 'doa o rokku shimasu.', meaning: '문을 잠급니다.' },
-        { jp: 'なまえを ろーまじで かきます。', romaji: 'namae o roomaji de kakimasu.', meaning: '이름을 로마자로 씁니다.' }
+        { jp: 'ほてるの ろびーで まちます。', romaji: 'hoteru no robii de machimasu.', meaning: '호텔 로비에서 기다립니다.' },
+        { jp: 'ろくじに ほてるを でます。', romaji: 'rokuji ni hoteru o demasu.', meaning: '6시에 호텔에서 나옵니다.' },
+        { jp: 'ろうかを しずかに あるきます。', romaji: 'rouka o shizuka ni arukimasu.', meaning: '복도를 조용히 걷습니다.' },
+        { jp: 'ひろい どうろを わたります。', romaji: 'hiroi douro o watarimasu.', meaning: '넓은 도로를 건넙니다.' },
+        { jp: 'えきの なまえを ろーまじで よみます。', romaji: 'eki no namae o roomaji de yomimasu.', meaning: '역 이름을 로마자로 읽습니다.' }
       ]
     },
 
@@ -1425,23 +1467,17 @@
       ],
       words: [
         { emoji: '🙋', jp: 'わたし', romaji: 'watashi', meaning: '나 / 저' },
-        { emoji: '🐊', jp: 'わに', romaji: 'wani', meaning: '악어' },
-        { emoji: '🧑', jp: 'わかい', romaji: 'wakai', meaning: '젊다 / 어리다' },
-        { emoji: '😂', jp: 'わらう', romaji: 'warau', meaning: '웃다' },
         { emoji: '💡', jp: 'わかる', romaji: 'wakaru', meaning: '알다 / 이해하다' },
-        { emoji: '💭', jp: 'わすれる', romaji: 'wasureru', meaning: '잊다 / 잊어버리다' },
-        { emoji: '💔', jp: 'われる', romaji: 'wareru', meaning: '깨지다 / 부서지다' },
-        { emoji: '🧣', jp: 'わたす', romaji: 'watasu', meaning: '건네주다 / 넘겨주다' }
+        { emoji: '💭', jp: 'わすれる', romaji: 'wasureru', meaning: '잊다 / 두고 오다' },
+        { emoji: '🧑', jp: 'わかい', romaji: 'wakai', meaning: '젊다 / 어리다' },
+        { emoji: '🤝', jp: 'わたす', romaji: 'watasu', meaning: '건네주다' }
       ],
       examples: [
-        { jp: 'わたしは がくせいです。', romaji: 'watashi wa gakusei desu.', meaning: '저는 학생입니다.' },
-        { jp: 'かわに わにが います。', romaji: 'kawa ni wani ga imasu.', meaning: '강에 악어가 있습니다.' },
-        { jp: 'あの ひとは わかいです。', romaji: 'ano hito wa wakai desu.', meaning: '저 사람은 젊습니다.' },
-        { jp: 'みんなで わらいます。', romaji: 'minna de waraimasu.', meaning: '다 함께 웃습니다.' },
-        { jp: 'いみが わかります。', romaji: 'imi ga wakarimasu.', meaning: '의미를 알겠습니다.' },
-        { jp: 'かさを わすれます。', romaji: 'kasa o wasuremasu.', meaning: '우산을 잊어버립니다.' },
-        { jp: 'こっぷが われます。', romaji: 'koppu ga waremasu.', meaning: '컵이 깨집니다.' },
-        { jp: 'てがみを わたします。', romaji: 'tegami o watashimasu.', meaning: '편지를 건네줍니다.' }
+        { jp: 'わたしは かんこくから きました。', romaji: 'watashi wa kankoku kara kimashita.', meaning: '저는 한국에서 왔습니다.' },
+        { jp: 'はい、よく わかりました。', romaji: 'hai, yoku wakarimashita.', meaning: '네, 잘 알겠습니다.' },
+        { jp: 'でんしゃに かさを わすれました。', romaji: 'densha ni kasa o wasuremashita.', meaning: '전철에 우산을 두고 내렸습니다.' },
+        { jp: 'わかい ひとが たくさん います。', romaji: 'wakai hito ga takusan imasu.', meaning: '젊은 사람들이 많이 있습니다.' },
+        { jp: 'ぱすぽーとを わたします。', romaji: 'pasupooto o watashimasu.', meaning: '여권을 건네줍니다.' }
       ]
     },
     {
@@ -1464,14 +1500,14 @@
         { d: 'M 36 52 C 52 44, 76 48, 76 66 C 76 78, 54 84, 34 78 C 24 74, 28 62, 46 60', tip: '3획: 오징어 다리처럼 아래 곡선을 감아 마무리합니다.' }
       ],
       words: [
-        { emoji: '🔗', jp: '〜を (조사)', romaji: '~o', meaning: '~을 / ~를 (목적격 조사)' },
-        { emoji: '🚶', jp: 'みちを わたる', romaji: 'michi o wataru', meaning: '길을 건너다 (장소 경유/이동)' },
-        { emoji: '🎓', jp: 'だいがくを でる', romaji: 'daigaku o deru', meaning: '대학을 졸업하다 (출발점/이탈)' }
+        { emoji: '🎫', jp: 'きっぷを かう', romaji: 'kippu o kau', meaning: '표를 사다' },
+        { emoji: '📷', jp: 'しゃしんを とる', romaji: 'shashin o toru', meaning: '사진을 찍다' },
+        { emoji: '🚶', jp: 'みちを わたる', romaji: 'michi o wataru', meaning: '길을 건너다' }
       ],
       examples: [
-        { jp: 'みずを のみます。', romaji: 'mizu o nomimasu.', meaning: '물을 마십니다.' },
-        { jp: 'おうだんほどうを わたります。', romaji: 'oudanhodou o watarimasu.', meaning: '횡단보도를 건넙니다.' },
-        { jp: 'だいがくを でて はたらきます。', romaji: 'daigaku o dete hatarakimasu.', meaning: '대학을 졸업하고 일합니다.' }
+        { jp: 'けんばいきで きっぷを かいます。', romaji: 'kenbaiki de kippu o kaimasu.', meaning: '발권기에서 표를 삽니다.' },
+        { jp: 'ここで しゃしんを とります。', romaji: 'koko de shashin o torimasu.', meaning: '여기서 사진을 찍습니다.' },
+        { jp: 'おうだんほどうを わたります。', romaji: 'oudanhodou o watarimasu.', meaning: '횡단보도를 건넙니다.' }
       ]
     },
     {
@@ -1492,18 +1528,18 @@
         { d: 'M 38 22 C 34 44, 28 66, 26 76 C 36 60, 52 46, 62 52 C 70 58, 62 76, 78 72', tip: '1획: 음목걸이 꼬리처럼 내려왔다가 곡선으로 이어 한 획으로 씁니다.' }
       ],
       words: [
-        { emoji: '📕', jp: 'ほん', romaji: 'hon', meaning: '책 (단어 끝 ん)' },
         { emoji: '🍞', jp: 'ぱん', romaji: 'pan', meaning: '빵 (단어 끝 ん)' },
+        { emoji: '📕', jp: 'ほん', romaji: 'hon', meaning: '책 (단어 끝 ん)' },
         { emoji: '🚃', jp: 'でんしゃ', romaji: 'densha', meaning: '전철 (단어 중간 ん)' },
-        { emoji: '✏️', jp: 'えんぴつ', romaji: 'enpitsu', meaning: '연필 (단어 중간 ん)' },
-        { emoji: '🎵', jp: 'おんがく', romaji: 'ongaku', meaning: '음악 (단어 중간 ん)' }
+        { emoji: '🏪', jp: 'こんびに', romaji: 'konbini', meaning: '편의점 (단어 중간 ん)' },
+        { emoji: '♨️', jp: 'おんせん', romaji: 'onsen', meaning: '온천 (중간·끝 ん)' }
       ],
       examples: [
-        { jp: 'としょかんで ほんを かります。', romaji: 'toshokan de hon o karimasu.', meaning: '도서관에서 책을 빌립니다.' },
         { jp: 'あさごはんに ぱんを たべます。', romaji: 'asagohan ni pan o tabemasu.', meaning: '아침밥으로 빵을 먹습니다.' },
-        { jp: 'でんしゃで かいしゃへ いきます。', romaji: 'densha de kaisha e ikimasu.', meaning: '전철로 회사에 갑니다.' },
-        { jp: 'えんぴつで なまえを かきます。', romaji: 'enpitsu de namae o kakimasu.', meaning: '연필로 이름을 씁니다.' },
-        { jp: 'へやで おんがくを ききます。', romaji: 'heya de ongaku o kikimasu.', meaning: '방에서 음악을 듣습니다.' }
+        { jp: 'ほんやで にほんの ほんを かいます。', romaji: 'honya de nihon no hon o kaimasu.', meaning: '서점에서 일본 책을 삽니다.' },
+        { jp: 'でんしゃで とうきょうへ いきます。', romaji: 'densha de toukyou e ikimasu.', meaning: '전철로 도쿄에 갑니다.' },
+        { jp: 'こんびにで おにぎりを かいます。', romaji: 'konbini de onigiri o kaimasu.', meaning: '편의점에서 주먹밥을 삽니다.' },
+        { jp: 'はこねの おんせんに はいります。', romaji: 'hakone no onsen ni hairimasu.', meaning: '하코네 온천에 들어갑니다.' }
       ]
     }
   ];
@@ -1566,3 +1602,5 @@
   global.HIRAGANA_DATA = HIRAGANA_DATA;
   global.HIRAGANA_ADVANCED_RULES = HIRAGANA_ADVANCED_RULES;
 })(window);
+
+가타카나 DB 파일이나 형용사·동사 DB 파일도 이어서 같은 수준으로 정비해 드릴까요?
