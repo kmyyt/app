@@ -1,4 +1,4 @@
-// 히라가나 기본·심화 학습, 정밀 SVG 획순 애니메이션, 카테고리별 학습 모듈 (StudyModule)
+// 히라가나·가타카나 기본·심화 학습, 정밀 SVG 획순 애니메이션, 카테고리별 학습 모듈 (StudyModule)
 const StudyModule = (() => {
   let currentCategory = 'hiragana';
   let currentMode = 'chart'; // 'chart' | 'advanced_chart' | 'flashcard' | 'stroke' | 'mnemonic' | 'examples'
@@ -16,7 +16,8 @@ const StudyModule = (() => {
   let strokeCurrentStep = 0;
   let mnemonicQuizSelection = {};
 
-  const ROWS = ['あ행', 'か행', 'さ행', 'た행', 'な행', 'は행', 'ま행', 'や행', 'ら행', 'わ행'];
+  const HIRAGANA_ROWS = ['あ행', 'か행', 'さ행', 'た행', 'な행', 'は행', 'ま행', 'や행', 'ら행', 'わ행'];
+  const KATAKANA_ROWS = ['ア행', 'カ행', 'サ행', 'タ행', 'ナ행', 'ハ행', 'マ행', 'ヤ행', 'ラ행', 'ワ행'];
 
   const HIRAGANA_ROWS_SLOTS = [
     { row: 'あ행', slots: ['h_a', 'h_i', 'h_u', 'h_e', 'h_o'] },
@@ -31,7 +32,20 @@ const StudyModule = (() => {
     { row: 'わ행', slots: ['h_wa', null, 'h_n', null, 'h_wo'] }
   ];
 
-  // 첨부된 '획순 참고 파일.html' 기준 히라가나 기본 46자 표준 SVG 획순 데이터
+  const KATAKANA_ROWS_SLOTS = [
+    { row: 'ア행', slots: ['k_a', 'k_i', 'k_u', 'k_e', 'k_o'] },
+    { row: 'カ행', slots: ['k_ka', 'k_ki', 'k_ku', 'k_ke', 'k_ko'] },
+    { row: 'サ행', slots: ['k_sa', 'k_si', 'k_su', 'k_se', 'k_so'] },
+    { row: 'タ행', slots: ['k_ta', 'k_ti', 'k_tu', 'k_te', 'k_to'] },
+    { row: 'ナ행', slots: ['k_na', 'k_ni', 'k_nu', 'k_ne', 'k_no'] },
+    { row: 'ハ행', slots: ['k_ha', 'k_hi', 'k_hu', 'k_he', 'k_ho'] },
+    { row: 'マ행', slots: ['k_ma', 'k_mi', 'k_mu', 'k_me', 'k_mo'] },
+    { row: 'ヤ행', slots: ['k_ya', null, 'k_yu', null, 'k_yo'] },
+    { row: 'ラ행', slots: ['k_ra', 'k_ri', 'k_ru', 'k_re', 'k_ro'] },
+    { row: 'ワ행', slots: ['k_wa', null, 'k_n', null, 'k_wo'] }
+  ];
+
+  // 히라가나 기본 46자 표준 SVG 획순 데이터
   const BASE_STROKE_MAP = {
     'あ': ['M 24 32 Q 50 30 76 28', 'M 48 14 Q 45 50 47 84', 'M 64 42 C 54 68 30 82 24 68 C 18 54 44 38 66 48 C 82 55 80 78 60 86'],
     'い': ['M 30 24 C 28 50 30 72 36 80 L 44 68', 'M 68 28 C 74 44 76 62 72 76'],
@@ -90,6 +104,10 @@ const StudyModule = (() => {
   const HANDAKUTEN_MAP = { 'ぱ': 'は', 'ぴ': 'ひ', 'ぷ': 'ふ', 'ぺ': 'へ', 'ぽ': 'ほ' };
   const SMALL_KANA_MAP = { 'ゃ': 'や', 'ゅ': 'ゆ', 'ょ': 'よ', 'っ': 'つ', 'ぁ': 'あ', 'ぃ': 'い', 'ぅ': 'う', 'ぇ': 'え', 'ぉ': 'お' };
 
+  function isKanaCategory(cat = currentCategory) {
+    return cat === 'hiragana' || cat === 'katakana';
+  }
+
   function scaleSvgPath(pathStr, scale = 0.66, offsetX = 16, offsetY = 26) {
     return pathStr.replace(/(-?\d+(\.\d+)?)\s+(-?\d+(\.\d+)?)/g, (match, x, _, y) => {
       const nx = (parseFloat(x) * scale + offsetX).toFixed(1);
@@ -140,18 +158,42 @@ const StudyModule = (() => {
     if (window.ContentDB && typeof window.ContentDB.getHiraganaBasic === 'function') {
       return window.ContentDB.getHiraganaBasic();
     }
-    return getAllItems().filter(item => item.category === 'hiragana' && item.subType !== 'dakuon' && item.subType !== 'handakuon' && item.subType !== 'yoon');
+    return getAllItems().filter(
+      item => item.category === 'hiragana' && !['dakuon', 'handakuon', 'yoon'].includes(item.subType)
+    );
   }
 
   function getHiraganaAdvancedList(subType = 'all') {
     if (window.ContentDB && typeof window.ContentDB.getHiraganaAdvanced === 'function') {
       return window.ContentDB.getHiraganaAdvanced(subType);
     }
-    return [];
+    const adv = getAllItems().filter(
+      item => item.category === 'hiragana' && ['dakuon', 'handakuon', 'yoon'].includes(item.subType)
+    );
+    if (!subType || subType === 'all') return adv;
+    return adv.filter(item => item.subType === subType);
   }
 
   function getHiraganaAllList() {
     return [...getHiraganaBasicList(), ...getHiraganaAdvancedList('all')];
+  }
+
+  function getKatakanaBasicList() {
+    return getAllItems().filter(
+      item => item.category === 'katakana' && !['dakuon', 'handakuon', 'yoon'].includes(item.subType)
+    );
+  }
+
+  function getKatakanaAdvancedList(subType = 'all') {
+    const adv = getAllItems().filter(
+      item => item.category === 'katakana' && ['dakuon', 'handakuon', 'yoon'].includes(item.subType)
+    );
+    if (!subType || subType === 'all') return adv;
+    return adv.filter(item => item.subType === subType);
+  }
+
+  function getKatakanaAllList() {
+    return [...getKatakanaBasicList(), ...getKatakanaAdvancedList('all')];
   }
 
   function getItemsByCategory(category) {
@@ -161,6 +203,9 @@ const StudyModule = (() => {
     if (category === 'hiragana') {
       return getHiraganaAllList();
     }
+    if (category === 'katakana') {
+      return getKatakanaAllList();
+    }
     const all = getAllItems();
     if (!category || category === 'all') return all;
     return all.filter(item => item.category === category);
@@ -168,6 +213,9 @@ const StudyModule = (() => {
 
   function getItemById(id) {
     if (!id) return null;
+    if (window.ContentDB && typeof window.ContentDB.getById === 'function') {
+      return window.ContentDB.getById(id) || getAllItems().find(item => item.id === id) || null;
+    }
     return getAllItems().find(item => item.id === id) || null;
   }
 
@@ -187,8 +235,22 @@ const StudyModule = (() => {
     customPool = null;
   }
 
-  // 글자(단일 히라가나 / 탁음·반탁음 / 요음 2글자 등)의 획순 목록 생성
+  // 글자(단일 히라가나·가타카나 / 탁음·반탁음 / 요음 2글자 등)의 획순 목록 생성
   function buildCharacterStrokeList(item) {
+    // 1) 아이템 자체에 strokes 배열(katakana.js 등)이 정의되어 있으면 우선 사용
+    if (Array.isArray(item?.strokes) && item.strokes.length > 0) {
+      const cleanText = String(item?.jp || 'ア').replace('(な)', '').replace(/\s+/g, '').trim();
+      const chars = Array.from(cleanText || 'ア');
+      const strokes = item.strokes.map((s, idx) => ({
+        charIndex: typeof s.charIndex === 'number' ? s.charIndex : 0,
+        char: chars[0] || item.jp || '',
+        d: typeof s === 'string' ? s : s.d,
+        tip: (typeof s === 'object' && s.tip) ? s.tip : `${idx + 1}획: 획순 방향에 맞게 긋습니다.`
+      }));
+      return { chars: chars.length > 1 && strokes.some(s => s.charIndex > 0) ? chars : [cleanText || 'ア'], strokes };
+    }
+
+    // 2) 히라가나 기본·심화 조합형 SVG 경로 자동 생성
     const cleanText = String(item?.jp || 'あ').replace('(な)', '').replace(/\s+/g, '').trim();
     const chars = Array.from(cleanText || 'あ');
     const result = [];
@@ -258,13 +320,27 @@ const StudyModule = (() => {
   function syncSubTabVisibility() {
     const hiraBar = document.getElementById('hiraganaSubTabs');
     const genBar = document.getElementById('generalSubTabs');
-    const isHira = currentCategory === 'hiragana' && !customPool;
+    const isKana = isKanaCategory(currentCategory) && !customPool;
 
-    hiraBar?.classList.toggle('hidden', !isHira);
-    genBar?.classList.toggle('hidden', isHira);
+    hiraBar?.classList.toggle('hidden', !isKana);
+    genBar?.classList.toggle('hidden', isKana);
 
-    const visibleBar = isHira ? hiraBar : genBar;
-    const buttons = Array.from(visibleBar?.querySelectorAll('.sub-btn') || []);
+    // 심화 50음도 탭 버튼은 해당 영역에 심화 데이터가 있을 때만 노출
+    if (isKana && hiraBar) {
+      const hasAdv = currentCategory === 'hiragana'
+        ? getHiraganaAdvancedList('all').length > 0
+        : getKatakanaAdvancedList('all').length > 0;
+      const advBtn = hiraBar.querySelector('[data-mode="advanced_chart"]');
+      if (advBtn) {
+        advBtn.classList.toggle('hidden', !hasAdv);
+        if (!hasAdv && currentMode === 'advanced_chart') {
+          currentMode = 'chart';
+        }
+      }
+    }
+
+    const visibleBar = isKana ? hiraBar : genBar;
+    const buttons = Array.from(visibleBar?.querySelectorAll('.sub-btn:not(.hidden)') || []);
     const hasCurrent = buttons.some(b => b.dataset.mode === currentMode);
     if (!hasCurrent && buttons.length) {
       currentMode = buttons[0].dataset.mode;
@@ -279,10 +355,13 @@ const StudyModule = (() => {
     fcIndex = 0;
     fcFlipped = false;
     selectedRow = 'all';
+    advSubFilter = 'all';
 
-    const list = currentCategory === 'hiragana' && !customPool
-      ? getHiraganaBasicList()
-      : getItemsByCategory(currentCategory);
+    let list = [];
+    if (!customPool && currentCategory === 'hiragana') list = getHiraganaBasicList();
+    else if (!customPool && currentCategory === 'katakana') list = getKatakanaBasicList();
+    else list = getItemsByCategory(currentCategory);
+
     if (list.length) {
       activeCharId = list[0].id;
     }
@@ -314,13 +393,18 @@ const StudyModule = (() => {
       if (currentMode === 'examples' || currentMode === 'stroke') return getHiraganaAllList();
       return getHiraganaBasicList();
     }
+    if (currentCategory === 'katakana') {
+      if (currentMode === 'advanced_chart') return getKatakanaAdvancedList(advSubFilter);
+      if (currentMode === 'examples' || currentMode === 'stroke') return getKatakanaAllList();
+      return getKatakanaBasicList();
+    }
     return getItemsByCategory(currentCategory);
   }
 
   function getActiveSpeakingText() {
     const list = getActiveStudyList();
     const item = getItemById(activeCharId) || list[fcIndex] || list[0];
-    if (!item) return 'あ';
+    if (!item) return currentCategory === 'katakana' ? 'ア' : 'あ';
     if (currentMode === 'examples' && Array.isArray(item.words) && item.words[0]) {
       return item.words[0].jp;
     }
@@ -368,10 +452,13 @@ const StudyModule = (() => {
     const prog = DB.getCategoryProgress(targetItems, category);
     const reviewCount = DB.getReviewNeededItems(targetItems, category).length;
 
+    const hiraAdvCount = getHiraganaAdvancedList('all').length;
+    const kataAdvCount = getKatakanaAdvancedList('all').length;
+
     const catTitleMap = {
       all: '필터 선택 항목',
-      hiragana: '히라가나 (기본 46자 + 심화 58자)',
-      katakana: '가타카나',
+      hiragana: hiraAdvCount > 0 ? `히라가나 (기본 46자 + 심화 ${hiraAdvCount}자)` : '히라가나 (50음도 46자)',
+      katakana: kataAdvCount > 0 ? `가타카나 (기본 46자 + 심화 ${kataAdvCount}자)` : '가타카나 (50음도 46자)',
       noun: '명사',
       i_adj: 'い형용사',
       na_adj: 'な형용사',
@@ -432,9 +519,9 @@ const StudyModule = (() => {
       return;
     }
 
-    if (currentCategory === 'hiragana' && !customPool) {
-      if (currentMode === 'chart') renderHiraganaChart(container, onProgressChange);
-      else if (currentMode === 'advanced_chart') renderAdvancedHiraganaChart(container, onProgressChange);
+    if (isKanaCategory(currentCategory) && !customPool) {
+      if (currentMode === 'chart') renderKanaChart(container, onProgressChange);
+      else if (currentMode === 'advanced_chart') renderAdvancedKanaChart(container, onProgressChange);
       else if (currentMode === 'flashcard') renderFlashcard(container, items, onProgressChange);
       else if (currentMode === 'stroke') renderStrokeAndTrace(container, items, onProgressChange);
       else if (currentMode === 'mnemonic') renderMnemonicTab(container, items, onProgressChange);
@@ -447,19 +534,22 @@ const StudyModule = (() => {
     }
   }
 
-  // 1. 기본 50음도 표
-  function renderHiraganaChart(container, onProgressChange) {
-    const hiraList = getHiraganaBasicList();
-    const mapById = new Map(hiraList.map(item => [item.id, item]));
+  // 1. 기본 50음도 표 (히라가나 & 가타카나 공용)
+  function renderKanaChart(container, onProgressChange) {
+    const isKata = currentCategory === 'katakana';
+    const kanaList = isKata ? getKatakanaBasicList() : getHiraganaBasicList();
+    const rowSlots = isKata ? KATAKANA_ROWS_SLOTS : HIRAGANA_ROWS_SLOTS;
+    const titleLabel = isKata ? '가타카나 기본 50음도 표 (46자)' : '히라가나 기본 50음도 표 (46자)';
+    const mapById = new Map(kanaList.map(item => [item.id, item]));
 
-    const tilesHtml = HIRAGANA_ROWS_SLOTS.map(rowObj => {
+    const tilesHtml = rowSlots.map(rowObj => {
       return rowObj.slots.map(slotId => {
         if (!slotId || !mapById.has(slotId)) {
           return `<div class="char-tile empty-slot" aria-hidden="true"></div>`;
         }
         const item = mapById.get(slotId);
-        const st = DB.getStatus(item.id, 'hiragana');
-        const fav = DB.isFavorite(item.id, 'hiragana');
+        const st = DB.getStatus(item.id, currentCategory);
+        const fav = DB.isFavorite(item.id, currentCategory);
         return `
           <div class="char-tile st-${st}" data-id="${item.id}">
             <button type="button" class="tile-fav-btn ${fav ? 'active' : ''}" data-fav-id="${item.id}" title="즐겨찾기" aria-label="${item.jp} 즐겨찾기">
@@ -476,23 +566,25 @@ const StudyModule = (() => {
     container.innerHTML = `
       <div class="card gojuon-card">
         <div class="card-title-row">
-          <h3>히라가나 기본 50음도 표 (46자)</h3>
+          <h3>${titleLabel}</h3>
           <span class="hint-text">❌️ 미학습 · ❗️ 학습중 · ✅️ 학습완료 · 🔥 어려움</span>
         </div>
         <div class="gojuon-grid">${tilesHtml}</div>
       </div>
     `;
 
-    bindTileInteractions(container, () => renderHiraganaChart(container, onProgressChange), onProgressChange);
+    bindTileInteractions(container, () => renderKanaChart(container, onProgressChange), onProgressChange);
   }
 
   // 1-2. 심화 50음도 표 (탁음 · 반탁음 · 요음)
-  function renderAdvancedHiraganaChart(container, onProgressChange) {
-    const advList = getHiraganaAdvancedList(advSubFilter);
+  function renderAdvancedKanaChart(container, onProgressChange) {
+    const isKata = currentCategory === 'katakana';
+    const advList = isKata ? getKatakanaAdvancedList(advSubFilter) : getHiraganaAdvancedList(advSubFilter);
+    const totalAdvCount = isKata ? getKatakanaAdvancedList('all').length : getHiraganaAdvancedList('all').length;
     const gridClass = advSubFilter === 'yoon' ? 'adv-grid-3' : 'gojuon-grid';
 
     const filterBtns = [
-      { key: 'all', label: '전체 심화 (58자)' },
+      { key: 'all', label: `전체 심화 (${totalAdvCount}자)` },
       { key: 'dakuon', label: '탁음 ゛ (20자)' },
       { key: 'handakuon', label: '반탁음 ゜ (5자)' },
       { key: 'yoon', label: '요음 ゃゅょ (33자)' }
@@ -515,8 +607,8 @@ const StudyModule = (() => {
 
         <div class="${gridClass}">
           ${advList.map(item => {
-            const st = DB.getStatus(item.id, 'hiragana');
-            const fav = DB.isFavorite(item.id, 'hiragana');
+            const st = DB.getStatus(item.id, currentCategory);
+            const fav = DB.isFavorite(item.id, currentCategory);
             return `
               <div class="char-tile st-${st}" data-id="${item.id}">
                 <button type="button" class="tile-fav-btn ${fav ? 'active' : ''}" data-fav-id="${item.id}" title="즐겨찾기">
@@ -536,11 +628,11 @@ const StudyModule = (() => {
     container.querySelectorAll('.adv-sub-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         advSubFilter = btn.dataset.adv;
-        renderAdvancedHiraganaChart(container, onProgressChange);
+        renderAdvancedKanaChart(container, onProgressChange);
       });
     });
 
-    bindTileInteractions(container, () => renderAdvancedHiraganaChart(container, onProgressChange), onProgressChange);
+    bindTileInteractions(container, () => renderAdvancedKanaChart(container, onProgressChange), onProgressChange);
   }
 
   function bindTileInteractions(container, rerenderFn, onProgressChange) {
@@ -630,7 +722,7 @@ const StudyModule = (() => {
 
       <div class="btn-row" style="justify-content:flex-start; margin-bottom:14px;">
         <button type="button" class="btn primary" id="jumpToStrokeBtn">✍️ 획순 & 따라쓰기 탭에서 연습</button>
-        ${targetCat === 'hiragana' ? `<button type="button" class="btn" id="jumpToExamplesBtn">📖 단어·예문 더보기</button>` : ''}
+        ${isKanaCategory(targetCat) ? `<button type="button" class="btn" id="jumpToExamplesBtn">📖 단어·예문 더보기</button>` : ''}
       </div>
 
       <div style="border-top:1px solid var(--border); padding-top:12px;">
@@ -850,7 +942,7 @@ const StudyModule = (() => {
     });
   }
 
-  // 3. 정밀 SVG 획순 & 손글씨 따라쓰기 (첨부 '획순 참고 파일.html' 방식 적용)
+  // 3. 정밀 SVG 획순 & 손글씨 따라쓰기 (히라가나 & 가타카나 공용)
   function renderStrokeAndTrace(container, items, onProgressChange) {
     if (!items.length) return;
     const item = getItemById(activeCharId) || items[0];
@@ -873,7 +965,8 @@ const StudyModule = (() => {
         <g transform="translate(${cIdx * 100}, 0)">
           <rect x="3" y="3" width="94" height="94" rx="10" fill="none" stroke="var(--border)" stroke-width="1.2" />
           <line x1="50" y1="5" x2="50" y2="95" stroke="var(--border)" stroke-width="0.9" stroke-dasharray="3,3" />
-          <line x1="5" y1="50" x2="95" y2="50" stroke="var(--border)" stroke-width="0.9" stroke-dasharray="3,3" />
+          <line x1="50" y1="50" x2="95" y2="50" stroke="var(--border)" stroke-width="0.9" stroke-dasharray="3,3" />
+          <line x1="5" y1="50" x2="50" y2="50" stroke="var(--border)" stroke-width="0.9" stroke-dasharray="3,3" />
           ${charStrokes.map(s => `<path d="${s.d}" fill="none" stroke="var(--border)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />`).join('')}
         </g>
       `;
@@ -1155,14 +1248,14 @@ const StudyModule = (() => {
     strokeAnimRafId = requestAnimationFrame(() => runStep(startIdx));
   }
 
-  // 4. 연상 암기법 탭 (기본 규칙은 문법 탭으로 이동 완료, 연상 스토리 + 3지선다 퀴즈 집중)
+  // 4. 연상 암기법 탭 (히라가나 & 가타카나 공용)
   function renderMnemonicTab(container, items, onProgressChange) {
     if (!items.length) return;
     const item = getItemById(activeCharId) || items[0];
     if (!item) return;
 
     activeCharId = item.id;
-    DB.touchItemAsSeen(item.id, 'hiragana');
+    DB.touchItemAsSeen(item.id, currentCategory);
 
     const mq = item.mnemonicQuiz || {
       q: `「${item.jp}」의 발음으로 알맞은 것은?`,
@@ -1215,9 +1308,9 @@ const StudyModule = (() => {
         const cIdx = Number(btn.dataset.idx);
         mnemonicQuizSelection[item.id] = cIdx;
         if (cIdx === mq.answer) {
-          DB.recordQuiz(true, item, '연상 퀴즈', 'hiragana');
+          DB.recordQuiz(true, item, '연상 퀴즈', currentCategory);
         } else {
-          DB.recordQuiz(false, item, '연상 퀴즈 오답', 'hiragana');
+          DB.recordQuiz(false, item, '연상 퀴즈 오답', currentCategory);
         }
         renderMnemonicTab(container, items, onProgressChange);
         renderSummaryBanner(currentCategory);
@@ -1226,22 +1319,30 @@ const StudyModule = (() => {
     });
   }
 
-  // 5. 문자별 단어·예문 탭 (기본 50음도 + 심화 50음도 전체 지원)
+  // 5. 문자별 단어·예문 탭 (히라가나 & 가타카나 공용)
   function renderWordsAndExamplesTab(container, items, onProgressChange) {
     if (!items.length) return;
     const item = getItemById(activeCharId) || items[0];
     if (!item) return;
 
+    const isKata = currentCategory === 'katakana';
     activeCharId = item.id;
     selectedRow = item.row || selectedRow;
-    DB.touchItemAsSeen(item.id, 'hiragana');
+    DB.touchItemAsSeen(item.id, currentCategory);
 
-    const rows = window.ContentDB?.getRows ? window.ContentDB.getRows() : ROWS;
-    const advGroups = [
-      { key: 'dakuon', label: '탁음(が~ぼ)' },
-      { key: 'handakuon', label: '반탁음(ぱ~ぽ)' },
-      { key: 'yoon', label: '요음(きゃ~ぴょ)' }
-    ];
+    const rows = isKata ? KATAKANA_ROWS : (window.ContentDB?.getRows ? window.ContentDB.getRows() : HIRAGANA_ROWS);
+    const hasAdv = isKata ? getKatakanaAdvancedList('all').length > 0 : getHiraganaAdvancedList('all').length > 0;
+    const advGroups = isKata
+      ? [
+          { key: 'dakuon', label: '탁음(ガ~ボ)' },
+          { key: 'handakuon', label: '반탁음(パ~ポ)' },
+          { key: 'yoon', label: '요음(キャ~ピョ)' }
+        ]
+      : [
+          { key: 'dakuon', label: '탁음(が~ぼ)' },
+          { key: 'handakuon', label: '반탁음(ぱ~ぽ)' },
+          { key: 'yoon', label: '요음(きゃ~ぴょ)' }
+        ];
     const words = item.words || [];
     const examples = item.examples || [];
 
@@ -1253,12 +1354,14 @@ const StudyModule = (() => {
           `).join('')}
         </div>
 
-        <div class="btn-row" style="justify-content:flex-start; margin-bottom:14px;">
-          <span class="hint-text" style="font-weight:700;">✨ 심화 50음도 바로가기:</span>
-          ${advGroups.map(g => `
-            <button type="button" class="btn adv-group-chip ${item.subType === g.key ? 'primary' : ''}" data-subtype="${g.key}">${g.label}</button>
-          `).join('')}
-        </div>
+        ${hasAdv ? `
+          <div class="btn-row" style="justify-content:flex-start; margin-bottom:14px;">
+            <span class="hint-text" style="font-weight:700;">✨ 심화 50음도 바로가기:</span>
+            ${advGroups.map(g => `
+              <button type="button" class="btn adv-group-chip ${item.subType === g.key ? 'primary' : ''}" data-subtype="${g.key}">${g.label}</button>
+            `).join('')}
+          </div>
+        ` : ''}
 
         <div class="card-title-row">
           <div>
