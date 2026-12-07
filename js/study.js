@@ -45,8 +45,9 @@ const StudyModule = (() => {
     { row: 'ワ행', slots: ['k_wa', null, 'k_n', null, 'k_wo'] }
   ];
 
-  // 히라가나 기본 46자 표준 SVG 획순 데이터
+  // 히라가나 & 가타카나 기본 46자 표준 SVG 획순 데이터
   const BASE_STROKE_MAP = {
+    // 히라가나 기본 46자
     'あ': ['M 24 32 Q 50 30 76 28', 'M 48 14 Q 45 50 47 84', 'M 64 42 C 54 68 30 82 24 68 C 18 54 44 38 66 48 C 82 55 80 78 60 86'],
     'い': ['M 30 24 C 28 50 30 72 36 80 L 44 68', 'M 68 28 C 74 44 76 62 72 76'],
     'う': ['M 38 16 Q 52 20 62 24', 'M 28 42 C 56 32 76 46 68 68 C 62 82 44 88 30 88'],
@@ -92,17 +93,83 @@ const StudyModule = (() => {
     'ろ': ['M 28 22 L 66 20 L 28 56 C 54 44 80 54 74 74 C 68 86 50 88 36 86'],
     'わ': ['M 32 16 L 32 86', 'M 18 36 L 46 30 L 22 68 L 54 42 C 78 32 84 68 62 84'],
     'を': ['M 22 26 Q 48 24 72 22', 'M 44 12 L 32 48 L 54 42 C 60 40 62 54 60 72', 'M 76 46 C 32 56 26 84 78 84'],
-    'ん': ['M 48 16 L 24 74 C 34 54 54 52 56 68 C 58 84 76 84 86 64']
+    'ん': ['M 48 16 L 24 74 C 34 54 54 52 56 68 C 58 84 76 84 86 64'],
+
+    // 가타카나 기본 46자
+    'ア': ['M 22 26 L 78 26 L 54 50', 'M 48 44 C 46 62, 38 76, 26 84'],
+    'イ': ['M 68 20 C 54 36, 36 48, 20 56', 'M 52 40 L 52 84'],
+    'ウ': ['M 50 16 L 50 32', 'M 26 32 L 26 52', 'M 26 32 L 74 32 C 72 56, 58 74, 34 84'],
+    'エ': ['M 28 28 L 72 28', 'M 50 28 L 50 74', 'M 20 74 L 80 74'],
+    'オ': ['M 22 36 L 78 36', 'M 54 18 L 54 82 L 42 72', 'M 52 40 C 42 54, 30 66, 20 74'],
+    'カ': ['M 24 38 L 72 36 C 72 58, 68 74, 58 82 L 48 74', 'M 48 18 C 46 46, 36 68, 22 82'],
+    'キ': ['M 26 34 L 70 28', 'M 20 54 L 78 46', 'M 46 16 L 56 84'],
+    'ク': ['M 44 20 C 38 34, 30 46, 20 54', 'M 42 28 L 72 28 C 66 54, 48 74, 26 84'],
+    'ケ': ['M 40 18 C 36 34, 28 48, 20 56', 'M 34 38 L 78 38', 'M 58 38 C 56 58, 46 74, 32 84'],
+    'コ': ['M 26 30 L 72 30 L 72 72', 'M 24 72 L 72 72'],
+    'サ': ['M 20 40 L 80 40', 'M 38 22 L 38 56', 'M 62 18 L 62 46 C 62 66, 52 78, 36 84'],
+    'シ': ['M 28 24 L 40 32', 'M 22 44 L 34 52', 'M 30 78 C 50 68, 66 52, 78 30'],
+    'ス': ['M 26 28 L 70 28 C 62 50, 44 68, 22 82', 'M 52 54 L 78 80'],
+    'セ': ['M 20 44 L 78 36 L 62 56', 'M 38 20 L 38 68 C 38 78, 50 80, 74 78'],
+    'ソ': ['M 28 26 L 38 44', 'M 72 24 C 66 50, 50 70, 30 82'],
+    'タ': ['M 46 18 C 40 34, 30 48, 20 56', 'M 44 26 L 72 26 C 66 54, 48 74, 24 84', 'M 36 44 L 54 56'],
+    'チ': ['M 64 20 C 52 24, 38 28, 26 30', 'M 20 48 L 80 48', 'M 50 26 L 50 52 C 50 68, 42 78, 30 84'],
+    'ツ': ['M 24 26 L 32 42', 'M 44 22 L 52 38', 'M 74 24 C 66 52, 50 72, 30 82'],
+    'テ': ['M 28 26 L 72 26', 'M 20 46 L 80 46', 'M 50 46 C 50 64, 42 76, 30 84'],
+    'ト': ['M 42 18 L 42 84', 'M 42 44 L 74 58'],
+    'ナ': ['M 20 42 L 80 42', 'M 52 18 L 52 46 C 52 64, 42 76, 28 84'],
+    'ニ': ['M 28 36 L 72 36', 'M 20 68 L 80 68'],
+    'ヌ': ['M 26 28 L 72 28 C 64 52, 46 70, 22 82', 'M 38 48 L 74 76'],
+    'ネ': ['M 48 16 L 52 28', 'M 24 34 L 74 34 C 60 48, 42 60, 20 70', 'M 50 52 L 50 86', 'M 56 56 L 78 72'],
+    'ノ': ['M 68 22 C 58 48, 42 68, 24 82'],
+    'ハ': ['M 38 30 C 34 50, 26 66, 18 78', 'M 60 30 C 66 50, 74 66, 82 78'],
+    'ヒ': ['M 34 46 L 74 34', 'M 34 22 L 34 68 C 34 78, 44 80, 76 78'],
+    'フ': ['M 24 28 L 74 28 C 68 54, 52 72, 28 84'],
+    'ヘ': ['M 18 66 L 44 34 L 82 68'],
+    'ホ': ['M 22 36 L 78 36', 'M 50 16 L 50 84 L 40 74', 'M 34 50 C 30 62, 24 70, 18 76', 'M 66 50 C 70 62, 76 70, 82 76'],
+    'マ': ['M 22 30 L 78 30 C 68 44, 56 54, 46 62', 'M 36 52 L 62 78'],
+    'ミ': ['M 32 24 C 46 26, 60 30, 70 34', 'M 30 46 C 46 48, 60 52, 70 56', 'M 26 68 C 46 72, 62 76, 76 82'],
+    'ム': ['M 48 22 C 40 44, 30 62, 22 76 L 74 70', 'M 62 54 L 80 80'],
+    'メ': ['M 64 22 C 54 46, 38 66, 22 82', 'M 34 38 L 70 68'],
+    'モ': ['M 28 30 L 72 30', 'M 20 50 L 80 50', 'M 46 30 L 46 70 C 46 78, 54 80, 76 78'],
+    'ヤ': ['M 20 44 L 78 34 L 58 58', 'M 38 20 L 54 84'],
+    'ユ': ['M 28 32 L 66 32 L 58 72', 'M 20 72 L 80 72'],
+    'ヨ': ['M 26 28 L 72 28 L 72 74', 'M 28 50 L 72 50', 'M 24 74 L 72 74'],
+    'ラ': ['M 28 24 L 68 24', 'M 22 44 L 76 44 C 70 64, 54 78, 32 84'],
+    'リ': ['M 34 24 L 34 56', 'M 64 20 L 64 52 C 64 68, 54 78, 38 84'],
+    'ル': ['M 36 26 L 36 50 C 36 66, 28 76, 18 82', 'M 56 22 L 56 78 C 66 72, 76 62, 84 52'],
+    'レ': ['M 34 22 L 34 78 C 50 72, 66 60, 78 46'],
+    'ロ': ['M 26 28 L 26 76', 'M 26 28 L 74 28 L 74 76', 'M 26 74 L 74 74'],
+    'ワ': ['M 26 28 L 26 50', 'M 26 28 L 74 28 C 70 54, 56 72, 32 84'],
+    'ヲ': ['M 24 28 L 74 28 C 68 54, 52 72, 28 84', 'M 22 48 L 66 48'],
+    'ン': ['M 26 28 L 38 40', 'M 28 78 C 48 68, 64 52, 78 30']
   };
 
   const DAKUTEN_MAP = {
+    // 히라가나 탁음
     'が': 'か', 'ぎ': 'き', 'ぐ': 'く', 'げ': 'け', 'ご': 'こ',
     'ざ': 'さ', 'じ': 'し', 'ず': 'す', 'ぜ': 'せ', 'ぞ': 'そ',
     'だ': 'た', 'ぢ': 'ち', 'づ': 'つ', 'で': 'て', 'ど': 'と',
-    'ば': 'は', 'び': 'ひ', 'ぶ': 'ふ', 'べ': 'へ', 'ぼ': 'ほ'
+    'ば': 'は', 'び': 'ひ', 'ぶ': 'ふ', 'べ': 'へ', 'ぼ': 'ほ',
+    // 가타카나 탁음
+    'ガ': 'カ', 'ギ': 'キ', 'グ': 'ク', 'ゲ': 'ケ', 'ゴ': 'コ',
+    'ザ': 'サ', 'ジ': 'シ', 'ズ': 'ス', 'ゼ': 'セ', 'ゾ': 'ソ',
+    'ダ': 'タ', 'ヂ': 'チ', 'ヅ': 'ツ', 'デ': 'テ', 'ド': 'ト',
+    'バ': 'ハ', 'ビ': 'ヒ', 'ブ': 'フ', 'ベ': 'ヘ', 'ボ': 'ホ'
   };
-  const HANDAKUTEN_MAP = { 'ぱ': 'は', 'ぴ': 'ひ', 'ぷ': 'ふ', 'ぺ': 'へ', 'ぽ': 'ほ' };
-  const SMALL_KANA_MAP = { 'ゃ': 'や', 'ゅ': 'ゆ', 'ょ': 'よ', 'っ': 'つ', 'ぁ': 'あ', 'ぃ': 'い', 'ぅ': 'う', 'ぇ': 'え', 'ぉ': 'お' };
+
+  const HANDAKUTEN_MAP = {
+    // 히라가나 반탁음
+    'ぱ': 'は', 'ぴ': 'ひ', 'ぷ': 'ふ', 'ぺ': 'へ', 'ぽ': 'ほ',
+    // 가타카나 반탁음
+    'パ': 'ハ', 'ピ': 'ヒ', 'プ': 'フ', 'ペ': 'ヘ', 'ポ': 'ホ'
+  };
+
+  const SMALL_KANA_MAP = {
+    // 히라가나 요음·촉음·소문자
+    'ゃ': 'や', 'ゅ': 'ゆ', 'ょ': 'よ', 'っ': 'つ', 'ぁ': 'あ', 'ぃ': 'い', 'ぅ': 'う', 'ぇ': 'え', 'ぉ': 'お',
+    // 가타카나 요음·촉음·소문자
+    'ャ': 'ヤ', 'ュ': 'ユ', 'ョ': 'ヨ', 'ッ': 'ツ', 'ァ': 'ア', 'ィ': 'イ', 'ゥ': 'ウ', 'ェ': 'エ', 'ォ': 'オ'
+  };
 
   function isKanaCategory(cat = currentCategory) {
     return cat === 'hiragana' || cat === 'katakana';
@@ -179,12 +246,18 @@ const StudyModule = (() => {
   }
 
   function getKatakanaBasicList() {
+    if (window.ContentDB && typeof window.ContentDB.getKatakanaBasic === 'function') {
+      return window.ContentDB.getKatakanaBasic();
+    }
     return getAllItems().filter(
       item => item.category === 'katakana' && !['dakuon', 'handakuon', 'yoon'].includes(item.subType)
     );
   }
 
   function getKatakanaAdvancedList(subType = 'all') {
+    if (window.ContentDB && typeof window.ContentDB.getKatakanaAdvanced === 'function') {
+      return window.ContentDB.getKatakanaAdvanced(subType);
+    }
     const adv = getAllItems().filter(
       item => item.category === 'katakana' && ['dakuon', 'handakuon', 'yoon'].includes(item.subType)
     );
@@ -247,12 +320,16 @@ const StudyModule = (() => {
         d: typeof s === 'string' ? s : s.d,
         tip: (typeof s === 'object' && s.tip) ? s.tip : `${idx + 1}획: 획순 방향에 맞게 긋습니다.`
       }));
-      return { chars: chars.length > 1 && strokes.some(s => s.charIndex > 0) ? chars : [cleanText || 'ア'], strokes };
+      return {
+        chars: chars.length > 1 && strokes.some(s => s.charIndex > 0) ? chars : [cleanText || 'ア'],
+        strokes
+      };
     }
 
-    // 2) 히라가나 기본·심화 조합형 SVG 경로 자동 생성
-    const cleanText = String(item?.jp || 'あ').replace('(な)', '').replace(/\s+/g, '').trim();
-    const chars = Array.from(cleanText || 'あ');
+    // 2) 히라가나·가타카나 기본·심화 조합형 SVG 경로 자동 생성
+    const fallbackCh = item?.category === 'katakana' ? 'ア' : 'あ';
+    const cleanText = String(item?.jp || fallbackCh).replace('(な)', '').replace(/\s+/g, '').trim();
+    const chars = Array.from(cleanText || fallbackCh);
     const result = [];
 
     chars.forEach((ch, charIdx) => {
@@ -325,7 +402,6 @@ const StudyModule = (() => {
     hiraBar?.classList.toggle('hidden', !isKana);
     genBar?.classList.toggle('hidden', isKana);
 
-    // 심화 50음도 탭 버튼은 해당 영역에 심화 데이터가 있을 때만 노출
     if (isKana && hiraBar) {
       const hasAdv = currentCategory === 'hiragana'
         ? getHiraganaAdvancedList('all').length > 0
@@ -587,7 +663,7 @@ const StudyModule = (() => {
       { key: 'all', label: `전체 심화 (${totalAdvCount}자)` },
       { key: 'dakuon', label: '탁음 ゛ (20자)' },
       { key: 'handakuon', label: '반탁음 ゜ (5자)' },
-      { key: 'yoon', label: '요음 ゃゅょ (33자)' }
+      { key: 'yoon', label: isKata ? '요음 ャュョ (33자)' : '요음 ゃゅょ (33자)' }
     ];
 
     container.innerHTML = `
@@ -942,7 +1018,7 @@ const StudyModule = (() => {
     });
   }
 
-  // 3. 정밀 SVG 획순 & 손글씨 따라쓰기 (히라가나 & 가타카나 공용)
+  // 3. 정밀 SVG 획순 & 손글씨 따라쓰기 (히라가나 & 가타카나 기본·심화 공용)
   function renderStrokeAndTrace(container, items, onProgressChange) {
     if (!items.length) return;
     const item = getItemById(activeCharId) || items[0];
