@@ -265,23 +265,23 @@
   </div>
 
   <!-- 1. 분리된 데이터 파일 먼저 로드 -->
-  <script src="data/hiragana.js"></script>
-  <script src="data/hiragana-vocab.js"></script>
-  <script src="data/hiragana-advanced.js"></script>
-  <script src="data/katakana.js"></script>
-  <script src="data/katakana-advanced.js"></script>
-  <script src="data/vocab.js"></script>
-  <script src="data/grammar.js"></script>
+<!-- 1. 카테고리별 데이터 파일 먼저 로드 -->
+<script src="data/hiragana.js"></script>
+<script src="data/hiragana-vocab.js"></script>
+<script src="data/hiragana-advanced.js"></script>
+<script src="data/katakana.js"></script>
+<script src="data/katakana-advanced.js"></script>
+<script src="data/noun.js"></script>
+<script src="data/vocab.js"></script>
+<script src="data/grammar.js"></script>
 
-  <!-- 2. 코어 DB 및 통합 데이터 허브 로드 -->
-  <script src="js/db.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/listFilter.js"></script>
-
-  <!-- 3. 학습·퀴즈·앱 제어 엔진 로드 -->
-  <script src="js/study.js"></script>
-  <script src="js/quiz.js"></script>
-  <script src="js/app.js"></script>
+<!-- 2. 핵심 모듈 로드 -->
+<script src="js/db.js"></script>
+<script src="js/data.js"></script>
+<script src="js/listFilter.js"></script>
+<script src="js/study.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/app.js"></script>
 
   <!-- PWA 서비스 워커 등록 -->
   <script>
