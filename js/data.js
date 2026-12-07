@@ -1,4 +1,4 @@
-// 통합 콘텐츠 DB 허브: 히라가나·가타카나(기본+심화)·어휘·문법·작문 및 한글 라벨 통합 제공
+// 통합 콘텐츠 DB 허브: 히라가나·가타카나(기본+심화)·명사(상황별/1~5레벨)·어휘·문법·작문 및 한글 라벨 통합 제공
 (function (global) {
   const HIRAGANA_ROWS = ['あ행', 'か행', 'さ행', 'た행', 'な행', 'は행', 'ま행', 'や행', 'ら행', 'わ행'];
   const KATAKANA_ROWS = ['ア행', 'カ행', 'サ행', 'タ행', 'ナ행', 'ハ행', 'マ행', 'ヤ행', 'ラ행', 'ワ행'];
@@ -11,6 +11,14 @@
     i_adj: 'い형용사',
     na_adj: 'な형용사',
     verb: '동사'
+  };
+
+  const DEFAULT_NOUN_LEVELS = {
+    1: { level: 1, short: '1레벨', label: '1레벨 (가장 쉽고 간단한 초급)', desc: '기초 인사·사물 등 필수 입문 명사' },
+    2: { level: 2, short: '2레벨', label: '2레벨 (간단하고 유용한)', desc: '여행·일상에서 바로 쓰는 기본 명사' },
+    3: { level: 3, short: '3레벨', label: '3레벨 (유용한)', desc: '상황별 의사소통의 폭을 넓히는 실용 명사' },
+    4: { level: 4, short: '4레벨 (어렵지만 자주 쓰는)', desc: '한자어·복합어지만 현지에서 빈도가 높은 명사' },
+    5: { level: 5, short: '5레벨 (때때로 쓰지만 어려운, 하지만 알면 좋은)', desc: '실전 회화·안내문에서 알면 큰 도움이 되는 심화 명사' }
   };
 
   // 1. 히라가나 기본 + 확장 단어·예문 병합
@@ -48,16 +56,66 @@
     ...katakanaAdvItems
   ];
 
-  // 4. 기타 품사 어휘
-  const vocabItems =
+  // 4. 명사 전용 DB (data/noun.js) + 기존 VOCAB_DATA 내 명사·기타 품사 병합
+  const nounLevels =
+    global.NOUN_LEVELS || (typeof NOUN_LEVELS !== 'undefined' ? NOUN_LEVELS : DEFAULT_NOUN_LEVELS);
+
+  function normalizeNounItems(rawList) {
+    return (Array.isArray(rawList) ? rawList : [])
+      .filter(Boolean)
+      .map(item => {
+        const lvl = Number(item.level) >= 1 && Number(item.level) <= 5 ? Number(item.level) : 1;
+        const levelMeta = nounLevels[lvl] || DEFAULT_NOUN_LEVELS[lvl];
+        const situations = Array.isArray(item.situation)
+          ? item.situation.filter(Boolean)
+          : (item.situation ? [String(item.situation)] : ['일상대화']);
+
+        return {
+          ...item,
+          category: 'noun',
+          situation: situations,
+          row: item.row || situations[0] || '일상대화',
+          level: lvl,
+          levelLabel: item.levelLabel || levelMeta.label,
+          levelShort: levelMeta.short,
+          examples: Array.isArray(item.examples) ? item.examples : []
+        };
+      });
+  }
+
+  const rawNounData =
+    global.NOUN_DATA || (typeof NOUN_DATA !== 'undefined' ? NOUN_DATA : []);
+  const dedicatedNouns = normalizeNounItems(rawNounData);
+  const dedicatedNounIds = new Set(dedicatedNouns.map(n => n.id));
+
+  const rawVocabItems =
     global.VOCAB_DATA || (typeof VOCAB_DATA !== 'undefined' ? VOCAB_DATA : []);
+  const extraVocabNouns = normalizeNounItems(
+    rawVocabItems.filter(v => v && v.category === 'noun' && !dedicatedNounIds.has(v.id))
+  );
+  const otherVocabItems = rawVocabItems.filter(v => v && v.category !== 'noun');
+
+  const nounItems = [
+    ...dedicatedNouns,
+    ...extraVocabNouns
+  ];
+
+  const baseNounSituations =
+    global.NOUN_SITUATIONS || (typeof NOUN_SITUATIONS !== 'undefined' ? NOUN_SITUATIONS : []);
+  const nounSituations = Array.from(
+    new Set([
+      ...baseNounSituations,
+      ...nounItems.flatMap(n => n.situation)
+    ])
+  );
 
   // 전체 통합 배열
   const items = [
     ...hiraganaBasicItems,
     ...hiraganaAdvItems,
     ...katakanaItems,
-    ...vocabItems
+    ...nounItems,
+    ...otherVocabItems
   ];
 
   const byId = new Map(items.filter(item => item && item.id).map(item => [item.id, item]));
@@ -79,6 +137,9 @@
     hiraganaAdvItems,
     katakanaBasicItems,
     katakanaAdvItems,
+    nounItems,
+    nounSituations,
+    nounLevels,
     grammarLessons,
     writingExercises,
     grammarByCategory,
@@ -119,6 +180,42 @@
     getKatakanaByRow(row) {
       if (!row || row === 'all') return katakanaBasicItems;
       return katakanaBasicItems.filter(item => item.row === row);
+    },
+
+    // 명사 전용 조회 및 상황 × 난이도 조합 필터
+    getNouns() {
+      return nounItems;
+    },
+    getNounSituations() {
+      return nounSituations;
+    },
+    getNounLevels() {
+      return nounLevels;
+    },
+    filterNouns({ situations = [], levels = [], query = '' } = {}) {
+      const sitSet = new Set(Array.isArray(situations) ? situations.filter(Boolean) : []);
+      const lvlSet = new Set(Array.isArray(levels) ? levels.map(Number).filter(n => n >= 1 && n <= 5) : []);
+      const q = String(query || '').trim().toLowerCase();
+
+      return nounItems.filter(item => {
+        if (sitSet.size > 0) {
+          const itemSits = Array.isArray(item.situation) ? item.situation : [item.situation];
+          if (!itemSits.some(s => sitSet.has(s))) return false;
+        }
+        if (lvlSet.size > 0 && !lvlSet.has(Number(item.level))) {
+          return false;
+        }
+        if (q) {
+          const jp = String(item.jp || '').toLowerCase();
+          const kanji = String(item.kanji || '').toLowerCase();
+          const romaji = String(item.romaji || '').toLowerCase();
+          const meaning = String(item.meaning || '').toLowerCase();
+          if (!jp.includes(q) && !kanji.includes(q) && !romaji.includes(q) && !meaning.includes(q)) {
+            return false;
+          }
+        }
+        return true;
+      });
     },
 
     // 문법 / 작문 / 행 / 한글 라벨 조회
