@@ -1,4 +1,4 @@
-// 히라가나·가타카나 기본·심화 학습, 정밀 SVG 획순 애니메이션, 카테고리별 학습 모듈 (StudyModule)
+// 히라가나·가타카나 기본·심화 학습, 명사 조합 필터·커스텀 플래시카드, 정밀 SVG 획순 애니메이션 모듈 (StudyModule)
 const StudyModule = (() => {
   let currentCategory = 'hiragana';
   let currentMode = 'chart'; // 'chart' | 'advanced_chart' | 'flashcard' | 'stroke' | 'mnemonic' | 'examples'
@@ -9,6 +9,14 @@ const StudyModule = (() => {
   let advSubFilter = 'all'; // 'all' | 'dakuon' | 'handakuon' | 'yoon'
   let customPool = null;
 
+  // 명사 전용 다중 조합 필터 상태 (AND 조건)
+  let nounFilterState = {
+    situations: [], // string[]
+    levels: [],     // number[] (1~5)
+    status: 'all',  // 'all' | 'unlearned' | 'learning' | 'hard' | 'mastered' | 'favorite'
+    query: ''
+  };
+
   let strokeAnimTimer = null;
   let strokeAnimRafId = null;
   let strokeAnimSession = 0;
@@ -18,6 +26,14 @@ const StudyModule = (() => {
 
   const HIRAGANA_ROWS = ['あ행', 'か행', 'さ행', 'た행', 'な행', 'は행', 'ま행', 'や행', 'ら행', 'わ행'];
   const KATAKANA_ROWS = ['ア행', 'カ행', 'サ행', 'タ행', 'ナ행', 'ハ행', 'マ행', 'ヤ행', 'ラ행', 'ワ행'];
+
+  const DEFAULT_NOUN_LEVELS = {
+    1: { level: 1, short: '1레벨', label: '1레벨 (가장 쉽고 간단한 초급)', desc: '기초 인사·사물 등 필수 입문 명사' },
+    2: { level: 2, short: '2레벨', label: '2레벨 (간단하고 유용한)', desc: '여행·일상에서 바로 쓰는 기본 명사' },
+    3: { level: 3, short: '3레벨', label: '3레벨 (유용한)', desc: '상황별 의사소통의 폭을 넓히는 실용 명사' },
+    4: { level: 4, short: '4레벨 (어렵지만 자주 쓰는)', desc: '한자어·복합어지만 현지에서 빈도가 높은 명사' },
+    5: { level: 5, short: '5레벨 (때때로 쓰지만 어려운, 하지만 알면 좋은)', desc: '실전 회화·안내문에서 알면 큰 도움이 되는 심화 명사' }
+  };
 
   const HIRAGANA_ROWS_SLOTS = [
     { row: 'あ행', slots: ['h_a', 'h_i', 'h_u', 'h_e', 'h_o'] },
@@ -45,9 +61,8 @@ const StudyModule = (() => {
     { row: 'ワ행', slots: ['k_wa', null, 'k_n', null, 'k_wo'] }
   ];
 
-  // 히라가나(획순 참고 파일.html 기준) & 가타카나 기본 46자 표준 SVG 획순 데이터
+  // 히라가나 & 가타카나 기본 46자 + 장음 기호 표준 SVG 획순 데이터
   const BASE_STROKE_MAP = {
-    // 히라가나 기본 46자 (획순 참고 파일.html 기준)
     'あ': ['M 24 32 Q 50 30 76 28', 'M 48 14 Q 45 50 47 84', 'M 64 42 C 54 68 30 82 24 68 C 18 54 44 38 66 48 C 82 55 80 78 60 86'],
     'い': ['M 30 24 C 28 50 30 72 36 80 L 44 68', 'M 68 28 C 74 44 76 62 72 76'],
     'う': ['M 38 16 Q 52 20 62 24', 'M 28 42 C 56 32 76 46 68 68 C 62 82 44 88 30 88'],
@@ -95,7 +110,8 @@ const StudyModule = (() => {
     'を': ['M 22 26 Q 48 24 72 22', 'M 44 12 L 32 48 L 54 42 C 60 40 62 54 60 72', 'M 76 46 C 32 56 26 84 78 84'],
     'ん': ['M 48 16 L 24 74 C 34 54 54 52 56 68 C 58 84 76 84 86 64'],
 
-    // 가타카나 기본 46자
+    // 가타카나 기본 46자 + 장음 기호
+    'ー': ['M 16 50 L 84 50'],
     'ア': ['M 22 26 L 78 26 L 54 50', 'M 48 44 C 46 62, 38 76, 26 84'],
     'イ': ['M 68 20 C 54 36, 36 48, 20 56', 'M 52 40 L 52 84'],
     'ウ': ['M 50 16 L 50 32', 'M 26 32 L 26 52', 'M 26 32 L 74 32 C 72 56, 58 74, 34 84'],
@@ -145,12 +161,10 @@ const StudyModule = (() => {
   };
 
   const DAKUTEN_MAP = {
-    // 히라가나 탁음
     'が': 'か', 'ぎ': 'き', 'ぐ': 'く', 'げ': 'け', 'ご': 'こ',
     'ざ': 'さ', 'じ': 'し', 'ず': 'す', 'ぜ': 'せ', 'ぞ': 'そ',
     'だ': 'た', 'ぢ': 'ち', 'づ': 'つ', 'で': 'て', 'ど': 'と',
     'ば': 'は', 'び': 'ひ', 'ぶ': 'ふ', 'べ': 'へ', 'ぼ': 'ほ',
-    // 가타카나 탁음
     'ガ': 'カ', 'ギ': 'キ', 'グ': 'ク', 'ゲ': 'ケ', 'ゴ': 'コ',
     'ザ': 'サ', 'ジ': 'シ', 'ズ': 'ス', 'ゼ': 'セ', 'ゾ': 'ソ',
     'ダ': 'タ', 'ヂ': 'チ', 'ヅ': 'ツ', 'デ': 'テ', 'ド': 'ト',
@@ -158,21 +172,21 @@ const StudyModule = (() => {
   };
 
   const HANDAKUTEN_MAP = {
-    // 히라가나 반탁음
     'ぱ': 'は', 'ぴ': 'ひ', 'ぷ': 'ふ', 'ぺ': 'へ', 'ぽ': 'ほ',
-    // 가타카나 반탁음
     'パ': 'ハ', 'ピ': 'ヒ', 'プ': 'フ', 'ペ': 'ヘ', 'ポ': 'ホ'
   };
 
   const SMALL_KANA_MAP = {
-    // 히라가나 요음·촉음·소문자
     'ゃ': 'や', 'ゅ': 'ゆ', 'ょ': 'よ', 'っ': 'つ', 'ぁ': 'あ', 'ぃ': 'い', 'ぅ': 'う', 'ぇ': 'え', 'ぉ': 'お',
-    // 가타카나 요음·촉음·소문자
     'ャ': 'ヤ', 'ュ': 'ユ', 'ョ': 'ヨ', 'ッ': 'ツ', 'ァ': 'ア', 'ィ': 'イ', 'ゥ': 'ウ', 'ェ': 'エ', 'ォ': 'オ'
   };
 
   function isKanaCategory(cat = currentCategory) {
     return cat === 'hiragana' || cat === 'katakana';
+  }
+
+  function isVocabCategory(cat = currentCategory) {
+    return ['noun', 'i_adj', 'na_adj', 'verb'].includes(cat);
   }
 
   function scaleSvgPath(pathStr, scale = 0.66, offsetX = 16, offsetY = 26) {
@@ -278,6 +292,29 @@ const StudyModule = (() => {
     return [...getKatakanaBasicList(), ...getKatakanaAdvancedList('all')];
   }
 
+  function getNounLevelMeta(lvl) {
+    const levelMap = (window.ContentDB && window.ContentDB.getNounLevels && window.ContentDB.getNounLevels())
+      || window.NOUN_LEVELS
+      || DEFAULT_NOUN_LEVELS;
+    return levelMap[Number(lvl)] || DEFAULT_NOUN_LEVELS[1];
+  }
+
+  function getFilteredNounList() {
+    const base = window.ContentDB && typeof window.ContentDB.filterNouns === 'function'
+      ? window.ContentDB.filterNouns({
+          situations: nounFilterState.situations,
+          levels: nounFilterState.levels,
+          query: nounFilterState.query
+        })
+      : getAllItems().filter(item => item.category === 'noun');
+
+    return base.filter(item => {
+      if (nounFilterState.status === 'all') return true;
+      if (nounFilterState.status === 'favorite') return DB.isFavorite(item.id, 'noun');
+      return DB.getStatus(item.id, 'noun') === nounFilterState.status;
+    });
+  }
+
   function getItemsByCategory(category) {
     if (Array.isArray(customPool) && customPool.length) {
       return customPool;
@@ -287,6 +324,11 @@ const StudyModule = (() => {
     }
     if (category === 'katakana') {
       return getKatakanaAllList();
+    }
+    if (category === 'noun') {
+      if (window.ContentDB && typeof window.ContentDB.getNouns === 'function') {
+        return window.ContentDB.getNouns();
+      }
     }
     const all = getAllItems();
     if (!category || category === 'all') return all;
@@ -317,13 +359,16 @@ const StudyModule = (() => {
     customPool = null;
   }
 
-  // 글자(단일 히라가나·가타카나 / 탁음·반탁음 / 요음 2글자 등)의 획순 목록 생성
+  // 글자/단어의 획순 목록 생성
   function buildCharacterStrokeList(item) {
     const fallbackCh = item?.category === 'katakana' ? 'ア' : 'あ';
-    const cleanText = String(item?.jp || fallbackCh).replace('(な)', '').replace(/\s+/g, '').trim();
+    const cleanText = String(item?.jp || fallbackCh)
+      .split('/')[0]
+      .replace('(な)', '')
+      .replace(/\s+/g, '')
+      .trim();
     const chars = Array.from(cleanText || fallbackCh);
 
-    // 1) 표준 SVG 맵(BASE_STROKE_MAP / 탁음 / 반탁음 / 요음)에 매핑된 문자가 하나라도 있으면 표준 SVG 획순 데이터를 우선 사용
     if (chars.some(ch => hasMappedKanaStrokes(ch))) {
       const result = [];
       const itemStrokes = Array.isArray(item?.strokes) ? item.strokes : [];
@@ -367,7 +412,6 @@ const StudyModule = (() => {
       return { chars, strokes: result };
     }
 
-    // 2) 매핑되지 않은 특수 문자이면서 아이템 자체에 strokes 배열이 있는 경우 보조 사용
     if (chars.length === 1 && Array.isArray(item?.strokes) && item.strokes.length > 0) {
       const strokes = item.strokes.map((s, idx) => ({
         charIndex: 0,
@@ -465,6 +509,7 @@ const StudyModule = (() => {
     let list = [];
     if (!customPool && currentCategory === 'hiragana') list = getHiraganaBasicList();
     else if (!customPool && currentCategory === 'katakana') list = getKatakanaBasicList();
+    else if (!customPool && currentCategory === 'noun') list = getFilteredNounList();
     else list = getItemsByCategory(currentCategory);
 
     if (list.length) {
@@ -502,6 +547,10 @@ const StudyModule = (() => {
       if (currentMode === 'advanced_chart') return getKatakanaAdvancedList(advSubFilter);
       if (currentMode === 'examples' || currentMode === 'stroke') return getKatakanaAllList();
       return getKatakanaBasicList();
+    }
+    if (currentCategory === 'noun') {
+      const filtered = getFilteredNounList();
+      return filtered.length ? filtered : getItemsByCategory('noun');
     }
     return getItemsByCategory(currentCategory);
   }
@@ -559,12 +608,13 @@ const StudyModule = (() => {
 
     const hiraAdvCount = getHiraganaAdvancedList('all').length;
     const kataAdvCount = getKatakanaAdvancedList('all').length;
+    const nounTotalCount = getItemsByCategory('noun').length;
 
     const catTitleMap = {
       all: '필터 선택 항목',
       hiragana: hiraAdvCount > 0 ? `히라가나 (기본 46자 + 심화 ${hiraAdvCount}자)` : '히라가나 (50음도 46자)',
       katakana: kataAdvCount > 0 ? `가타카나 (기본 46자 + 심화 ${kataAdvCount}자)` : '가타카나 (50음도 46자)',
-      noun: '명사',
+      noun: `명사 (${nounTotalCount}개 · 상황별·난이도별)`,
       i_adj: 'い형용사',
       na_adj: 'な형용사',
       verb: '동사'
@@ -611,6 +661,11 @@ const StudyModule = (() => {
 
     renderSummaryBanner(currentCategory);
 
+    if (currentCategory === 'noun' && !customPool && currentMode === 'chart') {
+      renderNounWorkspace(container, onProgressChange);
+      return;
+    }
+
     const items = getActiveStudyList();
     if (!items.length) {
       container.innerHTML = `
@@ -637,6 +692,235 @@ const StudyModule = (() => {
       else if (currentMode === 'stroke') renderStrokeAndTrace(container, items, onProgressChange);
       else renderGeneralList(container, items, onProgressChange);
     }
+  }
+
+  // ==================== 명사 전용 워크스페이스 (상황별 × 난이도별 조합 필터 + 커스텀 플래시카드 연동) ====================
+  function renderNounWorkspace(container, onProgressChange) {
+    const allNouns = getItemsByCategory('noun');
+    const situations = (window.ContentDB && typeof window.ContentDB.getNounSituations === 'function')
+      ? window.ContentDB.getNounSituations()
+      : (window.NOUN_SITUATIONS || []);
+    const levelMap = (window.ContentDB && typeof window.ContentDB.getNounLevels === 'function')
+      ? window.ContentDB.getNounLevels()
+      : (window.NOUN_LEVELS || DEFAULT_NOUN_LEVELS);
+
+    const filteredNouns = getFilteredNounList();
+    const hasActiveFilters =
+      nounFilterState.situations.length > 0 ||
+      nounFilterState.levels.length > 0 ||
+      nounFilterState.status !== 'all' ||
+      Boolean(nounFilterState.query.trim());
+
+    const statusOptions = [
+      { key: 'all', label: '전체 상태' },
+      { key: DB.STATUS.UNLEARNED, label: '❌ 미학습' },
+      { key: DB.STATUS.LEARNING, label: '❗️ 학습중' },
+      { key: DB.STATUS.HARD, label: '🔥 어려움' },
+      { key: DB.STATUS.MASTERED, label: '✅ 학습완료' },
+      { key: 'favorite', label: '⭐ 즐겨찾기' }
+    ];
+
+    container.innerHTML = `
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title-row" style="margin-bottom:10px;">
+          <div>
+            <h3>📚 명사 조합 단어장 (상황별 × 난이도별)</h3>
+            <span class="hint-text">원하는 상황과 난이도를 복수 선택해 조합하고, 골라낸 단어로 바로 플래시카드를 만들 수 있습니다.</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="startFilteredNounFcBtn" ${filteredNouns.length === 0 ? 'disabled' : ''}>
+              🃏 선택 단어 플래시카드 (${filteredNouns.length}개)
+            </button>
+            ${hasActiveFilters ? `<button type="button" class="btn" id="resetNounFilterBtn">필터 초기화</button>` : ''}
+          </div>
+        </div>
+
+        <!-- 1. 상황별 다중 선택 필터 -->
+        <div style="margin-bottom:10px;">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:5px;">
+            📍 상황별 선택 <span class="hint-text">(복수 선택 가능 · 미선택 시 전체)</span>
+          </div>
+          <div class="btn-row" style="justify-content:flex-start; gap:6px;">
+            <button type="button" class="btn noun-sit-btn ${nounFilterState.situations.length === 0 ? 'primary' : ''}" data-sit="ALL" style="padding:5px 10px; font-size:0.8rem;">
+              전체 상황
+            </button>
+            ${situations.map(sit => {
+              const active = nounFilterState.situations.includes(sit);
+              return `
+                <button type="button" class="btn noun-sit-btn ${active ? 'primary' : ''}" data-sit="${sit}" style="padding:5px 10px; font-size:0.8rem;">
+                  ${sit}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- 2. 난이도별 (1~5레벨) 다중 선택 필터 -->
+        <div style="margin-bottom:10px;">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-bottom:5px;">
+            📶 난이도별 선택 <span class="hint-text">(복수 선택 가능 · 미선택 시 전체)</span>
+          </div>
+          <div class="btn-row" style="justify-content:flex-start; gap:6px;">
+            <button type="button" class="btn noun-lvl-btn ${nounFilterState.levels.length === 0 ? 'primary' : ''}" data-lvl="ALL" style="padding:5px 10px; font-size:0.8rem;">
+              전체 레벨
+            </button>
+            ${[1, 2, 3, 4, 5].map(lvl => {
+              const meta = levelMap[lvl] || DEFAULT_NOUN_LEVELS[lvl];
+              const active = nounFilterState.levels.includes(lvl);
+              return `
+                <button type="button" class="btn noun-lvl-btn ${active ? 'primary' : ''}" data-lvl="${lvl}" title="${meta.desc}" style="padding:5px 10px; font-size:0.8rem;">
+                  ${meta.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- 3. 학습상태 필터 + 키워드 검색 -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-top:8px; border-top:1px solid var(--border);">
+          <div class="btn-row" style="justify-content:flex-start; gap:6px;">
+            ${statusOptions.map(opt => `
+              <button type="button" class="btn noun-st-btn ${nounFilterState.status === opt.key ? 'primary' : ''}" data-st="${opt.key}" style="padding:4px 9px; font-size:0.78rem;">
+                ${opt.label}
+              </button>
+            `).join('')}
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:210px; max-width:340px;">
+            <input
+              type="search"
+              id="nounSearchInput"
+              value="${nounFilterState.query.replace(/"/g, '&quot;')}"
+              placeholder="일본어·한자·로마자·뜻 검색..."
+              style="width:100%; padding:6px 10px; border-radius:8px; border:1px solid var(--border); background:var(--bg-elevated); color:var(--text-primary); font-size:0.84rem;"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 필터링된 명사 목록 카드 그리드 -->
+      <div class="card">
+        <div class="card-title-row" style="margin-bottom:10px;">
+          <strong>검색 결과: ${filteredNouns.length}개 <span class="hint-text">/ 전체 ${allNouns.length}개</span></strong>
+          <span class="hint-text">카드를 클릭하면 한자 풀이 · 짝꿍 표현 · 예문 3줄을 확인할 수 있습니다.</span>
+        </div>
+
+        ${filteredNouns.length === 0 ? `
+          <div style="padding:24px 12px; text-align:center;">
+            <p style="font-weight:700; margin-bottom:6px;">선택한 조건과 일치하는 명사가 없습니다.</p>
+            <p class="hint-text" style="margin-bottom:12px;">상황이나 난이도 필터 일부를 해제해 보세요.</p>
+            <button type="button" class="btn primary" id="emptyResetNounFilterBtn">필터 전체 초기화</button>
+          </div>
+        ` : `
+          <div class="gojuon-grid">
+            ${filteredNouns.map(item => {
+              const st = DB.getStatus(item.id, 'noun');
+              const fav = DB.isFavorite(item.id, 'noun');
+              const lvlMeta = getNounLevelMeta(item.level);
+              const sitTags = Array.isArray(item.situation) ? item.situation : [];
+              return `
+                <div class="char-tile st-${st}" data-id="${item.id}" style="align-items:flex-start; text-align:left; padding:10px 10px 8px;">
+                  <button type="button" class="tile-fav-btn ${fav ? 'active' : ''}" data-fav-id="${item.id}" title="즐겨찾기">
+                    ${fav ? '★' : '☆'}
+                  </button>
+                  <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-bottom:4px; padding-right:18px;">
+                    <span style="font-size:0.66rem; font-weight:800; padding:1px 6px; border-radius:999px; background:var(--accent-soft); color:var(--accent);">
+                      ${lvlMeta.short}
+                    </span>
+                    <span style="font-size:0.65rem; color:var(--text-muted); font-weight:600;">
+                      ${sitTags[0] || ''}${sitTags.length > 1 ? ` +${sitTags.length - 1}` : ''}
+                    </span>
+                  </div>
+                  <div class="tile-jp jp-font" style="font-size:1.18rem; line-height:1.25;">
+                    ${item.emoji ? item.emoji + ' ' : ''}${item.jp}
+                  </div>
+                  ${item.kanji ? `<div class="jp-font hint-mask" style="font-size:0.8rem; color:var(--text-secondary); font-weight:700;">[${item.kanji}]</div>` : ''}
+                  <div class="tile-romaji" style="margin-top:3px;">
+                    <span class="hint-mask">${item.romaji}</span> · <span class="meaning-mask"><strong>${item.meaning}</strong></span>
+                  </div>
+                  <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+                    <span class="status-badge status-${st}" style="font-size:0.68rem;">${getStatusDisplay(st, { chartOnly: false })}</span>
+                    <span style="font-size:0.68rem; color:var(--text-muted);">예문 ${(item.examples || []).length}줄</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      </div>
+    `;
+
+    // 상황 필터 버튼 바인딩 (토글 방식)
+    container.querySelectorAll('.noun-sit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sit = btn.dataset.sit;
+        if (sit === 'ALL') {
+          nounFilterState.situations = [];
+        } else {
+          const exists = nounFilterState.situations.includes(sit);
+          nounFilterState.situations = exists
+            ? nounFilterState.situations.filter(s => s !== sit)
+            : [...nounFilterState.situations, sit];
+        }
+        renderNounWorkspace(container, onProgressChange);
+      });
+    });
+
+    // 난이도 필터 버튼 바인딩 (토글 방식)
+    container.querySelectorAll('.noun-lvl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const raw = btn.dataset.lvl;
+        if (raw === 'ALL') {
+          nounFilterState.levels = [];
+        } else {
+          const lvl = Number(raw);
+          const exists = nounFilterState.levels.includes(lvl);
+          nounFilterState.levels = exists
+            ? nounFilterState.levels.filter(l => l !== lvl)
+            : [...nounFilterState.levels, lvl];
+        }
+        renderNounWorkspace(container, onProgressChange);
+      });
+    });
+
+    // 학습상태 필터 바인딩
+    container.querySelectorAll('.noun-st-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        nounFilterState.status = btn.dataset.st;
+        renderNounWorkspace(container, onProgressChange);
+      });
+    });
+
+    // 검색 입력 바인딩
+    const searchInput = document.getElementById('nounSearchInput');
+    searchInput?.addEventListener('input', e => {
+      const caret = e.target.selectionStart;
+      nounFilterState.query = e.target.value;
+      renderNounWorkspace(container, onProgressChange);
+      const nextInput = document.getElementById('nounSearchInput');
+      if (nextInput) {
+        nextInput.focus();
+        nextInput.setSelectionRange(caret, caret);
+      }
+    });
+
+    // 필터 초기화 버튼
+    const resetFilters = () => {
+      nounFilterState = { situations: [], levels: [], status: 'all', query: '' };
+      renderNounWorkspace(container, onProgressChange);
+    };
+    document.getElementById('resetNounFilterBtn')?.addEventListener('click', resetFilters);
+    document.getElementById('emptyResetNounFilterBtn')?.addEventListener('click', resetFilters);
+
+    // 현재 필터링된 단어로 커스텀 플래시카드 시작
+    document.getElementById('startFilteredNounFcBtn')?.addEventListener('click', () => {
+      if (!filteredNouns.length) return;
+      setFilteredPool(filteredNouns, filteredNouns[0].id);
+      setMode('flashcard', filteredNouns[0].id);
+      render('noun', onProgressChange);
+    });
+
+    // 즐겨찾기 & 상세 팝업 바인딩
+    bindTileInteractions(container, () => renderNounWorkspace(container, onProgressChange), onProgressChange);
   }
 
   // 1. 기본 50음도 표 (히라가나 & 가타카나 공용)
@@ -759,11 +1043,15 @@ const StudyModule = (() => {
         openCharDetailModal(id, onProgressChange);
         renderSummaryBanner(currentCategory);
 
-        const st = DB.getStatus(id, currentCategory);
-        tile.className = `char-tile st-${st}`;
-        const iconEl = tile.querySelector('.chart-status-icon');
-        if (iconEl) {
-          iconEl.textContent = getStatusDisplay(st, { chartOnly: true });
+        if (isKanaCategory(currentCategory)) {
+          const st = DB.getStatus(id, currentCategory);
+          tile.className = `char-tile st-${st}`;
+          const iconEl = tile.querySelector('.chart-status-icon');
+          if (iconEl) {
+            iconEl.textContent = getStatusDisplay(st, { chartOnly: true });
+          }
+        } else {
+          rerenderFn();
         }
         if (onProgressChange) onProgressChange();
       });
@@ -781,38 +1069,73 @@ const StudyModule = (() => {
     if (!item || !modal || !body) return;
 
     const targetCat = item.category || currentCategory;
+    const isKana = isKanaCategory(targetCat);
     const currentStatus = DB.getStatus(item.id, targetCat);
     const isFav = DB.isFavorite(item.id, targetCat);
     const { strokes } = buildCharacterStrokeList(item);
     const sampleWords = (item.words || []).slice(0, 4);
-    const sampleExamples = (item.examples || []).slice(0, 2);
+    const sampleExamples = (item.examples || []).slice(0, 3);
+
+    // 가나(히라가나·가타카나) vs 품사 어휘(명사·형용사·동사) 상단 메타·슬롯 분기
+    const subMetaHtml = isKana
+      ? `${item.row || ''} · 총 <strong>${strokes.length}획</strong> · <span class="status-badge status-${currentStatus}">${getStatusDisplay(currentStatus, { chartOnly: false })}</span>`
+      : `
+        ${item.kanji ? `<strong class="jp-font" style="font-size:0.95rem; color:var(--text-primary);">한자: ${item.kanji}</strong> · ` : ''}
+        ${item.level ? `<span style="padding:1px 7px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:0.75rem;">${getNounLevelMeta(item.level).label}</span> · ` : ''}
+        <span class="status-badge status-${currentStatus}">${getStatusDisplay(currentStatus, { chartOnly: false })}</span>
+        ${Array.isArray(item.situation) && item.situation.length ? `<div style="margin-top:5px; display:flex; flex-wrap:wrap; gap:4px;">${item.situation.map(s => `<span style="font-size:0.74rem; padding:2px 8px; border-radius:999px; background:var(--bg-elevated); border:1px solid var(--border);">📍 ${s}</span>`).join('')}</div>` : ''}
+      `;
+
+    const infoBlocksHtml = isKana
+      ? `
+        <div style="margin-bottom:10px;">
+          <strong>🗣️ 발음 및 쓰는 법</strong>
+          <p class="hint-mask" style="font-size:0.88rem; color:var(--text-secondary); margin-top:3px;">${item.pronTip || '자연스럽고 명확하게 발음하세요.'}</p>
+        </div>
+        <div style="margin-bottom:12px;">
+          <strong>💡 암기·구성 팁</strong>
+          <p class="hint-mask" style="font-size:0.88rem; color:var(--text-secondary); margin-top:3px;">${item.mnemonic || ''}</p>
+        </div>
+      `
+      : `
+        <div style="margin-bottom:10px; padding:9px 11px; border-radius:10px; background:var(--bg-elevated);">
+          <strong>🈳 한자 뜻풀이 & 표기</strong>
+          <p class="hint-mask" style="font-size:0.86rem; color:var(--text-secondary); margin-top:3px;">
+            ${item.kanjiNote || (item.kanji ? `한자 표기: ${item.kanji}` : '한자 없이 히라가나 또는 가타카나로 표기하는 단어입니다.')}
+          </p>
+        </div>
+        ${Array.isArray(item.collocations) && item.collocations.length ? `
+          <div style="margin-bottom:12px;">
+            <strong style="font-size:0.86rem; display:block; margin-bottom:5px;">🔗 자주 쓰는 짝꿍 표현</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${item.collocations.map(c => `
+                <button type="button" class="btn sample-tts-btn" data-tts="${c.jp}" style="padding:5px 10px; font-size:0.82rem; text-align:left;">
+                  🔊 <strong class="jp-font">${c.jp}</strong> <span class="meaning-mask" style="color:var(--text-secondary);">(${c.meaning})</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
 
     body.innerHTML = `
       <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px; flex-wrap:wrap;">
-        <div class="jp-font" style="font-size:3.2rem; font-weight:900; line-height:1; color:var(--accent);">${item.jp}</div>
+        <div class="jp-font" style="font-size:${isKana ? '3.2rem' : '2.2rem'}; font-weight:900; line-height:1.15; color:var(--accent);">
+          ${!isKana && item.emoji ? item.emoji + ' ' : ''}${item.jp}
+        </div>
         <div style="flex:1; min-width:0;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <h3 id="modalCharTitle" style="font-size:1.2rem;">
+            <h3 id="modalCharTitle" style="font-size:1.18rem;">
               <span class="jp-font">${item.jp}</span> (<span class="hint-mask">${item.romaji}</span>) · <span class="meaning-mask">${item.meaning}</span>
             </h3>
             <button type="button" class="btn" id="modalSpeakBtn">🔊 발음 듣기</button>
             <button type="button" class="btn" id="modalFavBtn">${isFav ? '★ 즐겨찾기됨' : '☆ 즐겨찾기'}</button>
           </div>
-          <p class="hint-text" style="margin-top:4px;">
-            ${item.row || ''} · 총 <strong>${strokes.length}획</strong> · <span class="status-badge status-${currentStatus}">${getStatusDisplay(currentStatus, { chartOnly: false })}</span>
-          </p>
+          <div class="hint-text" style="margin-top:4px;">${subMetaHtml}</div>
         </div>
       </div>
 
-      <div style="margin-bottom:10px;">
-        <strong>🗣️ 발음 및 쓰는 법</strong>
-        <p class="hint-mask" style="font-size:0.88rem; color:var(--text-secondary); margin-top:3px;">${item.pronTip || '자연스럽고 명확하게 발음하세요.'}</p>
-      </div>
-
-      <div style="margin-bottom:12px;">
-        <strong>💡 암기·구성 팁</strong>
-        <p class="hint-mask" style="font-size:0.88rem; color:var(--text-secondary); margin-top:3px;">${item.mnemonic || ''}</p>
-      </div>
+      ${infoBlocksHtml}
 
       <div style="margin-bottom:14px;">
         <strong style="font-size:0.85rem; display:block; margin-bottom:6px;">학습 상태 설정</strong>
@@ -827,26 +1150,28 @@ const StudyModule = (() => {
 
       <div class="btn-row" style="justify-content:flex-start; margin-bottom:14px;">
         <button type="button" class="btn primary" id="jumpToStrokeBtn">✍️ 획순 & 따라쓰기 탭에서 연습</button>
-        ${isKanaCategory(targetCat) ? `<button type="button" class="btn" id="jumpToExamplesBtn">📖 단어·예문 더보기</button>` : ''}
+        ${isKana ? `<button type="button" class="btn" id="jumpToExamplesBtn">📖 단어·예문 더보기</button>` : ''}
       </div>
 
       <div style="border-top:1px solid var(--border); padding-top:12px;">
-        <strong style="font-size:0.88rem; display:block; margin-bottom:8px;">예시 단어</strong>
-        <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
-          ${sampleWords.map(w => `
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; border-radius:10px; background:var(--bg-elevated);">
-              <div style="min-width:0;">
-                <strong class="jp-font" style="font-size:1.02rem;">${w.emoji ? w.emoji + ' ' : ''}${w.jp}</strong>
-                <span class="hint-text hint-mask" style="margin-left:6px;">${w.romaji}</span>
-                <span class="meaning-mask" style="margin-left:6px; font-weight:600;">/ ${w.meaning}</span>
+        ${sampleWords.length ? `
+          <strong style="font-size:0.88rem; display:block; margin-bottom:8px;">예시 단어</strong>
+          <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
+            ${sampleWords.map(w => `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; border-radius:10px; background:var(--bg-elevated);">
+                <div style="min-width:0;">
+                  <strong class="jp-font" style="font-size:1.02rem;">${w.emoji ? w.emoji + ' ' : ''}${w.jp}</strong>
+                  <span class="hint-text hint-mask" style="margin-left:6px;">${w.romaji}</span>
+                  <span class="meaning-mask" style="margin-left:6px; font-weight:600;">/ ${w.meaning}</span>
+                </div>
+                <button type="button" class="btn sample-tts-btn" data-tts="${w.jp}" style="padding:4px 9px;">🔊</button>
               </div>
-              <button type="button" class="btn sample-tts-btn" data-tts="${w.jp}" style="padding:4px 9px;">🔊</button>
-            </div>
-          `).join('')}
-        </div>
+            `).join('')}
+          </div>
+        ` : ''}
 
         ${sampleExamples.length ? `
-          <strong style="font-size:0.88rem; display:block; margin-bottom:6px;">예문</strong>
+          <strong style="font-size:0.88rem; display:block; margin-bottom:6px;">실전 예문 (${sampleExamples.length}줄)</strong>
           <div style="display:flex; flex-direction:column; gap:6px;">
             ${sampleExamples.map(ex => `
               <div style="padding:8px 10px; border-radius:10px; background:var(--bg-elevated); border-left:3px solid var(--accent);">
@@ -901,18 +1226,69 @@ const StudyModule = (() => {
     });
   }
 
-  // 2. 문자별 플래시카드
+  // 2. 문자·단어별 플래시카드 (가나 vs 명사/품사 UI 분기)
   function renderFlashcard(container, items, onProgressChange) {
     if (!items.length) return;
     if (fcIndex >= items.length) fcIndex = 0;
     const item = items[fcIndex];
     if (!item) return;
 
+    const targetCat = item.category || currentCategory;
+    const isKana = isKanaCategory(targetCat);
     activeCharId = item.id;
     DB.touchItemAsSeen(item.id, currentCategory);
 
     const st = DB.getStatus(item.id, currentCategory);
     const sampleWords = (item.words || []).slice(0, 3);
+    const sampleExamples = (item.examples || []).slice(0, 3);
+    const lvlMeta = item.level ? getNounLevelMeta(item.level) : null;
+
+    const backContentHtml = isKana
+      ? `
+        <div class="jp-font" style="font-size:2.4rem; font-weight:900; color:var(--accent);">${item.jp}</div>
+        <div style="font-size:1.1rem; font-weight:700; margin:6px 0;">
+          <span class="hint-mask">${item.romaji}</span> · <span class="meaning-mask">${item.meaning}</span>
+        </div>
+        <button type="button" class="btn" id="fcSpeakBtn" style="margin-bottom:10px;">🔊 발음 듣기</button>
+        <p class="hint-text hint-mask" style="margin-bottom:8px;">${item.pronTip || ''}</p>
+        <div class="hint-mask" style="font-size:0.9rem; margin-bottom:10px;">💡 ${item.mnemonic || ''}</div>
+        <div style="width:100%; text-align:left; font-size:0.84rem;">
+          ${sampleWords.map(w => `
+            <div style="padding:3px 0;">
+              ${w.emoji ? w.emoji + ' ' : ''}<strong class="jp-font">${w.jp}</strong> (<span class="hint-mask">${w.romaji}</span>) - <span class="meaning-mask">${w.meaning}</span>
+            </div>
+          `).join('')}
+        </div>
+      `
+      : `
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-bottom:6px;">
+          ${lvlMeta ? `<span style="font-size:0.74rem; padding:2px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-weight:800;">${lvlMeta.short}</span>` : ''}
+          ${Array.isArray(item.situation) ? item.situation.map(s => `<span style="font-size:0.74rem; padding:2px 8px; border-radius:999px; background:var(--bg-elevated); border:1px solid var(--border);">${s}</span>`).join('') : ''}
+        </div>
+        <div class="jp-font" style="font-size:1.85rem; font-weight:900; color:var(--accent);">
+          ${item.emoji ? item.emoji + ' ' : ''}${item.jp}
+        </div>
+        ${item.kanji ? `<div class="jp-font hint-mask" style="font-size:1.05rem; font-weight:700; color:var(--text-secondary);">[${item.kanji}]</div>` : ''}
+        <div style="font-size:1.1rem; font-weight:800; margin:6px 0;">
+          <span class="hint-mask">${item.romaji}</span> · <span class="meaning-mask">${item.meaning}</span>
+        </div>
+        <button type="button" class="btn" id="fcSpeakBtn" style="margin-bottom:10px;">🔊 단어 발음 듣기</button>
+        ${item.kanjiNote ? `<p class="hint-text hint-mask" style="margin-bottom:8px; text-align:left; width:100%;">🈳 ${item.kanjiNote}</p>` : ''}
+        ${Array.isArray(item.collocations) && item.collocations.length ? `
+          <div style="width:100%; text-align:left; font-size:0.83rem; margin-bottom:8px; padding:6px 10px; border-radius:8px; background:var(--bg-elevated);">
+            <strong>🔗 짝꿍 표현:</strong>
+            ${item.collocations.map(c => `<span style="margin-left:6px;"><strong class="jp-font">${c.jp}</strong>(<span class="meaning-mask">${c.meaning}</span>)</span>`).join(' · ')}
+          </div>
+        ` : ''}
+        <div style="width:100%; text-align:left; font-size:0.83rem; display:flex; flex-direction:column; gap:5px;">
+          ${sampleExamples.map(ex => `
+            <div style="padding:5px 8px; border-left:3px solid var(--accent); background:var(--bg-elevated); border-radius:6px;">
+              <div class="jp-font" style="font-weight:700;">${ex.jp}</div>
+              <div class="meaning-mask" style="color:var(--text-secondary);">→ ${ex.meaning}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
 
     container.innerHTML = `
       <div class="flashcard-wrap">
@@ -920,26 +1296,12 @@ const StudyModule = (() => {
           카드 ${fcIndex + 1} / ${items.length} · <span class="status-badge status-${st}">${getStatusDisplay(st, { chartOnly: false })}</span>
         </p>
 
-        <div class="flashcard-box" id="fcCard">
+        <div class="flashcard-box" id="fcCard" style="${!isKana && fcFlipped ? 'align-items:center;' : ''}">
           ${!fcFlipped ? `
-            <div class="fc-front-char jp-font">${item.jp}</div>
+            ${!isKana && lvlMeta ? `<span style="font-size:0.75rem; padding:2px 9px; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-weight:800; margin-bottom:8px;">${lvlMeta.short} · ${(item.situation || [])[0] || ''}</span>` : ''}
+            <div class="fc-front-char jp-font" style="${!isKana ? 'font-size:2.3rem;' : ''}">${!isKana && item.emoji ? item.emoji + ' ' : ''}${item.jp}</div>
             <span class="hint-text" style="margin-top:12px;">터치 또는 Space 키로 뒤집기</span>
-          ` : `
-            <div class="jp-font" style="font-size:2.4rem; font-weight:900; color:var(--accent);">${item.jp}</div>
-            <div style="font-size:1.1rem; font-weight:700; margin:6px 0;">
-              <span class="hint-mask">${item.romaji}</span> · <span class="meaning-mask">${item.meaning}</span>
-            </div>
-            <button type="button" class="btn" id="fcSpeakBtn" style="margin-bottom:10px;">🔊 발음 듣기</button>
-            <p class="hint-text hint-mask" style="margin-bottom:8px;">${item.pronTip || ''}</p>
-            <div class="hint-mask" style="font-size:0.9rem; margin-bottom:10px;">💡 ${item.mnemonic || ''}</div>
-            <div style="width:100%; text-align:left; font-size:0.84rem;">
-              ${sampleWords.map(w => `
-                <div style="padding:3px 0;">
-                  ${w.emoji ? w.emoji + ' ' : ''}<strong class="jp-font">${w.jp}</strong> (<span class="hint-mask">${w.romaji}</span>) - <span class="meaning-mask">${w.meaning}</span>
-                </div>
-              `).join('')}
-            </div>
-          `}
+          ` : backContentHtml}
         </div>
 
         <div class="btn-row">
@@ -1047,12 +1409,14 @@ const StudyModule = (() => {
     });
   }
 
-  // 3. 정밀 SVG 획순 & 손글씨 따라쓰기 (히라가나 & 가타카나 기본·심화 공용)
+  // 3. 정밀 SVG 획순 & 손글씨 따라쓰기 (히라가나·가타카나·명사·형용사·동사 공용)
   function renderStrokeAndTrace(container, items, onProgressChange) {
     if (!items.length) return;
     const item = getItemById(activeCharId) || items[0];
     if (!item) return;
 
+    const targetCat = item.category || currentCategory;
+    const isKana = isKanaCategory(targetCat);
     activeCharId = item.id;
     fcIndex = Math.max(0, items.findIndex(i => i.id === item.id));
     DB.touchItemAsSeen(item.id, currentCategory);
@@ -1063,7 +1427,15 @@ const StudyModule = (() => {
     const viewBoxWidth = Math.max(100, chars.length * 100);
     const colors = ['#4f46e5', '#ec4899', '#10b981', '#f59e0b', '#0284c7'];
 
-    // 배경 가이드 격자 + 회색 바탕 획
+    // 가나는 기존처럼 pronTip + mnemonic 표시, 명사·형용사·동사는 한자·상황·난이도 배지만 간결하게 표시
+    const strokeSubtitleHtml = isKana
+      ? `<p class="hint-text hint-mask" style="margin-top:4px;">${item.pronTip || ''} ${item.mnemonic || ''}</p>`
+      : `<p class="hint-text" style="margin-top:4px;">
+          ${item.kanji ? `한자: <strong class="jp-font">${item.kanji}</strong> · ` : ''}
+          ${item.level ? `${getNounLevelMeta(item.level).label} · ` : ''}
+          ${Array.isArray(item.situation) ? item.situation.join(', ') : ''}
+        </p>`;
+
     const bgLayerHtml = chars.map((ch, cIdx) => {
       const charStrokes = strokes.filter(s => s.charIndex === cIdx);
       return `
@@ -1076,7 +1448,6 @@ const StudyModule = (() => {
       `;
     }).join('');
 
-    // 순차 애니메이션될 컬러 획 + 시작점 번호 원
     const animLayerHtml = strokes.map((s, globalIdx) => {
       const pt = getStrokeStartCoord(s.d);
       const col = colors[globalIdx % colors.length];
@@ -1123,7 +1494,7 @@ const StudyModule = (() => {
         <div class="card-title-row">
           <div>
             <h3>획순 & 따라쓰기: <span class="jp-font" style="color:var(--accent); font-size:1.5rem;">${item.jp}</span> (<span class="hint-mask">${item.romaji}</span> · <span class="meaning-mask">${item.meaning}</span>)</h3>
-            <p class="hint-text hint-mask" style="margin-top:4px;">${item.pronTip || ''} ${item.mnemonic || ''}</p>
+            ${strokeSubtitleHtml}
           </div>
           <div class="btn-row">
             <button type="button" class="btn" id="strokeSpeakBtn">🔊 TTS 듣기</button>
