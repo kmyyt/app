@@ -1603,4 +1603,3 @@
   global.HIRAGANA_ADVANCED_RULES = HIRAGANA_ADVANCED_RULES;
 })(window);
 
-가타카나 DB 파일이나 형용사·동사 DB 파일도 이어서 같은 수준으로 정비해 드릴까요?
