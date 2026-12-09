@@ -1,7 +1,7 @@
 // 학습 메인 허브 모듈 (StudyModule) — StrokeDB, StudyKanaView, StudyVocabView 연동
 const StudyModule = (() => {
   let currentCategory = 'hiragana';
-  let currentMode = 'chart'; 
+  let currentMode = 'chart';
   let activeCharId = 'h_a';
   let fcIndex = 0;
   let fcFlipped = false;
@@ -233,6 +233,7 @@ const StudyModule = (() => {
     if (resetCustom) customPool = null;
     resetFlashcardShuffle();
     currentCategory = category || 'hiragana';
+    currentMode = 'chart';
     fcIndex = 0;
     fcFlipped = false;
     selectedRow = 'all';
@@ -289,7 +290,7 @@ const StudyModule = (() => {
     if (isVocabCategory(currentCategory) && window.StudyVocabView) {
       const base = getItemsByCategory(currentCategory);
       const filtered = window.StudyVocabView.getFilteredVocabList(currentCategory, base);
-      return filtered.length ? filtered : base;
+      return currentMode === 'flashcard' ? filtered : (filtered.length ? filtered : base);
     }
     return getItemsByCategory(currentCategory);
   }
@@ -406,7 +407,6 @@ const StudyModule = (() => {
     });
   }
 
-  // 하위 뷰(StudyKanaView, StudyVocabView)에 전달할 공용 컨텍스트
   function getViewContext() {
     return {
       getCurrentCategory: () => currentCategory,
@@ -445,6 +445,12 @@ const StudyModule = (() => {
 
     if (isVocabCategory(currentCategory) && !customPool && currentMode === 'chart' && window.StudyVocabView) {
       window.StudyVocabView.renderVocabWorkspace(container, ctx, onProgressChange);
+      return;
+    }
+
+    if (isVocabCategory(currentCategory) && !customPool && currentMode === 'flashcard' && window.StudyVocabView) {
+      const filteredVocab = getActiveStudyList();
+      renderFlashcard(container, filteredVocab, onProgressChange);
       return;
     }
 
@@ -642,10 +648,40 @@ const StudyModule = (() => {
     });
   }
 
-  // 모든 영역 공통 플래시카드 (셔플 · 즐겨찾기 · 앞/뒷면 TTS)
+  // 모든 영역 공통 플래시카드 (어휘 조합 필터 · 셔플 · 즐겨찾기 · 앞/뒷면 TTS)
   function renderFlashcard(container, rawItems, onProgressChange) {
+    const showVocabFilter = isVocabCategory(currentCategory) && !customPool && window.StudyVocabView;
+    const allVocabItems = showVocabFilter ? getItemsByCategory(currentCategory) : rawItems;
+    const filterBarHtml = showVocabFilter
+      ? window.StudyVocabView.buildFilterPanelHtml(currentCategory, allVocabItems, rawItems, { compactForFlashcard: true })
+      : '';
+
+    const bindFcFilterEvents = () => {
+      if (!showVocabFilter) return;
+      window.StudyVocabView.bindFilterPanelEvents(container, currentCategory, () => {
+        resetFlashcardShuffle();
+        fcIndex = 0;
+        fcFlipped = false;
+        const nextFiltered = window.StudyVocabView.getFilteredVocabList(currentCategory, allVocabItems);
+        if (nextFiltered.length) activeCharId = nextFiltered[0].id;
+        renderFlashcard(container, nextFiltered, onProgressChange);
+      });
+    };
+
     const items = getFlashcardDeck(rawItems);
-    if (!items.length) return;
+    if (!items.length) {
+      container.innerHTML = `
+        ${filterBarHtml}
+        <div class="card" style="text-align:center; padding:24px 14px;">
+          <p style="font-weight:700; margin-bottom:6px;">선택한 필터 조건에 맞는 플래시카드가 없습니다.</p>
+          <p class="hint-text" style="margin-bottom:12px;">상단 상황이나 난이도 필터를 조정하거나 초기화해 보세요.</p>
+          ${showVocabFilter ? `<button type="button" class="btn primary" id="emptyResetVocabFilterBtn">필터 전체 초기화</button>` : ''}
+        </div>
+      `;
+      bindFcFilterEvents();
+      return;
+    }
+
     if (fcIndex >= items.length) fcIndex = 0;
     const item = items[fcIndex];
     if (!item) return;
@@ -709,6 +745,7 @@ const StudyModule = (() => {
       `;
 
     container.innerHTML = `
+      ${filterBarHtml}
       <div class="flashcard-wrap">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
           <p class="hint-text" style="margin:0;">
@@ -752,6 +789,8 @@ const StudyModule = (() => {
         </div>
       </div>
     `;
+
+    bindFcFilterEvents();
 
     document.getElementById('fcShuffleBtn')?.addEventListener('click', () => {
       const shuffled = shuffleArray(rawItems);
@@ -797,7 +836,10 @@ const StudyModule = (() => {
       fcFlipped = false;
       renderSummaryBanner(currentCategory);
       if (onProgressChange) onProgressChange();
-      renderFlashcard(container, rawItems, onProgressChange);
+      const nextRaw = showVocabFilter
+        ? window.StudyVocabView.getFilteredVocabList(currentCategory, allVocabItems)
+        : rawItems;
+      renderFlashcard(container, nextRaw, onProgressChange);
     };
 
     document.getElementById('fcHardBtn')?.addEventListener('click', () => markAndNext(DB.STATUS.HARD));
