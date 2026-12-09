@@ -1,4 +1,4 @@
-// 학습 영역별 독립 퀴즈 및 미니게임 모듈 (QuizModule)
+// 학습 영역별 독립 퀴즈 및 미니게임 모듈 (QuizModule) — 영역별 맞춤 필터 + 4지선다 힌트 토글 연동
 const QuizModule = (() => {
   let qMode = 'timeattack'; // 'timeattack' | 'tile' | 'input' | 'memory'
   let activeQuizCategory = 'hiragana';
@@ -25,6 +25,35 @@ const QuizModule = (() => {
   let timerRunning = false;
   let memoryFlipTimer = null;
 
+  // 영역별 퀴즈 필터 상태
+  let filterCollapsed = false;
+  let quizFilter = {
+    subType: 'all',   // kana: 'all' | 'basic' | 'dakuon' | 'handakuon' | 'yoon'
+    row: 'all',       // kana: 'all' | 'あ행'...
+    situations: [],   // vocab: 다중 선택
+    levels: [],       // vocab: [1..5] 다중 선택
+    status: 'all',    // 'all' | 'unlearned' | 'learning' | 'hard' | 'mastered' | 'favorite'
+    query: ''
+  };
+
+  const DEFAULT_SITUATIONS = [
+    '새로운 만남·자기소개',
+    '일상대화',
+    '이자카야',
+    '식당·카페',
+    '지하철에서',
+    '공항',
+    '쇼핑·편의점'
+  ];
+
+  const DEFAULT_LEVELS = {
+    1: { short: '1레벨', label: '1레벨 (초급)' },
+    2: { short: '2레벨', label: '2레벨 (기초)' },
+    3: { short: '3레벨 (실용)' },
+    4: { short: '4레벨 (빈출)' },
+    5: { short: '5레벨 (심화)' }
+  };
+
   const KANA_TILE_BANK = [
     'あ', 'い', 'う', 'え', 'お', 'か', 'き', 'く', 'け', 'こ',
     'さ', 'し', 'す', 'せ', 'そ', 'た', 'ち', 'つ', 'て', 'と',
@@ -34,6 +63,10 @@ const QuizModule = (() => {
     'が', 'ぎ', 'ぐ', 'げ', 'ご', 'ざ', 'じ', 'ず', 'ぜ', 'ぞ',
     'だ', 'で', 'ど', 'ば', 'び', 'ぶ', 'べ', 'ぼ', 'ぱ', 'ぴ', 'ぷ', 'ぺ', 'ぽ'
   ];
+
+  function isVocabCategory(cat) {
+    return ['noun', 'i_adj', 'na_adj', 'verb'].includes(cat);
+  }
 
   function clearMemoryTimer() {
     if (memoryFlipTimer) {
@@ -60,6 +93,52 @@ const QuizModule = (() => {
       : [];
   }
 
+  function getCategoryBaseItems(cat) {
+    const targetCat = cat || activeQuizCategory || 'hiragana';
+    if (window.ContentDB && typeof window.ContentDB.getByCategory === 'function') {
+      const list = window.ContentDB.getByCategory(targetCat);
+      if (Array.isArray(list)) return list.filter(item => item && item.id);
+    }
+    return getAllItems().filter(item => item && item.id && item.category === targetCat);
+  }
+
+  function getItemStatus(id) {
+    if (window.DB && typeof window.DB.getStatus === 'function') {
+      return window.DB.getStatus(id) || 'unlearned';
+    }
+    return 'unlearned';
+  }
+
+  function isItemFavorite(id) {
+    if (window.DB && typeof window.DB.isFavorite === 'function') {
+      return Boolean(window.DB.isFavorite(id));
+    }
+    return false;
+  }
+
+  function resetQuizFilterState() {
+    quizFilter = {
+      subType: 'all',
+      row: 'all',
+      situations: [],
+      levels: [],
+      status: 'all',
+      query: ''
+    };
+  }
+
+  function hasActiveFilter() {
+    if (Array.isArray(customPool) && customPool.length > 0) return true;
+    return (
+      quizFilter.subType !== 'all' ||
+      quizFilter.row !== 'all' ||
+      quizFilter.situations.length > 0 ||
+      quizFilter.levels.length > 0 ||
+      quizFilter.status !== 'all' ||
+      String(quizFilter.query || '').trim() !== ''
+    );
+  }
+
   function resetTileHistory() {
     usedTileQuestionKeys = new Set();
     tileCycleResetNotice = '';
@@ -69,6 +148,7 @@ const QuizModule = (() => {
     stopTimer();
     clearMemoryTimer();
     activeQuizCategory = cat || 'hiragana';
+    customPool = null;
     currentQuestion = null;
     mcChoices = [];
     selectedTiles = [];
@@ -76,6 +156,7 @@ const QuizModule = (() => {
     score = 0;
     combo = 0;
     timeLeft = selectedDuration;
+    resetQuizFilterState();
     resetTileHistory();
   }
 
@@ -97,19 +178,75 @@ const QuizModule = (() => {
     resetTileHistory();
   }
 
+  function applyQuizFilters(baseItems) {
+    const q = String(quizFilter.query || '').trim().toLowerCase();
+    const sitSet = new Set(quizFilter.situations);
+    const lvlSet = new Set(quizFilter.levels.map(Number));
+
+    return (baseItems || []).filter(item => {
+      if (!item || !item.id) return false;
+
+      // 가나 구분 필터
+      if (!isVocabCategory(activeQuizCategory) && quizFilter.subType !== 'all') {
+        const st = item.subType || 'basic';
+        if (st !== quizFilter.subType) return false;
+      }
+
+      // 가나 행 필터
+      if (!isVocabCategory(activeQuizCategory) && quizFilter.row !== 'all') {
+        if (item.row !== quizFilter.row) return false;
+      }
+
+      // 품사 상황별 필터 (OR 조합)
+      if (isVocabCategory(activeQuizCategory) && sitSet.size > 0) {
+        const itemSits = Array.isArray(item.situation)
+          ? item.situation
+          : (item.situation ? [item.situation] : []);
+        if (!itemSits.some(s => sitSet.has(s))) return false;
+      }
+
+      // 품사 난이도 필터 (OR 조합)
+      if (isVocabCategory(activeQuizCategory) && lvlSet.size > 0) {
+        if (!lvlSet.has(Number(item.level))) return false;
+      }
+
+      // 학습상태 필터
+      if (quizFilter.status !== 'all') {
+        if (quizFilter.status === 'favorite') {
+          if (!isItemFavorite(item.id)) return false;
+        } else if (getItemStatus(item.id) !== quizFilter.status) {
+          return false;
+        }
+      }
+
+      // 키워드 검색
+      if (q) {
+        const jp = String(item.jp || '').toLowerCase();
+        const kanji = String(item.kanji || '').toLowerCase();
+        const romaji = String(item.romaji || '').toLowerCase();
+        const meaning = String(item.meaning || '').toLowerCase();
+        if (!jp.includes(q) && !kanji.includes(q) && !romaji.includes(q) && !meaning.includes(q)) {
+          return false;
+        }
+      }
+
+      return true;
+    });
+  }
+
   function resolvePool(categoryOrPool) {
     if (Array.isArray(categoryOrPool) && categoryOrPool.length) {
       return categoryOrPool.filter(item => item && item.id);
     }
     if (Array.isArray(customPool) && customPool.length) {
-      return customPool.filter(item => item && item.id);
+      return applyQuizFilters(customPool.filter(item => item && item.id));
     }
 
     const cat = typeof categoryOrPool === 'string' ? categoryOrPool : activeQuizCategory;
     activeQuizCategory = cat || 'hiragana';
 
-    const all = getAllItems().filter(item => item && item.id);
-    return all.filter(i => i.category === activeQuizCategory);
+    const base = getCategoryBaseItems(activeQuizCategory);
+    return applyQuizFilters(base);
   }
 
   function setDuration(sec) {
@@ -150,6 +287,235 @@ const QuizModule = (() => {
     if (meaning) return meaning;
     const romaji = String(item?.romaji || '').trim();
     return romaji || cleanTarget(item?.jp) || '학습 카드';
+  }
+
+  function getAvailableSituations(baseItems) {
+    const list = [];
+    (baseItems || []).forEach(item => {
+      const sits = Array.isArray(item.situation)
+        ? item.situation
+        : (item.situation ? [item.situation] : []);
+      sits.forEach(s => {
+        if (s && !list.includes(s)) list.push(s);
+      });
+    });
+    if (list.length > 0) return list;
+    if (window.ContentDB && typeof window.ContentDB.getNounSituations === 'function') {
+      const dbSits = window.ContentDB.getNounSituations();
+      if (Array.isArray(dbSits) && dbSits.length) return dbSits;
+    }
+    return DEFAULT_SITUATIONS;
+  }
+
+  function getAvailableRows(baseItems) {
+    if (window.ContentDB && typeof window.ContentDB.getRows === 'function') {
+      const rows = window.ContentDB.getRows(activeQuizCategory);
+      if (Array.isArray(rows) && rows.length) return rows;
+    }
+    return Array.from(new Set((baseItems || []).map(i => i.row).filter(Boolean)));
+  }
+
+  function renderFilterPanelHtml(baseItems, filteredCount) {
+    const totalCount = baseItems.length;
+    const active = hasActiveFilter();
+
+    let bodyHtml = '';
+    if (!filterCollapsed) {
+      if (isVocabCategory(activeQuizCategory)) {
+        const situations = getAvailableSituations(baseItems);
+        const levelMetaMap = (window.ContentDB && window.ContentDB.nounLevels) || DEFAULT_LEVELS;
+
+        bodyHtml = `
+          <div style="margin-top:10px; display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <div class="hint-text" style="font-weight:700; margin-bottom:5px;">📍 상황별 선택 (복수 선택 가능)</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="btn qf-sit-all ${quizFilter.situations.length === 0 ? 'primary' : ''}" style="padding:4px 10px; font-size:0.76rem;">전체</button>
+                ${situations.map(sit => {
+                  const isOn = quizFilter.situations.includes(sit);
+                  return `<button type="button" class="btn qf-sit-btn ${isOn ? 'primary' : ''}" data-sit="${escapeAttr(sit)}" style="padding:4px 10px; font-size:0.76rem;">${escapeHtml(sit)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="hint-text" style="font-weight:700; margin-bottom:5px;">📶 난이도별 선택 (1~5레벨 복수 선택)</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="btn qf-lvl-all ${quizFilter.levels.length === 0 ? 'primary' : ''}" style="padding:4px 10px; font-size:0.76rem;">전체 레벨</button>
+                ${[1, 2, 3, 4, 5].map(lvl => {
+                  const isOn = quizFilter.levels.includes(lvl);
+                  const meta = levelMetaMap[lvl] || DEFAULT_LEVELS[lvl];
+                  return `<button type="button" class="btn qf-lvl-btn ${isOn ? 'primary' : ''}" data-lvl="${lvl}" title="${escapeAttr(meta.label || '')}" style="padding:4px 10px; font-size:0.76rem;">${escapeHtml(meta.short || `${lvl}레벨`)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <select id="qfStatusSelect" class="filter-select" style="padding:6px 10px; font-size:0.8rem;">
+                <option value="all" ${quizFilter.status === 'all' ? 'selected' : ''}>전체 상태</option>
+                <option value="unlearned" ${quizFilter.status === 'unlearned' ? 'selected' : ''}>❌ 미학습</option>
+                <option value="learning" ${quizFilter.status === 'learning' ? 'selected' : ''}>❗️ 학습중</option>
+                <option value="hard" ${quizFilter.status === 'hard' ? 'selected' : ''}>🔥 어려움</option>
+                <option value="mastered" ${quizFilter.status === 'mastered' ? 'selected' : ''}>✅ 학습완료</option>
+                <option value="favorite" ${quizFilter.status === 'favorite' ? 'selected' : ''}>⭐ 즐겨찾기</option>
+              </select>
+              <input
+                type="search"
+                id="qfSearchInput"
+                class="filter-input"
+                value="${escapeAttr(quizFilter.query)}"
+                placeholder="단어·발음·뜻 검색..."
+                style="flex:1; min-width:150px; padding:6px 10px; font-size:0.8rem;"
+              />
+            </div>
+          </div>
+        `;
+      } else {
+        const rows = getAvailableRows(baseItems);
+        const subTypes = [
+          { val: 'all', label: '전체 구분' },
+          { val: 'basic', label: '기본 46자' },
+          { val: 'dakuon', label: '탁음' },
+          { val: 'handakuon', label: '반탁음' },
+          { val: 'yoon', label: '요음' }
+        ];
+
+        bodyHtml = `
+          <div style="margin-top:10px; display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <div class="hint-text" style="font-weight:700; margin-bottom:5px;">🔤 문자 구분</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${subTypes.map(st => `
+                  <button type="button" class="btn qf-sub-btn ${quizFilter.subType === st.val ? 'primary' : ''}" data-sub="${st.val}" style="padding:4px 10px; font-size:0.76rem;">${st.label}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="hint-text" style="font-weight:700; margin-bottom:5px;">📋 행 선택</div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="btn qf-row-btn ${quizFilter.row === 'all' ? 'primary' : ''}" data-row="all" style="padding:4px 9px; font-size:0.75rem;">전체 행</button>
+                ${rows.map(r => `
+                  <button type="button" class="btn qf-row-btn ${quizFilter.row === r ? 'primary' : ''}" data-row="${escapeAttr(r)}" style="padding:4px 9px; font-size:0.75rem;">${escapeHtml(r)}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <select id="qfStatusSelect" class="filter-select" style="padding:6px 10px; font-size:0.8rem;">
+                <option value="all" ${quizFilter.status === 'all' ? 'selected' : ''}>전체 상태</option>
+                <option value="unlearned" ${quizFilter.status === 'unlearned' ? 'selected' : ''}>❌ 미학습</option>
+                <option value="learning" ${quizFilter.status === 'learning' ? 'selected' : ''}>❗️ 학습중</option>
+                <option value="hard" ${quizFilter.status === 'hard' ? 'selected' : ''}>🔥 어려움</option>
+                <option value="mastered" ${quizFilter.status === 'mastered' ? 'selected' : ''}>✅ 학습완료</option>
+                <option value="favorite" ${quizFilter.status === 'favorite' ? 'selected' : ''}>⭐ 즐겨찾기</option>
+              </select>
+              <input
+                type="search"
+                id="qfSearchInput"
+                class="filter-input"
+                value="${escapeAttr(quizFilter.query)}"
+                placeholder="문자·발음·뜻 검색..."
+                style="flex:1; min-width:150px; padding:6px 10px; font-size:0.8rem;"
+              />
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    return `
+      <div class="card" style="margin-bottom:12px; padding:12px 14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span style="font-weight:800; font-size:0.9rem;">🎯 출제 범위 필터</span>
+            <span class="metric-pill">선택됨: <strong>${filteredCount}</strong> / ${totalCount}개</span>
+            ${Array.isArray(customPool) && customPool.length ? `<span class="metric-pill" style="background:var(--accent-soft); color:var(--accent);">단어장 연동 중</span>` : ''}
+          </div>
+          <div style="display:flex; gap:6px;">
+            ${active ? `<button type="button" class="btn" id="qfResetBtn" style="padding:4px 10px; font-size:0.76rem;">필터 초기화</button>` : ''}
+            <button type="button" class="btn" id="qfToggleCollapseBtn" style="padding:4px 10px; font-size:0.76rem;">
+              ${filterCollapsed ? '필터 펼치기 ▼' : '필터 접기 ▲'}
+            </button>
+          </div>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  function bindFilterPanelEvents(container, onFilterApplied) {
+    document.getElementById('qfToggleCollapseBtn')?.addEventListener('click', () => {
+      filterCollapsed = !filterCollapsed;
+      onFilterApplied(false);
+    });
+
+    document.getElementById('qfResetBtn')?.addEventListener('click', () => {
+      customPool = null;
+      resetQuizFilterState();
+      onFilterApplied(true);
+    });
+
+    // 품사: 상황별
+    document.querySelector('.qf-sit-all')?.addEventListener('click', () => {
+      quizFilter.situations = [];
+      onFilterApplied(true);
+    });
+    container.querySelectorAll('.qf-sit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sit = btn.dataset.sit;
+        if (!sit) return;
+        if (quizFilter.situations.includes(sit)) {
+          quizFilter.situations = quizFilter.situations.filter(s => s !== sit);
+        } else {
+          quizFilter.situations = [...quizFilter.situations, sit];
+        }
+        onFilterApplied(true);
+      });
+    });
+
+    // 품사: 난이도
+    document.querySelector('.qf-lvl-all')?.addEventListener('click', () => {
+      quizFilter.levels = [];
+      onFilterApplied(true);
+    });
+    container.querySelectorAll('.qf-lvl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lvl = Number(btn.dataset.lvl);
+        if (!lvl) return;
+        if (quizFilter.levels.includes(lvl)) {
+          quizFilter.levels = quizFilter.levels.filter(l => l !== lvl);
+        } else {
+          quizFilter.levels = [...quizFilter.levels, lvl];
+        }
+        onFilterApplied(true);
+      });
+    });
+
+    // 가나: 구분 & 행
+    container.querySelectorAll('.qf-sub-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        quizFilter.subType = btn.dataset.sub || 'all';
+        onFilterApplied(true);
+      });
+    });
+    container.querySelectorAll('.qf-row-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        quizFilter.row = btn.dataset.row || 'all';
+        onFilterApplied(true);
+      });
+    });
+
+    // 공통: 상태 & 검색
+    document.getElementById('qfStatusSelect')?.addEventListener('change', e => {
+      quizFilter.status = e.target.value || 'all';
+      onFilterApplied(true);
+    });
+
+    document.getElementById('qfSearchInput')?.addEventListener('input', e => {
+      quizFilter.query = e.target.value || '';
+      onFilterApplied(true);
+    });
   }
 
   function buildTileQuestionCandidates(pool) {
@@ -202,7 +568,7 @@ const QuizModule = (() => {
       const iMeaning = String(item.meaning || '').trim();
       if (iJp && iMeaning) {
         const isMultiChar = iJp.length >= 2;
-        const isVocabCategory = ['noun', 'i_adj', 'na_adj', 'verb'].includes(item.category);
+        const isVocabCat = isVocabCategory(item.category);
         registerCandidate(
           {
             id: item.id,
@@ -213,10 +579,10 @@ const QuizModule = (() => {
             meaning: iMeaning,
             jp: iJp,
             romaji: item.romaji || '',
-            isWord: isMultiChar || isVocabCategory,
+            isWord: isMultiChar || isVocabCat,
             wordIndex: -1
           },
-          isVocabCategory ? 6 : (isMultiChar ? 5 : 1)
+          isVocabCat ? 6 : (isMultiChar ? 5 : 1)
         );
       }
     });
@@ -310,7 +676,7 @@ const QuizModule = (() => {
   }
 
   function buildUniquePairSource(pool, maxPairs = 6) {
-    const safePool = resolvePool(pool);
+    const safePool = Array.isArray(pool) ? pool : resolvePool(pool);
     const seenIds = new Set();
     const uniqueItems = [];
 
@@ -352,10 +718,24 @@ const QuizModule = (() => {
     currentQuestion = targetItem;
     DB.touchItemAsSeen(targetItem.id, activeQuizCategory);
 
-    const others = pool
-      .filter(i => i.id !== targetItem.id)
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 3);
+    // 필터된 풀이 4개 미만이어도 오답 보기를 채울 수 있도록 같은 카테고리 전체 풀에서 보충
+    const fallbackPool = getCategoryBaseItems(activeQuizCategory);
+    const distractorSource = pool.length >= 4 ? pool : (fallbackPool.length >= 4 ? fallbackPool : getAllItems());
+
+    const usedMeanings = new Set([formatChoiceMeaningOnly(targetItem)]);
+    const others = [];
+    const shuffled = distractorSource
+      .filter(i => i && i.id !== targetItem.id)
+      .sort(() => Math.random() - 0.5);
+
+    for (const cand of shuffled) {
+      const label = formatChoiceMeaningOnly(cand);
+      if (!label || usedMeanings.has(label)) continue;
+      usedMeanings.add(label);
+      others.push(cand);
+      if (others.length >= 3) break;
+    }
+
     const options = [targetItem, ...others].sort(() => Math.random() - 0.5);
     mcChoices = options.map(opt => ({
       id: opt.id,
@@ -396,36 +776,68 @@ const QuizModule = (() => {
       resetStateForCategory(category);
     }
 
+    const baseItems = getCategoryBaseItems(activeQuizCategory);
     const pool = resolvePool(category);
     const catLabel = window.ContentDB?.getCategoryLabel
       ? window.ContentDB.getCategoryLabel(activeQuizCategory)
       : activeQuizCategory;
 
-    if (!pool.length) {
+    const filterHtml = renderFilterPanelHtml(baseItems, pool.length);
+    const onFilterApplied = (resetQuestion = true) => {
+      if (resetQuestion) {
+        currentQuestion = null;
+        mcChoices = [];
+        selectedTiles = [];
+        tilePool = [];
+        resetTileHistory();
+      }
+      render(activeQuizCategory, onProgressChange);
+    };
+
+    if (!baseItems.length) {
       clearMemoryTimer();
       container.innerHTML = `<div class="card"><p class="hint-text">현재 선택된 [${catLabel}] 영역에 출제할 데이터가 없습니다.</p></div>`;
+      return;
+    }
+
+    if (!pool.length) {
+      stopTimer();
+      clearMemoryTimer();
+      container.innerHTML = `
+        ${filterHtml}
+        <div class="card" style="text-align:center;">
+          <p class="hint-text" style="margin-bottom:10px;">선택한 필터 조건에 맞는 항목이 없습니다.</p>
+          <button type="button" class="primary-btn" id="qfEmptyResetBtn">필터 초기화</button>
+        </div>
+      `;
+      bindFilterPanelEvents(container, onFilterApplied);
+      document.getElementById('qfEmptyResetBtn')?.addEventListener('click', () => {
+        customPool = null;
+        resetQuizFilterState();
+        onFilterApplied(true);
+      });
       return;
     }
 
     if (qMode === 'timeattack') {
       clearMemoryTimer();
       if (!currentQuestion || !mcChoices.length) buildMultipleChoice(pool);
-      renderTimeAttack(container, pool, onProgressChange);
+      renderTimeAttack(container, pool, filterHtml, onFilterApplied, onProgressChange);
     } else if (qMode === 'tile') {
       stopTimer();
       clearMemoryTimer();
       if (!currentQuestion || !tilePool.length || !currentQuestion.questionKey) {
         buildTileQuestion(pool);
       }
-      renderTileQuiz(container, pool, onProgressChange);
+      renderTileQuiz(container, pool, filterHtml, onFilterApplied, onProgressChange);
     } else if (qMode === 'input') {
       stopTimer();
       clearMemoryTimer();
       if (!currentQuestion) buildInputQuestion(pool);
-      renderInputQuiz(container, pool, onProgressChange);
+      renderInputQuiz(container, pool, filterHtml, onFilterApplied, onProgressChange);
     } else if (qMode === 'memory') {
       stopTimer();
-      renderMemoryGame(container, pool, onProgressChange);
+      renderMemoryGame(container, pool, filterHtml, onFilterApplied, onProgressChange);
     }
   }
 
@@ -445,7 +857,7 @@ const QuizModule = (() => {
     `;
   }
 
-  function renderTimeAttack(container, pool, onProgressChange) {
+  function renderTimeAttack(container, pool, filterHtml, onFilterApplied, onProgressChange) {
     if (!currentQuestion) return;
     const totalSec = selectedDuration || 60;
     const shownTime = timerRunning ? Math.max(0, timeLeft) : totalSec;
@@ -453,6 +865,7 @@ const QuizModule = (() => {
     const hintText = String(currentQuestion.romaji || '').trim() || '발음 힌트 없음';
 
     container.innerHTML = `
+      ${filterHtml}
       <div class="card quiz-box">
         ${renderDurationSelectorHtml()}
 
@@ -468,14 +881,14 @@ const QuizModule = (() => {
         <div class="jp-font" style="font-size:3.6rem; font-weight:900; margin:12px 0;">
           ${currentQuestion.jp || 'あ'}
         </div>
-        <p class="hint-text">알맞은 뜻을 4지선다에서 고르세요 (문제 풀: ${pool.length}개)</p>
+        <p class="hint-text">알맞은 뜻을 4지선다에서 고르세요 (출제 풀: ${pool.length}개)</p>
         <p class="hint-text" style="margin-top:4px; font-weight:700;">
-          💡 힌트: <span class="hint-mask">${hintText}</span>
+          💡 힌트: <span class="hint-mask">${escapeHtml(hintText)}</span>
         </p>
 
         <div class="choice-grid">
           ${mcChoices.map((c, idx) => `
-            <button type="button" class="choice-btn ta-choice-btn" data-idx="${idx}">${c.label}</button>
+            <button type="button" class="choice-btn ta-choice-btn" data-idx="${idx}">${escapeHtml(c.label)}</button>
           `).join('')}
         </div>
 
@@ -490,11 +903,13 @@ const QuizModule = (() => {
       </div>
     `;
 
+    bindFilterPanelEvents(container, onFilterApplied);
+
     container.querySelectorAll('.ta-dur-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         setDuration(Number(btn.dataset.sec));
         buildMultipleChoice(pool);
-        renderTimeAttack(container, pool, onProgressChange);
+        renderTimeAttack(container, pool, filterHtml, onFilterApplied, onProgressChange);
       });
     });
 
@@ -505,7 +920,7 @@ const QuizModule = (() => {
       combo = 0;
       timerRunning = true;
       buildMultipleChoice(pool);
-      renderTimeAttack(container, pool, onProgressChange);
+      renderTimeAttack(container, pool, filterHtml, onFilterApplied, onProgressChange);
 
       timerId = setInterval(() => {
         timeLeft -= 1;
@@ -565,13 +980,13 @@ const QuizModule = (() => {
         setTimeout(() => {
           if (qMode !== 'timeattack') return;
           buildMultipleChoice(pool);
-          renderTimeAttack(container, pool, onProgressChange);
+          renderTimeAttack(container, pool, filterHtml, onFilterApplied, onProgressChange);
         }, 420);
       });
     });
   }
 
-  function renderTileQuiz(container, pool, onProgressChange) {
+  function renderTileQuiz(container, pool, filterHtml, onFilterApplied, onProgressChange) {
     if (!currentQuestion) return;
     const target = cleanTarget(currentQuestion.jp);
     const total = currentQuestion.totalCount || 1;
@@ -579,6 +994,7 @@ const QuizModule = (() => {
     const solved = Math.max(0, total - remaining);
 
     container.innerHTML = `
+      ${filterHtml}
       <div class="card quiz-box">
         <div class="card-title-row" style="margin-bottom:4px;">
           <span class="metric-pill">${currentQuestion.isWord ? '📖 단어 중심 출제' : '🔤 문자 출제'}</span>
@@ -592,9 +1008,9 @@ const QuizModule = (() => {
         ` : ''}
 
         <div class="quiz-emoji">${currentQuestion.emoji || '🖼️'}</div>
-        <h3>뜻: <span class="meaning-mask">${currentQuestion.meaning || ''}</span></h3>
+        <h3>뜻: <span class="meaning-mask">${escapeHtml(currentQuestion.meaning || '')}</span></h3>
         <p class="hint-text" style="margin-top:4px;">
-          그림과 한글 뜻을 보고 글자 타일을 순서대로 눌러 완성하세요 (${target.length}글자 · <span class="hint-mask">${currentQuestion.romaji || ''}</span>)
+          그림과 한글 뜻을 보고 글자 타일을 순서대로 눌러 완성하세요 (${target.length}글자 · <span class="hint-mask">${escapeHtml(currentQuestion.romaji || '')}</span>)
         </p>
 
         <div class="answer-slots">
@@ -620,6 +1036,8 @@ const QuizModule = (() => {
       </div>
     `;
 
+    bindFilterPanelEvents(container, onFilterApplied);
+
     container.querySelectorAll('.tile-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         if (selectedTiles.length >= target.length) return;
@@ -628,7 +1046,7 @@ const QuizModule = (() => {
         if (tile && !tile.used) {
           tile.used = true;
           selectedTiles.push(tile);
-          renderTileQuiz(container, pool, onProgressChange);
+          renderTileQuiz(container, pool, filterHtml, onFilterApplied, onProgressChange);
         }
       });
     });
@@ -636,7 +1054,7 @@ const QuizModule = (() => {
     document.getElementById('clearTilesBtn')?.addEventListener('click', () => {
       tilePool.forEach(t => (t.used = false));
       selectedTiles = [];
-      renderTileQuiz(container, pool, onProgressChange);
+      renderTileQuiz(container, pool, filterHtml, onFilterApplied, onProgressChange);
     });
 
     document.getElementById('checkTileBtn')?.addEventListener('click', () => {
@@ -661,25 +1079,26 @@ const QuizModule = (() => {
 
     document.getElementById('nextTileBtn')?.addEventListener('click', () => {
       buildTileQuestion(pool);
-      renderTileQuiz(container, pool, onProgressChange);
+      renderTileQuiz(container, pool, filterHtml, onFilterApplied, onProgressChange);
     });
 
     document.getElementById('resetTileHistoryBtn')?.addEventListener('click', () => {
       resetTileHistory();
       buildTileQuestion(pool);
-      renderTileQuiz(container, pool, onProgressChange);
+      renderTileQuiz(container, pool, filterHtml, onFilterApplied, onProgressChange);
     });
   }
 
-  function renderInputQuiz(container, pool, onProgressChange) {
+  function renderInputQuiz(container, pool, filterHtml, onFilterApplied, onProgressChange) {
     if (!currentQuestion) return;
     const target = cleanTarget(currentQuestion.jp);
 
     container.innerHTML = `
+      ${filterHtml}
       <div class="card quiz-box">
         <div class="quiz-emoji">${currentQuestion.emoji || '⌨️'}</div>
-        <h3>뜻: <span class="meaning-mask">${currentQuestion.meaning || ''}</span></h3>
-        <p class="hint-text" style="margin-top:4px;">일본어 또는 로마자(<span class="hint-mask">${currentQuestion.romaji || ''}</span>)를 직접 입력하세요</p>
+        <h3>뜻: <span class="meaning-mask">${escapeHtml(currentQuestion.meaning || '')}</span></h3>
+        <p class="hint-text" style="margin-top:4px;">일본어 또는 로마자(<span class="hint-mask">${escapeHtml(currentQuestion.romaji || '')}</span>)를 직접 입력하세요</p>
 
         <input type="text" id="directInput" class="quiz-input jp-font" placeholder="예: あさ 또는 asa" autocomplete="off" />
         <div id="inputFeedback" style="min-height:24px; font-weight:700; margin-bottom:12px;"></div>
@@ -690,6 +1109,8 @@ const QuizModule = (() => {
         </div>
       </div>
     `;
+
+    bindFilterPanelEvents(container, onFilterApplied);
 
     const inputEl = document.getElementById('directInput');
     const checkAnswer = () => {
@@ -720,17 +1141,17 @@ const QuizModule = (() => {
 
     document.getElementById('nextInputBtn')?.addEventListener('click', () => {
       buildInputQuestion(pool);
-      renderInputQuiz(container, pool, onProgressChange);
+      renderInputQuiz(container, pool, filterHtml, onFilterApplied, onProgressChange);
     });
   }
 
-  function renderMemoryGame(container, categoryOrPool, onProgressChange) {
+  function renderMemoryGame(container, pool, filterHtml, onFilterApplied, onProgressChange) {
     clearMemoryTimer();
-    const pool = resolvePool(categoryOrPool);
     const chosen = buildUniquePairSource(pool, 6);
 
     if (!chosen.length) {
       container.innerHTML = `
+        ${filterHtml}
         <div class="card" style="text-align:center;">
           <h3 style="margin-bottom:6px;">🃏 카드 짝 맞추기 미니게임</h3>
           <p class="hint-text" style="margin-bottom:14px;">짝 맞추기 카드를 구성할 학습 데이터가 없습니다.</p>
@@ -739,8 +1160,9 @@ const QuizModule = (() => {
           </div>
         </div>
       `;
+      bindFilterPanelEvents(container, onFilterApplied);
       document.getElementById('restartMemBtn')?.addEventListener('click', () => {
-        renderMemoryGame(container, categoryOrPool, onProgressChange);
+        renderMemoryGame(container, pool, filterHtml, onFilterApplied, onProgressChange);
       });
       return;
     }
@@ -750,10 +1172,11 @@ const QuizModule = (() => {
     let matchedCount = 0;
 
     container.innerHTML = `
+      ${filterHtml}
       <div class="card" style="text-align:center;">
         <h3 style="margin-bottom:6px;">🃏 카드 짝 맞추기 미니게임</h3>
         <p class="hint-text" style="margin-bottom:14px;">
-          일본어 카드와 발음/뜻 카드를 뒤집어 짝을 맞추세요. (<span id="memProgressText">0 / ${chosen.length}</span>)
+          일본어 카드와 발음/뜻 카드를 뒤집어 짝을 맞춰 보세요. (<span id="memProgressText">0 / ${chosen.length}</span>)
         </p>
         <div class="memory-grid" id="memGrid">
           ${deck.map((card, idx) => `
@@ -766,6 +1189,8 @@ const QuizModule = (() => {
         </div>
       </div>
     `;
+
+    bindFilterPanelEvents(container, onFilterApplied);
 
     const buttons = Array.from(container.querySelectorAll('.mem-card'));
     const progressEl = document.getElementById('memProgressText');
@@ -781,8 +1206,8 @@ const QuizModule = (() => {
 
         btn.classList.add('flipped');
         btn.innerHTML = cardData.isJp
-          ? `<span>${cardData.text}</span>`
-          : `<span class="meaning-mask">${cardData.text}</span>`;
+          ? `<span>${escapeHtml(cardData.text)}</span>`
+          : `<span class="meaning-mask">${escapeHtml(cardData.text)}</span>`;
 
         if (cardData.isJp && window.StudyModule?.speakText) {
           window.StudyModule.speakText(cardData.text);
@@ -822,8 +1247,20 @@ const QuizModule = (() => {
     });
 
     document.getElementById('restartMemBtn')?.addEventListener('click', () => {
-      renderMemoryGame(container, categoryOrPool, onProgressChange);
+      renderMemoryGame(container, pool, filterHtml, onFilterApplied, onProgressChange);
     });
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function escapeAttr(str) {
+    return escapeHtml(str).replace(/'/g, '&#39;');
   }
 
   function getActiveSpeakingText() {
