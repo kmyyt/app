@@ -30,7 +30,7 @@ const StudyModule = (() => {
   const DEFAULT_NOUN_LEVELS = {
     1: { level: 1, short: '1레벨', label: '1레벨 (가장 쉽고 간단한 초급)', desc: '기초 인사·사물 등 필수 입문 명사' },
     2: { level: 2, short: '2레벨', label: '2레벨 (간단하고 유용한)', desc: '여행·일상에서 바로 쓰는 기본 명사' },
-    3: { level: 3, short: '3레벨', label: '3레벨 (유용한)', desc: '상황별 의사소통의 폭을 넓히는 실용 명사' },
+    3: { level: 3, short: '3레벨 (유용한)', desc: '상황별 의사소통의 폭을 넓히는 실용 명사' },
     4: { level: 4, short: '4레벨 (어렵지만 자주 쓰는)', desc: '한자어·복합어지만 현지에서 빈도가 높은 명사' },
     5: { level: 5, short: '5레벨 (때때로 쓰지만 어려운, 하지만 알면 좋은)', desc: '실전 회화·안내문에서 알면 큰 도움이 되는 심화 명사' }
   };
@@ -187,6 +187,14 @@ const StudyModule = (() => {
 
   function isVocabCategory(cat = currentCategory) {
     return ['noun', 'i_adj', 'na_adj', 'verb'].includes(cat);
+  }
+
+  function formatSituationLabel(situation) {
+    if (Array.isArray(situation)) {
+      if (!situation.length) return '일상대화';
+      return situation.length > 1 ? `${situation[0]} +${situation.length - 1}` : situation[0];
+    }
+    return situation || '일상대화';
   }
 
   function scaleSvgPath(pathStr, scale = 0.66, offsetX = 16, offsetY = 26) {
@@ -797,7 +805,7 @@ const StudyModule = (() => {
         </div>
       </div>
 
-      <!-- 4. 필터링된 명사 목록 카드 그리드 -->
+      <!-- 4. 필터링된 명사 1열 가로형 카드 목록 -->
       <div class="card">
         <div class="card-title-row" style="margin-bottom:10px;">
           <strong>검색 결과: ${filteredNouns.length}개 <span class="hint-text">/ 전체 ${allNouns.length}개</span></strong>
@@ -811,35 +819,50 @@ const StudyModule = (() => {
             <button type="button" class="btn primary" id="emptyResetNounFilterBtn">필터 전체 초기화</button>
           </div>
         ` : `
-          <div class="gojuon-grid">
+          <div class="vocab-list-grid">
             ${filteredNouns.map(item => {
               const st = DB.getStatus(item.id, 'noun');
               const fav = DB.isFavorite(item.id, 'noun');
-              const lvlMeta = getNounLevelMeta(item.level);
-              const sitTags = Array.isArray(item.situation) ? item.situation : [];
+              const levelNum = item.level || 1;
+              const situationText = formatSituationLabel(item.situation);
               return `
-                <div class="char-tile st-${st}" data-id="${item.id}" style="align-items:flex-start; text-align:left; padding:10px 10px 8px;">
-                  <button type="button" class="tile-fav-btn ${fav ? 'active' : ''}" data-fav-id="${item.id}" title="즐겨찾기">
-                    ${fav ? '★' : '☆'}
-                  </button>
-                  <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin-bottom:4px; padding-right:18px;">
-                    <span style="font-size:0.66rem; font-weight:800; padding:1px 6px; border-radius:999px; background:var(--accent-soft); color:var(--accent);">
-                      ${lvlMeta.short}
-                    </span>
-                    <span style="font-size:0.65rem; color:var(--text-muted); font-weight:600;">
-                      ${sitTags[0] || ''}${sitTags.length > 1 ? ` +${sitTags.length - 1}` : ''}
-                    </span>
+                <div class="vocab-row-card st-${st}" data-id="${item.id}">
+                  <div class="vocab-card-top">
+                    <div class="vocab-card-meta-left">
+                      <span class="vocab-level-badge">${levelNum} 레벨</span>
+                      <span class="vocab-situation-text">${situationText}</span>
+                    </div>
+                    <div class="vocab-card-meta-right">
+                      <button
+                        type="button"
+                        class="tile-fav-btn ${fav ? 'active' : ''}"
+                        data-fav-id="${item.id}"
+                        style="position:static; font-size:1.05rem;"
+                        title="즐겨찾기"
+                        aria-label="즐겨찾기"
+                      >${fav ? '★' : '☆'}</button>
+                      <span class="status-badge status-${st}">${getStatusDisplay(st, { chartOnly: false })}</span>
+                    </div>
                   </div>
-                  <div class="tile-jp jp-font" style="font-size:1.18rem; line-height:1.25;">
-                    ${item.emoji ? item.emoji + ' ' : ''}${item.jp}
+
+                  <div class="vocab-card-main">
+                    <div class="vocab-word-group">
+                      ${item.emoji ? `<span class="vocab-emoji">${item.emoji}</span>` : ''}
+                      <span class="vocab-jp-main jp-font">${item.jp}</span>
+                      ${item.kanji ? `<span class="vocab-kanji-sub jp-font hint-mask">[${item.kanji}]</span>` : ''}
+                    </div>
+                    <button
+                      type="button"
+                      class="vocab-tts-btn"
+                      data-tts="${item.jp}"
+                      aria-label="${item.jp} 발음 듣기"
+                    >🔊</button>
                   </div>
-                  ${item.kanji ? `<div class="jp-font hint-mask" style="font-size:0.8rem; color:var(--text-secondary); font-weight:700;">[${item.kanji}]</div>` : ''}
-                  <div class="tile-romaji" style="margin-top:3px;">
-                    <span class="hint-mask">${item.romaji}</span> · <span class="meaning-mask"><strong>${item.meaning}</strong></span>
-                  </div>
-                  <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
-                    <span class="status-badge status-${st}" style="font-size:0.68rem;">${getStatusDisplay(st, { chartOnly: false })}</span>
-                    <span style="font-size:0.68rem; color:var(--text-muted);">예문 ${(item.examples || []).length}줄</span>
+
+                  <div class="vocab-card-bottom">
+                    <span class="hint-mask">${item.romaji}</span>
+                    <span>·</span>
+                    <span class="meaning-mask"><strong>${item.meaning}</strong></span>
                   </div>
                 </div>
               `;
@@ -919,8 +942,8 @@ const StudyModule = (() => {
       render('noun', onProgressChange);
     });
 
-    // 즐겨찾기 & 상세 팝업 바인딩
-    bindTileInteractions(container, () => renderNounWorkspace(container, onProgressChange), onProgressChange);
+    // 가로형 카드 이벤트 바인딩 (TTS · 즐겨찾기 · 상세 팝업)
+    bindVocabRowInteractions(container, () => renderNounWorkspace(container, onProgressChange), onProgressChange);
   }
 
   // 1. 기본 50음도 표 (히라가나 & 가타카나 공용)
@@ -1053,6 +1076,39 @@ const StudyModule = (() => {
         } else {
           rerenderFn();
         }
+        if (onProgressChange) onProgressChange();
+      });
+    });
+  }
+
+  function bindVocabRowInteractions(container, rerenderFn, onProgressChange) {
+    container.querySelectorAll('.vocab-tts-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        speakText(btn.dataset.tts);
+      });
+    });
+
+    container.querySelectorAll('.tile-fav-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const targetCat = btn.dataset.favCat || currentCategory;
+        DB.toggleFavorite(btn.dataset.favId, targetCat);
+        rerenderFn();
+        renderSummaryBanner(currentCategory);
+        if (onProgressChange) onProgressChange();
+      });
+    });
+
+    container.querySelectorAll('.vocab-row-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.dataset.id;
+        const targetCat = card.dataset.cat || currentCategory;
+        DB.touchItemAsSeen(id, targetCat);
+        activeCharId = id;
+        openCharDetailModal(id, onProgressChange);
+        renderSummaryBanner(currentCategory);
+        rerenderFn();
         if (onProgressChange) onProgressChange();
       });
     });
@@ -1922,7 +1978,71 @@ const StudyModule = (() => {
     });
   }
 
+  // 6. 형용사·동사 및 일반 목록 (가로형 1열 카드)
   function renderGeneralList(container, items, onProgressChange) {
+    const useLongCard = isVocabCategory(currentCategory) || items.some(i => isVocabCategory(i.category));
+
+    if (useLongCard) {
+      container.innerHTML = `
+        <div class="card">
+          <div class="vocab-list-grid">
+            ${items.map(item => {
+              const itemCat = item.category || currentCategory;
+              const st = DB.getStatus(item.id, itemCat);
+              const fav = DB.isFavorite(item.id, itemCat);
+              const levelNum = item.level || 1;
+              const situationText = formatSituationLabel(item.situation);
+              return `
+                <div class="vocab-row-card st-${st}" data-id="${item.id}" data-cat="${itemCat}">
+                  <div class="vocab-card-top">
+                    <div class="vocab-card-meta-left">
+                      <span class="vocab-level-badge">${levelNum} 레벨</span>
+                      <span class="vocab-situation-text">${situationText}</span>
+                    </div>
+                    <div class="vocab-card-meta-right">
+                      <button
+                        type="button"
+                        class="tile-fav-btn ${fav ? 'active' : ''}"
+                        data-fav-id="${item.id}"
+                        data-fav-cat="${itemCat}"
+                        style="position:static; font-size:1.05rem;"
+                        title="즐겨찾기"
+                        aria-label="즐겨찾기"
+                      >${fav ? '★' : '☆'}</button>
+                      <span class="status-badge status-${st}">${getStatusDisplay(st, { chartOnly: false })}</span>
+                    </div>
+                  </div>
+
+                  <div class="vocab-card-main">
+                    <div class="vocab-word-group">
+                      ${item.emoji ? `<span class="vocab-emoji">${item.emoji}</span>` : ''}
+                      <span class="vocab-jp-main jp-font">${item.jp}</span>
+                      ${item.kanji ? `<span class="vocab-kanji-sub jp-font hint-mask">[${item.kanji}]</span>` : ''}
+                    </div>
+                    <button
+                      type="button"
+                      class="vocab-tts-btn"
+                      data-tts="${item.jp}"
+                      aria-label="${item.jp} 발음 듣기"
+                    >🔊</button>
+                  </div>
+
+                  <div class="vocab-card-bottom">
+                    <span class="hint-mask">${item.romaji}</span>
+                    <span>·</span>
+                    <span class="meaning-mask"><strong>${item.meaning}</strong></span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      bindVocabRowInteractions(container, () => renderGeneralList(container, items, onProgressChange), onProgressChange);
+      return;
+    }
+
     container.innerHTML = `
       <div class="card">
         <div class="gojuon-grid">
