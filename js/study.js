@@ -1,7 +1,7 @@
 // 학습 메인 허브 모듈 (StudyModule) — StrokeDB, StudyKanaView, StudyVocabView 연동
 const StudyModule = (() => {
   let currentCategory = 'hiragana';
-  let currentMode = 'chart'; // 'chart' | 'advanced_chart' | 'flashcard' | 'stroke' | 'mnemonic' | 'examples'
+  let currentMode = 'chart'; 
   let activeCharId = 'h_a';
   let fcIndex = 0;
   let fcFlipped = false;
