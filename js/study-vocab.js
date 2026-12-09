@@ -2,7 +2,7 @@
 const StudyVocabView = (() => {
   const VOCAB_CATEGORIES = ['noun', 'i_adj', 'na_adj', 'verb'];
 
-  const DEFAULT_NOUN_LEVELS = {
+  const DEFAULT_VOCAB_LEVELS = {
     1: { level: 1, short: '1레벨', label: '1레벨 (가장 쉽고 간단한 초급)', desc: '기초 인사·사물 등 필수 입문 명사' },
     2: { level: 2, short: '2레벨', label: '2레벨 (간단하고 유용한)', desc: '여행·일상에서 바로 쓰는 기본 명사' },
     3: { level: 3, short: '3레벨', label: '3레벨 (유용한)', desc: '상황별 의사소통의 폭을 넓히는 실용 명사' },
