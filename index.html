@@ -264,26 +264,25 @@
     </div>
   </div>
 
-  <!-- 1. 분리된 데이터 파일 먼저 로드 -->
-<!-- 1. 카테고리별 데이터 파일 먼저 로드 -->
+<!-- 1. 데이터 파일 -->
 <script src="data/hiragana.js"></script>
 <script src="data/hiragana-vocab.js"></script>
 <script src="data/hiragana-advanced.js"></script>
 <script src="data/katakana.js"></script>
-<script src="data/katakana-advanced.js"></script>
-<script src="data/noun-part1.js"></script>
-<script src="data/noun-part2.js"></script>
-<script src="data/noun-part3.js"></script>
-<script src="data/noun-part4.js"></script>
-<script src="data/noun-part5.js"></script>  
 <script src="data/vocab.js"></script>
 <script src="data/grammar.js"></script>
+<script src="data/strokes.js"></script>        <!-- 추가: 획순 데이터 -->
 
-<!-- 2. 핵심 모듈 로드 -->
+<!-- 2. DB 및 통합 허브 -->
 <script src="js/db.js"></script>
 <script src="js/data.js"></script>
-<script src="js/listFilter.js"></script>
-<script src="js/study.js"></script>
+
+<!-- 3. 학습 모듈 (하위 뷰 먼저 로드 후 study.js 로드) -->
+<script src="js/study-kana.js"></script>     <!-- 추가: 가나 뷰 -->
+<script src="js/study-vocab.js"></script>    <!-- 추가: 품사 뷰 -->
+<script src="js/study.js"></script>          <!-- 슬림화된 메인 허브 -->
+
+<!-- 4. 퀴즈 및 앱 컨트롤러 -->
 <script src="js/quiz.js"></script>
 <script src="js/app.js"></script>
 
