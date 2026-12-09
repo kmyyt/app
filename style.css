@@ -866,6 +866,135 @@ body.hide-hints .hint-mask:hover {
   line-height: 1.25;
   white-space: nowrap;
 }
+/* 명사 · い형용사 · な형용사 · 동사 가로형(1열) 카드 */
+.vocab-list-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.vocab-row-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-surface);
+  cursor: pointer;
+  min-width: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.vocab-row-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.vocab-row-card.st-mastered { border-color: var(--st-mastered-fg); }
+.vocab-row-card.st-hard { border-color: var(--st-hard-fg); }
+.vocab-row-card.st-learning { border-color: var(--st-learning-fg); }
+
+.vocab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.vocab-card-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.vocab-level-badge {
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: rgba(59, 110, 246, 0.22);
+  color: #93c5fd;
+  white-space: nowrap;
+}
+
+.vocab-situation-text {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vocab-card-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.vocab-card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vocab-word-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.vocab-emoji {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.vocab-jp-main {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.vocab-kanji-sub {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.vocab-card-bottom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.vocab-tts-btn {
+  flex: 0 0 auto;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+  padding: 6px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.vocab-tts-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--accent);
+}
 
 .status-unlearned {
   background: var(--st-unlearned-bg);
