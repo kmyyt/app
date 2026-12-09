@@ -1,4 +1,4 @@
-// 학습 영역별 독립 퀴즈 및 미니게임 모듈 (QuizModule)
+// 학습 영역별 독립 퀴즈 및 미니게임 모듈 (QuizModule — 조합 필터 연동)
 const QuizModule = (() => {
   let qMode = 'timeattack'; // 'timeattack' | 'tile' | 'input' | 'memory'
   let activeQuizCategory = 'hiragana';
@@ -11,6 +11,43 @@ const QuizModule = (() => {
   let usedTileQuestionKeys = new Set();
   let lastTilePoolSignature = '';
   let tileCycleResetNotice = '';
+
+  const VOCAB_CATEGORIES = ['noun', 'i_adj', 'na_adj', 'verb'];
+  const KANA_CATEGORIES = ['hiragana', 'katakana'];
+
+  const DEFAULT_LEVEL_LABELS = {
+    1: '1레벨',
+    2: '2레벨',
+    3: '3레벨',
+    4: '4레벨',
+    5: '5레벨'
+  };
+
+  // 퀴즈 전용 어휘 필터 상태 (상황별 · 난이도별 · 학습상태별)
+  const createVocabFilter = () => ({
+    situations: [],
+    levels: [],
+    status: 'all'
+  });
+
+  let vocabFilters = {
+    noun: createVocabFilter(),
+    i_adj: createVocabFilter(),
+    na_adj: createVocabFilter(),
+    verb: createVocabFilter()
+  };
+
+  // 퀴즈 전용 가나 필터 상태 (기본/심화 구분 · 행 · 학습상태별)
+  const createKanaFilter = () => ({
+    subType: 'all', // 'all' | 'basic' | 'dakuon' | 'handakuon' | 'yoon'
+    row: 'all',
+    status: 'all'
+  });
+
+  let kanaFilters = {
+    hiragana: createKanaFilter(),
+    katakana: createKanaFilter()
+  };
 
   const DURATION_OPTIONS = [
     { sec: 20, label: '20초' },
@@ -50,6 +87,24 @@ const QuizModule = (() => {
     timerRunning = false;
   }
 
+  function isVocabCat(cat) {
+    return VOCAB_CATEGORIES.includes(cat);
+  }
+
+  function isKanaCat(cat) {
+    return KANA_CATEGORIES.includes(cat);
+  }
+
+  function getVocabFilter(cat) {
+    if (!vocabFilters[cat]) vocabFilters[cat] = createVocabFilter();
+    return vocabFilters[cat];
+  }
+
+  function getKanaFilter(cat) {
+    if (!kanaFilters[cat]) kanaFilters[cat] = createKanaFilter();
+    return kanaFilters[cat];
+  }
+
   function getAllItems() {
     if (window.ContentDB && typeof window.ContentDB.getAllItems === 'function') {
       const items = window.ContentDB.getAllItems();
@@ -60,41 +115,95 @@ const QuizModule = (() => {
       : [];
   }
 
+  function getBaseCategoryItems(cat) {
+    if (cat === 'noun' && window.ContentDB && typeof window.ContentDB.getNouns === 'function') {
+      return window.ContentDB.getNouns().filter(item => item && item.id);
+    }
+    return getAllItems().filter(item => item && item.id && item.category === cat);
+  }
+
+  function applyCategoryFilter(cat, baseItems) {
+    if (isVocabCat(cat)) {
+      const st = getVocabFilter(cat);
+      return baseItems.filter(item => {
+        if (st.situations.length > 0) {
+          const itemSits = Array.isArray(item.situation)
+            ? item.situation
+            : (item.situation ? [item.situation] : []);
+          if (!st.situations.some(s => itemSits.includes(s))) return false;
+        }
+        if (st.levels.length > 0) {
+          const lvl = Number(item.level || 1);
+          if (!st.levels.includes(lvl)) return false;
+        }
+        if (st.status !== 'all') {
+          if (st.status === 'favorite') {
+            if (!DB.isFavorite(item.id, cat)) return false;
+          } else if (DB.getStatus(item.id, cat) !== st.status) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    if (isKanaCat(cat)) {
+      const st = getKanaFilter(cat);
+      return baseItems.filter(item => {
+        const sub = item.subType || 'basic';
+        if (st.subType !== 'all') {
+          if (st.subType === 'basic') {
+            if (['dakuon', 'handakuon', 'yoon'].includes(sub)) return false;
+          } else if (sub !== st.subType) {
+            return false;
+          }
+        }
+        if (st.row !== 'all' && item.row !== st.row) return false;
+        if (st.status !== 'all') {
+          if (st.status === 'favorite') {
+            if (!DB.isFavorite(item.id, cat)) return false;
+          } else if (DB.getStatus(item.id, cat) !== st.status) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    return baseItems;
+  }
+
   function resetTileHistory() {
     usedTileQuestionKeys = new Set();
     tileCycleResetNotice = '';
+  }
+
+  function resetQuestionBuffers() {
+    currentQuestion = null;
+    mcChoices = [];
+    selectedTiles = [];
+    tilePool = [];
+    resetTileHistory();
   }
 
   function resetStateForCategory(cat) {
     stopTimer();
     clearMemoryTimer();
     activeQuizCategory = cat || 'hiragana';
-    currentQuestion = null;
-    mcChoices = [];
-    selectedTiles = [];
-    tilePool = [];
+    resetQuestionBuffers();
     score = 0;
     combo = 0;
     timeLeft = selectedDuration;
-    resetTileHistory();
   }
 
   function setCustomPool(itemsList) {
     customPool = Array.isArray(itemsList) && itemsList.length ? [...itemsList] : null;
-    currentQuestion = null;
-    mcChoices = [];
-    selectedTiles = [];
-    tilePool = [];
-    resetTileHistory();
+    resetQuestionBuffers();
   }
 
   function clearCustomPool() {
     customPool = null;
-    currentQuestion = null;
-    mcChoices = [];
-    selectedTiles = [];
-    tilePool = [];
-    resetTileHistory();
+    resetQuestionBuffers();
   }
 
   function resolvePool(categoryOrPool) {
@@ -108,8 +217,8 @@ const QuizModule = (() => {
     const cat = typeof categoryOrPool === 'string' ? categoryOrPool : activeQuizCategory;
     activeQuizCategory = cat || 'hiragana';
 
-    const all = getAllItems().filter(item => item && item.id);
-    return all.filter(i => i.category === activeQuizCategory);
+    const base = getBaseCategoryItems(activeQuizCategory);
+    return applyCategoryFilter(activeQuizCategory, base);
   }
 
   function setDuration(sec) {
@@ -195,7 +304,7 @@ const QuizModule = (() => {
       const iMeaning = String(item.meaning || '').trim();
       if (iJp && iMeaning) {
         const isMultiChar = iJp.length >= 2;
-        const isVocabCategory = ['noun', 'i_adj', 'na_adj', 'verb'].includes(item.category);
+        const isVocabCategory = isVocabCat(item.category);
         registerCandidate(
           {
             id: item.id,
@@ -253,7 +362,7 @@ const QuizModule = (() => {
     if (!unusedCandidates.length) {
       usedTileQuestionKeys.clear();
       unusedCandidates = allCandidates;
-      tileCycleResetNotice = '현재 영역의 문제를 모두 풀어서 새 라운드를 시작했습니다!';
+      tileCycleResetNotice = '선택한 범위의 문제를 모두 풀어서 새 라운드를 시작했습니다!';
     } else {
       tileCycleResetNotice = '';
     }
@@ -273,7 +382,8 @@ const QuizModule = (() => {
     const target = cleanTarget(currentQuestion.jp) || 'あ';
     const targetChars = target.split('').filter(Boolean);
 
-    const poolChars = pool
+    const distractorSource = pool.length >= 4 ? pool : getBaseCategoryItems(activeQuizCategory);
+    const poolChars = distractorSource
       .flatMap(item => {
         const base = cleanTarget(item.jp).split('');
         const subWords = Array.isArray(item.words)
@@ -345,7 +455,9 @@ const QuizModule = (() => {
     currentQuestion = targetItem;
     DB.touchItemAsSeen(targetItem.id, activeQuizCategory);
 
-    const others = pool
+    // 필터링된 풀이 4개 미만이어도 전체 카테고리 풀에서 오답 보기를 보충
+    const distractorSource = pool.length >= 4 ? pool : getBaseCategoryItems(activeQuizCategory);
+    const others = distractorSource
       .filter(i => i.id !== targetItem.id)
       .sort(() => Math.random() - 0.5)
       .slice(0, 3);
@@ -381,6 +493,251 @@ const QuizModule = (() => {
     DB.touchItemAsSeen(rawPicked.id, activeQuizCategory);
   }
 
+  // 상단 퀴즈 출제 범위 조합 필터 UI 생성
+  function buildQuizFilterBarHtml(cat, baseItems, filteredItems) {
+    if (Array.isArray(customPool) && customPool.length) {
+      return `
+        <div class="card" style="margin-bottom:14px; padding:12px 14px;">
+          <div class="card-title-row" style="margin:0;">
+            <div>
+              <strong>🎯 목록 필터 연동 출제 중 (${customPool.length}개)</strong>
+              <span class="hint-text"> · 외부 필터에서 선택한 항목만 출제됩니다.</span>
+            </div>
+            <button type="button" class="btn" id="quizClearCustomPoolBtn" style="padding:5px 10px; font-size:0.78rem;">전체 범위로 복귀</button>
+          </div>
+        </div>
+      `;
+    }
+
+    const statusOptions = [
+      { key: 'all', label: '전체' },
+      { key: DB.STATUS.UNLEARNED, label: '❌ 미학습' },
+      { key: DB.STATUS.LEARNING, label: '❗️ 학습중' },
+      { key: DB.STATUS.HARD, label: '🔥 어려움' },
+      { key: DB.STATUS.MASTERED, label: '✅ 학습완료' },
+      { key: 'favorite', label: '⭐ 즐겨찾기' }
+    ];
+
+    if (isVocabCat(cat)) {
+      const st = getVocabFilter(cat);
+      const situations = [];
+      baseItems.forEach(item => {
+        const sits = Array.isArray(item.situation)
+          ? item.situation
+          : (item.situation ? [item.situation] : []);
+        sits.forEach(s => {
+          if (s && !situations.includes(s)) situations.push(s);
+        });
+      });
+
+      const hasActive = st.situations.length > 0 || st.levels.length > 0 || st.status !== 'all';
+      const catLabelMap = { noun: '명사', i_adj: 'い형용사', na_adj: 'な형용사', verb: '동사' };
+      const catLabel = catLabelMap[cat] || '어휘';
+
+      return `
+        <div class="card" style="margin-bottom:14px; padding:12px 14px;">
+          <div class="card-title-row" style="margin-bottom:8px;">
+            <div>
+              <strong style="font-size:0.95rem;">🎯 ${catLabel} 퀴즈 출제 범위 필터</strong>
+              <span class="hint-text"> · 선택됨 <strong>${filteredItems.length}</strong> / ${baseItems.length}개</span>
+            </div>
+            ${hasActive ? `<button type="button" class="btn" id="quizResetFilterBtn" style="padding:4px 9px; font-size:0.76rem;">필터 초기화</button>` : ''}
+          </div>
+
+          ${situations.length ? `
+            <div style="margin-bottom:8px;">
+              <div style="font-size:0.76rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;">📍 상황별 (복수 선택)</div>
+              <div class="btn-row" style="justify-content:flex-start; gap:5px;">
+                <button type="button" class="btn q-vocab-sit ${st.situations.length === 0 ? 'primary' : ''}" data-sit="ALL" style="padding:4px 8px; font-size:0.76rem;">전체</button>
+                ${situations.map(sit => `
+                  <button type="button" class="btn q-vocab-sit ${st.situations.includes(sit) ? 'primary' : ''}" data-sit="${sit}" style="padding:4px 8px; font-size:0.76rem;">${sit}</button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="margin-bottom:8px;">
+            <div style="font-size:0.76rem; font-weight:700; color:var(--text-secondary); margin-bottom:4px;">📶 난이도별 (복수 선택)</div>
+            <div class="btn-row" style="justify-content:flex-start; gap:5px;">
+              <button type="button" class="btn q-vocab-lvl ${st.levels.length === 0 ? 'primary' : ''}" data-lvl="ALL" style="padding:4px 8px; font-size:0.76rem;">전체 레벨</button>
+              ${[1, 2, 3, 4, 5].map(lvl => {
+                const meta = window.StudyVocabView?.getVocabLevelMeta
+                  ? window.StudyVocabView.getVocabLevelMeta(lvl)
+                  : { short: DEFAULT_LEVEL_LABELS[lvl], desc: '' };
+                return `
+                  <button type="button" class="btn q-vocab-lvl ${st.levels.includes(lvl) ? 'primary' : ''}" data-lvl="${lvl}" title="${meta.desc || ''}" style="padding:4px 8px; font-size:0.76rem;">${meta.short}</button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div style="padding-top:6px; border-top:1px solid var(--border);">
+            <div class="btn-row" style="justify-content:flex-start; gap:5px;">
+              ${statusOptions.map(opt => `
+                <button type="button" class="btn q-status-btn ${st.status === opt.key ? 'primary' : ''}" data-st="${opt.key}" style="padding:4px 8px; font-size:0.75rem;">${opt.label}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (isKanaCat(cat)) {
+      const st = getKanaFilter(cat);
+      const isKata = cat === 'katakana';
+      const subTypes = [
+        { key: 'all', label: '전체 문자' },
+        { key: 'basic', label: '기본 46자' },
+        { key: 'dakuon', label: '탁음 ゛' },
+        { key: 'handakuon', label: '반탁음 ゜' },
+        { key: 'yoon', label: isKata ? '요음 ャュョ' : '요음 ゃゅょ' }
+      ];
+
+      const rowList = Array.from(new Set(
+        baseItems
+          .filter(item => {
+            const sub = item.subType || 'basic';
+            if (st.subType === 'all') return true;
+            if (st.subType === 'basic') return !['dakuon', 'handakuon', 'yoon'].includes(sub);
+            return sub === st.subType;
+          })
+          .map(item => item.row)
+          .filter(Boolean)
+      ));
+
+      const hasActive = st.subType !== 'all' || st.row !== 'all' || st.status !== 'all';
+
+      return `
+        <div class="card" style="margin-bottom:14px; padding:12px 14px;">
+          <div class="card-title-row" style="margin-bottom:8px;">
+            <div>
+              <strong style="font-size:0.95rem;">🎯 ${isKata ? '가타카나' : '히라가나'} 퀴즈 출제 범위 필터</strong>
+              <span class="hint-text"> · 선택됨 <strong>${filteredItems.length}</strong> / ${baseItems.length}자</span>
+            </div>
+            ${hasActive ? `<button type="button" class="btn" id="quizResetFilterBtn" style="padding:4px 9px; font-size:0.76rem;">필터 초기화</button>` : ''}
+          </div>
+
+          <div style="margin-bottom:8px;">
+            <div class="btn-row" style="justify-content:flex-start; gap:5px;">
+              ${subTypes.map(t => `
+                <button type="button" class="btn q-kana-sub ${st.subType === t.key ? 'primary' : ''}" data-sub="${t.key}" style="padding:4px 8px; font-size:0.76rem;">${t.label}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${rowList.length ? `
+            <div style="margin-bottom:8px;">
+              <div class="btn-row" style="justify-content:flex-start; gap:4px;">
+                <button type="button" class="btn q-kana-row ${st.row === 'all' ? 'primary' : ''}" data-row="all" style="padding:3px 8px; font-size:0.75rem;">전체 행</button>
+                ${rowList.map(r => `
+                  <button type="button" class="btn q-kana-row ${st.row === r ? 'primary' : ''}" data-row="${r}" style="padding:3px 8px; font-size:0.75rem;">${r}</button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div style="padding-top:6px; border-top:1px solid var(--border);">
+            <div class="btn-row" style="justify-content:flex-start; gap:5px;">
+              ${statusOptions.map(opt => `
+                <button type="button" class="btn q-status-btn ${st.status === opt.key ? 'primary' : ''}" data-st="${opt.key}" style="padding:4px 8px; font-size:0.75rem;">${opt.label}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    return '';
+  }
+
+  function bindQuizFilterEvents(container, cat, onProgressChange) {
+    const refreshAfterFilterChange = () => {
+      stopTimer();
+      clearMemoryTimer();
+      resetQuestionBuffers();
+      render(cat, onProgressChange);
+    };
+
+    document.getElementById('quizClearCustomPoolBtn')?.addEventListener('click', () => {
+      clearCustomPool();
+      refreshAfterFilterChange();
+    });
+
+    document.getElementById('quizResetFilterBtn')?.addEventListener('click', () => {
+      if (isVocabCat(cat)) vocabFilters[cat] = createVocabFilter();
+      if (isKanaCat(cat)) kanaFilters[cat] = createKanaFilter();
+      refreshAfterFilterChange();
+    });
+
+    document.getElementById('quizEmptyResetBtn')?.addEventListener('click', () => {
+      if (isVocabCat(cat)) vocabFilters[cat] = createVocabFilter();
+      if (isKanaCat(cat)) kanaFilters[cat] = createKanaFilter();
+      refreshAfterFilterChange();
+    });
+
+    if (isVocabCat(cat)) {
+      const st = getVocabFilter(cat);
+      container.querySelectorAll('.q-vocab-sit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sit = btn.dataset.sit;
+          if (sit === 'ALL') {
+            st.situations = [];
+          } else {
+            st.situations = st.situations.includes(sit)
+              ? st.situations.filter(s => s !== sit)
+              : [...st.situations, sit];
+          }
+          refreshAfterFilterChange();
+        });
+      });
+
+      container.querySelectorAll('.q-vocab-lvl').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const raw = btn.dataset.lvl;
+          if (raw === 'ALL') {
+            st.levels = [];
+          } else {
+            const lvl = Number(raw);
+            st.levels = st.levels.includes(lvl)
+              ? st.levels.filter(l => l !== lvl)
+              : [...st.levels, lvl];
+          }
+          refreshAfterFilterChange();
+        });
+      });
+
+      container.querySelectorAll('.q-status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          st.status = btn.dataset.st;
+          refreshAfterFilterChange();
+        });
+      });
+    } else if (isKanaCat(cat)) {
+      const st = getKanaFilter(cat);
+      container.querySelectorAll('.q-kana-sub').forEach(btn => {
+        btn.addEventListener('click', () => {
+          st.subType = btn.dataset.sub;
+          st.row = 'all';
+          refreshAfterFilterChange();
+        });
+      });
+
+      container.querySelectorAll('.q-kana-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          st.row = btn.dataset.row;
+          refreshAfterFilterChange();
+        });
+      });
+
+      container.querySelectorAll('.q-status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          st.status = btn.dataset.st;
+          refreshAfterFilterChange();
+        });
+      });
+    }
+  }
+
   function render(category, onProgressChange) {
     const container = document.getElementById('quizContainer');
     if (!container) return;
@@ -389,36 +746,44 @@ const QuizModule = (() => {
       resetStateForCategory(category);
     }
 
+    const baseItems = getBaseCategoryItems(activeQuizCategory);
     const pool = resolvePool(category);
-    const catLabel = window.ContentDB?.getCategoryLabel
-      ? window.ContentDB.getCategoryLabel(activeQuizCategory)
-      : activeQuizCategory;
+    const filterHtml = buildQuizFilterBarHtml(activeQuizCategory, baseItems, pool);
 
     if (!pool.length) {
+      stopTimer();
       clearMemoryTimer();
-      container.innerHTML = `<div class="card"><p class="hint-text">현재 선택된 [${catLabel}] 영역에 출제할 데이터가 없습니다.</p></div>`;
+      container.innerHTML = `
+        ${filterHtml}
+        <div class="card" style="text-align:center; padding:24px 14px;">
+          <p style="font-weight:700; margin-bottom:6px;">선택한 필터 조건에 해당하는 출제 문제가 없습니다.</p>
+          <p class="hint-text" style="margin-bottom:12px;">상단 상황·난이도·상태 필터 조건을 조정하거나 초기화해 주세요.</p>
+          <button type="button" class="btn primary" id="quizEmptyResetBtn">필터 전체 초기화</button>
+        </div>
+      `;
+      bindQuizFilterEvents(container, activeQuizCategory, onProgressChange);
       return;
     }
 
     if (qMode === 'timeattack') {
       clearMemoryTimer();
       if (!currentQuestion || !mcChoices.length) buildMultipleChoice(pool);
-      renderTimeAttack(container, pool, onProgressChange);
+      renderTimeAttack(container, pool, filterHtml, onProgressChange);
     } else if (qMode === 'tile') {
       stopTimer();
       clearMemoryTimer();
       if (!currentQuestion || !tilePool.length || !currentQuestion.questionKey) {
         buildTileQuestion(pool);
       }
-      renderTileQuiz(container, pool, onProgressChange);
+      renderTileQuiz(container, pool, filterHtml, onProgressChange);
     } else if (qMode === 'input') {
       stopTimer();
       clearMemoryTimer();
       if (!currentQuestion) buildInputQuestion(pool);
-      renderInputQuiz(container, pool, onProgressChange);
+      renderInputQuiz(container, pool, filterHtml, onProgressChange);
     } else if (qMode === 'memory') {
       stopTimer();
-      renderMemoryGame(container, pool, onProgressChange);
+      renderMemoryGame(container, pool, filterHtml, onProgressChange);
     }
   }
 
@@ -438,13 +803,14 @@ const QuizModule = (() => {
     `;
   }
 
-  function renderTimeAttack(container, pool, onProgressChange) {
+  function renderTimeAttack(container, pool, filterHtml, onProgressChange) {
     if (!currentQuestion) return;
     const totalSec = selectedDuration || 60;
     const shownTime = timerRunning ? Math.max(0, timeLeft) : totalSec;
     const pct = Math.max(0, Math.min(100, Math.round((shownTime / totalSec) * 100)));
 
     container.innerHTML = `
+      ${filterHtml}
       <div class="card quiz-box">
         ${renderDurationSelectorHtml()}
 
@@ -457,10 +823,10 @@ const QuizModule = (() => {
           <div class="progress-fill" id="taTimerBar" style="width:${pct}%;"></div>
         </div>
 
-        <div class="jp-font" style="font-size:3.6rem; font-weight:900; margin:12px 0;">
+        <div class="jp-font" style="font-size:3.2rem; font-weight:900; margin:12px 0;">
           ${currentQuestion.jp || 'あ'}
         </div>
-        <p class="hint-text">알맞은 발음과 뜻을 4지선다에서 고르세요 (문제 풀: ${pool.length}개)</p>
+        <p class="hint-text">알맞은 발음과 뜻을 4지선다에서 고르세요 (출제 범위: ${pool.length}개)</p>
 
         <div class="choice-grid">
           ${mcChoices.map((c, idx) => `
@@ -479,11 +845,13 @@ const QuizModule = (() => {
       </div>
     `;
 
+    bindQuizFilterEvents(container, activeQuizCategory, onProgressChange);
+
     container.querySelectorAll('.ta-dur-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         setDuration(Number(btn.dataset.sec));
         buildMultipleChoice(pool);
-        renderTimeAttack(container, pool, onProgressChange);
+        renderTimeAttack(container, pool, filterHtml, onProgressChange);
       });
     });
 
@@ -494,7 +862,7 @@ const QuizModule = (() => {
       combo = 0;
       timerRunning = true;
       buildMultipleChoice(pool);
-      renderTimeAttack(container, pool, onProgressChange);
+      renderTimeAttack(container, pool, filterHtml, onProgressChange);
 
       timerId = setInterval(() => {
         timeLeft -= 1;
@@ -553,14 +921,16 @@ const QuizModule = (() => {
         if (typeof onProgressChange === 'function') onProgressChange();
         setTimeout(() => {
           if (qMode !== 'timeattack') return;
-          buildMultipleChoice(pool);
-          renderTimeAttack(container, pool, onProgressChange);
+          const nextPool = resolvePool(activeQuizCategory);
+          buildMultipleChoice(nextPool.length ? nextPool : pool);
+          const nextFilterHtml = buildQuizFilterBarHtml(activeQuizCategory, getBaseCategoryItems(activeQuizCategory), nextPool);
+          renderTimeAttack(container, nextPool.length ? nextPool : pool, nextFilterHtml, onProgressChange);
         }, 420);
       });
     });
   }
 
-  function renderTileQuiz(container, pool, onProgressChange) {
+  function renderTileQuiz(container, pool, filterHtml, onProgressChange) {
     if (!currentQuestion) return;
     const target = cleanTarget(currentQuestion.jp);
     const total = currentQuestion.totalCount || 1;
@@ -568,6 +938,7 @@ const QuizModule = (() => {
     const solved = Math.max(0, total - remaining);
 
     container.innerHTML = `
+      ${filterHtml}
       <div class="card quiz-box">
         <div class="card-title-row" style="margin-bottom:4px;">
           <span class="metric-pill">${currentQuestion.isWord ? '📖 단어 중심 출제' : '🔤 문자 출제'}</span>
@@ -609,6 +980,8 @@ const QuizModule = (() => {
       </div>
     `;
 
+    bindQuizFilterEvents(container, activeQuizCategory, onProgressChange);
+
     container.querySelectorAll('.tile-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         if (selectedTiles.length >= target.length) return;
@@ -617,7 +990,7 @@ const QuizModule = (() => {
         if (tile && !tile.used) {
           tile.used = true;
           selectedTiles.push(tile);
-          renderTileQuiz(container, pool, onProgressChange);
+          renderTileQuiz(container, pool, filterHtml, onProgressChange);
         }
       });
     });
@@ -625,7 +998,7 @@ const QuizModule = (() => {
     document.getElementById('clearTilesBtn')?.addEventListener('click', () => {
       tilePool.forEach(t => (t.used = false));
       selectedTiles = [];
-      renderTileQuiz(container, pool, onProgressChange);
+      renderTileQuiz(container, pool, filterHtml, onProgressChange);
     });
 
     document.getElementById('checkTileBtn')?.addEventListener('click', () => {
@@ -649,22 +1022,26 @@ const QuizModule = (() => {
     });
 
     document.getElementById('nextTileBtn')?.addEventListener('click', () => {
-      buildTileQuestion(pool);
-      renderTileQuiz(container, pool, onProgressChange);
+      const nextPool = resolvePool(activeQuizCategory);
+      const activeList = nextPool.length ? nextPool : pool;
+      buildTileQuestion(activeList);
+      const nextFilterHtml = buildQuizFilterBarHtml(activeQuizCategory, getBaseCategoryItems(activeQuizCategory), activeList);
+      renderTileQuiz(container, activeList, nextFilterHtml, onProgressChange);
     });
 
     document.getElementById('resetTileHistoryBtn')?.addEventListener('click', () => {
       resetTileHistory();
       buildTileQuestion(pool);
-      renderTileQuiz(container, pool, onProgressChange);
+      renderTileQuiz(container, pool, filterHtml, onProgressChange);
     });
   }
 
-  function renderInputQuiz(container, pool, onProgressChange) {
+  function renderInputQuiz(container, pool, filterHtml, onProgressChange) {
     if (!currentQuestion) return;
     const target = cleanTarget(currentQuestion.jp);
 
     container.innerHTML = `
+      ${filterHtml}
       <div class="card quiz-box">
         <div class="quiz-emoji">${currentQuestion.emoji || '⌨️'}</div>
         <h3>뜻: <span class="meaning-mask">${currentQuestion.meaning || ''}</span></h3>
@@ -679,6 +1056,8 @@ const QuizModule = (() => {
         </div>
       </div>
     `;
+
+    bindQuizFilterEvents(container, activeQuizCategory, onProgressChange);
 
     const inputEl = document.getElementById('directInput');
     const checkAnswer = () => {
@@ -708,18 +1087,21 @@ const QuizModule = (() => {
     });
 
     document.getElementById('nextInputBtn')?.addEventListener('click', () => {
-      buildInputQuestion(pool);
-      renderInputQuiz(container, pool, onProgressChange);
+      const nextPool = resolvePool(activeQuizCategory);
+      const activeList = nextPool.length ? nextPool : pool;
+      buildInputQuestion(activeList);
+      const nextFilterHtml = buildQuizFilterBarHtml(activeQuizCategory, getBaseCategoryItems(activeQuizCategory), activeList);
+      renderInputQuiz(container, activeList, nextFilterHtml, onProgressChange);
     });
   }
 
-  function renderMemoryGame(container, categoryOrPool, onProgressChange) {
+  function renderMemoryGame(container, pool, filterHtml, onProgressChange) {
     clearMemoryTimer();
-    const pool = resolvePool(categoryOrPool);
     const chosen = buildUniquePairSource(pool, 6);
 
     if (!chosen.length) {
       container.innerHTML = `
+        ${filterHtml}
         <div class="card" style="text-align:center;">
           <h3 style="margin-bottom:6px;">🃏 카드 짝 맞추기 미니게임</h3>
           <p class="hint-text" style="margin-bottom:14px;">짝 맞추기 카드를 구성할 학습 데이터가 없습니다.</p>
@@ -728,8 +1110,9 @@ const QuizModule = (() => {
           </div>
         </div>
       `;
+      bindQuizFilterEvents(container, activeQuizCategory, onProgressChange);
       document.getElementById('restartMemBtn')?.addEventListener('click', () => {
-        renderMemoryGame(container, categoryOrPool, onProgressChange);
+        renderMemoryGame(container, pool, filterHtml, onProgressChange);
       });
       return;
     }
@@ -739,6 +1122,7 @@ const QuizModule = (() => {
     let matchedCount = 0;
 
     container.innerHTML = `
+      ${filterHtml}
       <div class="card" style="text-align:center;">
         <h3 style="margin-bottom:6px;">🃏 카드 짝 맞추기 미니게임</h3>
         <p class="hint-text" style="margin-bottom:14px;">
@@ -755,6 +1139,8 @@ const QuizModule = (() => {
         </div>
       </div>
     `;
+
+    bindQuizFilterEvents(container, activeQuizCategory, onProgressChange);
 
     const buttons = Array.from(container.querySelectorAll('.mem-card'));
     const progressEl = document.getElementById('memProgressText');
@@ -811,7 +1197,10 @@ const QuizModule = (() => {
     });
 
     document.getElementById('restartMemBtn')?.addEventListener('click', () => {
-      renderMemoryGame(container, categoryOrPool, onProgressChange);
+      const nextPool = resolvePool(activeQuizCategory);
+      const activeList = nextPool.length ? nextPool : pool;
+      const nextFilterHtml = buildQuizFilterBarHtml(activeQuizCategory, getBaseCategoryItems(activeQuizCategory), activeList);
+      renderMemoryGame(container, activeList, nextFilterHtml, onProgressChange);
     });
   }
 
