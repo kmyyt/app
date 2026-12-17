@@ -761,10 +761,8 @@
         { d: 'M 20 40 C 44 34, 74 36, 74 56 C 74 70, 56 76, 48 66 C 42 58, 56 48, 66 58 C 74 68, 66 82, 54 84', tip: '2획: 가로선과 누에 고리 곡선을 이어 씁니다.' }
       ],
       words: [
-        { emoji: '👟', jp: 'ぬぐ', romaji: 'nugu', meaning: '벗다 (신발·옷 등)' },
         { emoji: '🧸', jp: 'ぬいぐるみ', romaji: 'nuigurumi', meaning: '봉제 인형' },
-        { emoji: '🐶', jp: 'いぬ', romaji: 'inu', meaning: '개 / 강아지' },
-        { emoji: '🧵', jp: 'ぬう', romaji: 'nuu', meaning: '꿰매다 / 바느질하다' }
+        { emoji: '🐶', jp: 'いぬ', romaji: 'inu', meaning: '개 / 강아지' }
       ],
       examples: [
         { jp: 'りょかんの いりぐちで くつを ぬぎます。', romaji: 'ryokan no iriguchi de kutsu o nugimasu.', meaning: '료칸 입구에서 신발을 벗습니다.' },
@@ -1367,10 +1365,7 @@
       ],
       words: [
         { emoji: '🚶', jp: 'あるく', romaji: 'aruku', meaning: '걷다' },
-        { emoji: '🌙', jp: 'よる', romaji: 'yoru', meaning: '밤' },
-        { emoji: '📋', jp: 'るーる', romaji: 'ruuru', meaning: '규칙 / 룰' },
-        { emoji: '🗺️', jp: 'るーと', romaji: 'ruuto', meaning: '경로 / 루트' },
-        { emoji: '🏠', jp: 'るす', romaji: 'rusu', meaning: '부재중' }
+        { emoji: '🌙', jp: 'よる', romaji: 'yoru', meaning: '밤' }
       ],
       examples: [
         { jp: 'えきから ほてるまで あるきます。', romaji: 'eki kara hoteru made arukimasu.', meaning: '역에서 호텔까지 걸어갑니다.' },
@@ -1434,8 +1429,7 @@
         { emoji: '🏨', jp: 'ろびー', romaji: 'robii', meaning: '로비' },
         { emoji: '6️⃣', jp: 'ろく', romaji: 'roku', meaning: '육 (6)' },
         { emoji: '🏢', jp: 'ろうか', romaji: 'rouka', meaning: '복도' },
-        { emoji: '🛣️', jp: 'どうろ', romaji: 'douro', meaning: '도로' },
-        { emoji: '🔤', jp: 'ろーまじ', romaji: 'roomaji', meaning: '로마자' }
+        { emoji: '🛣️', jp: 'どうろ', romaji: 'douro', meaning: '도로' }
       ],
       examples: [
         { jp: 'ほてるの ろびーで まちます。', romaji: 'hoteru no robii de machimasu.', meaning: '호텔 로비에서 기다립니다.' },
