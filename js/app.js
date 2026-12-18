@@ -125,11 +125,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const quizTitle = document.getElementById('quizPanelTitle');
     if (quizTitle) quizTitle.textContent = `🎮 ${label} 퀴즈 및 미니게임`;
 
+    // [수정 1] 문법 탭 제목을 통합 허브 제목으로 고정
     const grammarTitle = document.getElementById('grammarPanelTitle');
     if (grammarTitle) {
-      grammarTitle.textContent = activeCategory === 'hiragana'
-        ? '📐 히라가나 발음 · 표기 규칙'
-        : `📐 ${label} 문법 학습`;
+      grammarTitle.textContent = '📐 일본어 문법 학습';
     }
 
     const writingTitle = document.getElementById('writingPanelTitle');
@@ -395,8 +394,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==================== 4. 영역별 문법 및 작문 탭 렌더링 ====================
+  // [수정 2] 문법 탭 전용 모듈(window.GrammarModule) 호출로 교체
   function renderGrammarTab() {
     updateAreaHeaders();
+
+    if (window.GrammarModule && typeof window.GrammarModule.render === 'function') {
+      window.GrammarModule.render('grammarContainer', activeCategory);
+      return;
+    }
+
+    // 폴백: GrammarModule이 로드되지 않았을 때 기존 방식으로 표시
     const el = document.getElementById('grammarContainer');
     if (!el) return;
     const lessons = getGrammarLessonsForCategory(activeCategory);
