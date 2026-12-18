@@ -1,4 +1,4 @@
-// 통합 콘텐츠 DB 허브: 히라가나·가타카나(기본+심화)·명사·い형용사·な형용사·어휘·문법·작문 및 한글 라벨 통합 제공
+// 통합 콘텐츠 DB 허브: 히라가나·가타카나(기본+심화)·명사·い형용사·な형용사·동사·어휘·문법·작문 및 한글 라벨 통합 제공
 (function (global) {
   const HIRAGANA_ROWS = ['あ행', 'か행', 'さ행', 'た행', 'な행', 'は행', 'ま행', 'や행', 'ら행', 'わ행'];
   const KATAKANA_ROWS = ['ア행', 'カ행', 'サ행', 'タ행', 'ナ행', 'ハ행', 'マ행', 'ヤ행', 'ラ행', 'ワ행'];
@@ -154,7 +154,22 @@
         };
       });
   }
-// 7. 동사 전용 DB (window.VERB_DATA) + VOCAB_DATA 내 verb 병합
+
+  const rawNaAdjData =
+    global.NA_ADJ_DATA || (typeof NA_ADJ_DATA !== 'undefined' ? NA_ADJ_DATA : []);
+  const dedicatedNaAdj = normalizeNaAdjItems(rawNaAdjData);
+  const dedicatedNaAdjIds = new Set(dedicatedNaAdj.map(a => a.id));
+
+  const extraVocabNaAdj = normalizeNaAdjItems(
+    rawVocabItems.filter(v => v && v.category === 'na_adj' && !dedicatedNaAdjIds.has(v.id))
+  );
+
+  const naAdjItems = [
+    ...dedicatedNaAdj,
+    ...extraVocabNaAdj
+  ];
+
+  // 7. 동사 전용 DB (window.VERB_DATA) + VOCAB_DATA 내 verb 병합
   function normalizeVerbItems(rawList) {
     return (Array.isArray(rawList) ? rawList : [])
       .filter(Boolean)
@@ -193,21 +208,17 @@
   const otherVocabItems = rawVocabItems.filter(
     v => v && v.category !== 'noun' && v.category !== 'i_adj' && v.category !== 'na_adj' && v.category !== 'verb'
   );
-  const rawNaAdjData =
-    global.NA_ADJ_DATA || (typeof NA_ADJ_DATA !== 'undefined' ? NA_ADJ_DATA : []);
-  const dedicatedNaAdj = normalizeNaAdjItems(rawNaAdjData);
-  const dedicatedNaAdjIds = new Set(dedicatedNaAdj.map(a => a.id));
 
-  const extraVocabNaAdj = normalizeNaAdjItems(
-    rawVocabItems.filter(v => v && v.category === 'na_adj' && !dedicatedNaAdjIds.has(v.id))
+  // 명사 상황 목록 복구
+  const baseNounSituations =
+    global.NOUN_SITUATIONS || (typeof NOUN_SITUATIONS !== 'undefined' ? NOUN_SITUATIONS : []);
+  const nounSituations = Array.from(
+    new Set([
+      ...baseNounSituations,
+      ...nounItems.flatMap(n => n.situation)
+    ])
   );
 
-  const naAdjItems = [
-    ...dedicatedNaAdj,
-    ...extraVocabNaAdj
-  ];
-
-  
   // 전체 통합 배열
   const items = [
     ...hiraganaBasicItems,
@@ -242,6 +253,7 @@
     nounItems,
     iAdjItems,
     naAdjItems,
+    verbItems,
     nounSituations,
     nounLevels,
     grammarLessons,
@@ -286,7 +298,7 @@
       return katakanaBasicItems.filter(item => item.row === row);
     },
 
-    // 명사 / 형용사 전용 조회 및 상황 × 난이도 조합 필터
+    // 명사 / 형용사 / 동사 전용 조회 및 상황 × 난이도 조합 필터
     getNouns() {
       return nounItems;
     },
@@ -295,6 +307,9 @@
     },
     getNaAdjectives() {
       return naAdjItems;
+    },
+    getVerbs() {
+      return verbItems;
     },
     getNounSituations() {
       return nounSituations;
