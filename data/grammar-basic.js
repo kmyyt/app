@@ -1,4 +1,398 @@
-// ==================== 6. 숫자 세기 · 조수사 · 날짜 · 시간 · 가족 ====================
+// 간단 문법 데이터 (총 20개)
+// 입문자가 바로 문장을 조립하는 핵심 뼈대 표현
+// 연동: js/grammar-data.js -> js/grammar.js
+window.GRAMMAR_BASIC = [
+  // ==================== 1. 명사 기본 문형 ====================
+  {
+    id: 'g_bs_desu',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: '명사 + です (~입니다)',
+    formula: '명사1 は 명사2 です',
+    summary: '명사 뒤에 です를 붙여 정중한 서술문("~입니다")을 만듭니다. 자기소개나 사물 설명의 가장 기본이 되는 문형입니다.',
+    compare: [
+      { label: '정중형', desc: 'がくせいです (학생입니다)' },
+      { label: '반말(보통형)', desc: 'がくせいだ (학생이다) — 친한 사이에 사용' }
+    ],
+    tip: '일본어 문장은 동사나 です가 항상 맨 뒤에 옵니다.',
+    examples: [
+      { jp: 'わたしは がくせいです。', romaji: 'watashi wa gakusei desu.', meaning: '저는 학생입니다.' },
+      { jp: 'こちらは わたしの ともだちです。', romaji: 'kochira wa watashi no tomodachi desu.', meaning: '이쪽은 제 친구입니다.' },
+      { jp: 'きょうは げつようびです。', romaji: 'kyou wa getsuyoubi desu.', meaning: '오늘은 월요일입니다.' }
+    ]
+  },
+  {
+    id: 'g_bs_ja_arimasen',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: '명사 + ではありません (~이/가 아닙니다)',
+    formula: '명사1 は 명사2 ではありません / じゃ ありません',
+    summary: '명사 서술문의 부정형입니다. ではありません은 격식 있는 표현, じゃ ありません은 일상 회화에서 더 자주 쓰는 표현입니다.',
+    compare: [
+      { label: '격식 있는 말투', desc: '〜ではありません (글쓰기·공식 자리)' },
+      { label: '회화 말투', desc: '〜じゃ ありません / 〜じゃないです (일상 대화)' }
+    ],
+    tip: '친근한 정중체로 말할 때는 "〜じゃないです"도 아주 많이 씁니다.',
+    examples: [
+      { jp: 'わたしは にほんじんでは ありません。', romaji: 'watashi wa nihonjin dewa arimasen.', meaning: '저는 일본인이 아닙니다.' },
+      { jp: 'これは わたしの かばんじゃ ありません。', romaji: 'kore wa watashi no kaban ja arimasen.', meaning: '이것은 제 가방이 아닙니다.' },
+      { jp: 'あしたは やすみじゃ ないです。', romaji: 'ashita wa yasumi ja nai desu.', meaning: '내일은 휴일이 아닙니다.' }
+    ]
+  },
+  {
+    id: 'g_bs_deshita',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun', 'na_adj'],
+    title: '명사 + でした (~이었습니다)',
+    formula: '과거: 명사 + でした  |  과거부정: 명사 + ではありませんでした',
+    summary: '명사나 な형용사의 과거("~이었다")와 과거부정("~이 아니었다")을 나타낼 때 씁니다.',
+    compare: [
+      { label: '현재 → 과거', desc: 'です → でした' },
+      { label: '현재부정 → 과거부정', desc: 'ではありません → ではありませんでした' }
+    ],
+    tip: 'い형용사 과거형에는 でした를 쓰지 않고 "〜かったです"를 씁니다.',
+    examples: [
+      { jp: 'きのうは あめでした。', romaji: 'kinou wa ame deshita.', meaning: '어제는 비가 왔습니다(비였습니다).' },
+      { jp: 'おとといは やすみでした。', romaji: 'ototoi wa yasumi deshita.', meaning: '그제는 휴일이었습니다.' },
+      { jp: 'きのうは ひまでは ありませんでした。', romaji: 'kinou wa hima dewa arimasen deshita.', meaning: '어제는 한가하지 않았습니다.' }
+    ]
+  },
+  {
+    id: 'g_bs_desuka',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun', 'i_adj', 'na_adj', 'verb'],
+    title: '~ですか (~입니까? / ~인가요?)',
+    formula: '문장 + か (끝을 살짝 올려 발음)',
+    summary: '문장 끝에 か를 붙이기만 하면 의문문이 됩니다. 일본어 공식 문장에서는 보통 물음표(?) 대신 마침표(。)를 씁니다.',
+    compare: [
+      { label: '네/아니오 질문', desc: 'がくせいですか (학생인가요?)' },
+      { label: '의문사 질문', desc: 'なんですか (무엇인가요?), だれですか (누구인가요?)' }
+    ],
+    tip: '반말 질문에서는 か를 빼고 문장 끝을 올리기만 합니다 (예: がくせい?).',
+    examples: [
+      { jp: 'おなまえは なんですか。', romaji: 'onamae wa nan desu ka.', meaning: '성함이 무엇인가요?' },
+      { jp: 'これは にほんの おかしですか。', romaji: 'kore wa nihon no okashi desu ka.', meaning: '이것은 일본 과자인가요?' },
+      { jp: 'あしたは やすみですか。', romaji: 'ashita wa yasumi desu ka.', meaning: '내일은 휴일인가요?' }
+    ]
+  },
+
+  // ==================== 2. 지시어 시리즈 ====================
+  {
+    id: 'g_bs_kore_sore_are',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: 'これ / それ / あれ / どれ (이것/그것/저것/어느 것)',
+    formula: 'これ / それ / あれ / どれ + は / が / を',
+    summary: '사물을 가리키는 지시대명사입니다. 말하는 사람과 듣는 사람의 거리에 따라 골라 씁니다.',
+    compare: [
+      { label: 'これ (이것)', desc: '말하는 사람에게 가까운 것' },
+      { label: 'それ (그것)', desc: '듣는 사람에게 가까운 것' },
+      { label: 'あれ (저것)', desc: '둘 다에게서 먼 것 (どれ = 어느 것?)' }
+    ],
+    tip: '사람을 가리킬 때는 쓰지 않으며, 사물에만 사용합니다.',
+    examples: [
+      { jp: 'これは わたしの スマホです。', romaji: 'kore wa watashi no sumaho desu.', meaning: '이것은 제 스마트폰입니다.' },
+      { jp: 'それは なんですか。', romaji: 'sore wa nan desu ka.', meaning: '그것은 무엇인가요?' },
+      { jp: 'あなたの かばんは どれですか。', romaji: 'anata no kaban wa dore desu ka.', meaning: '당신의 가방은 어느 것인가요?' }
+    ]
+  },
+  {
+    id: 'g_bs_kono_sono_ano',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: 'この / その / あの / どの + 명사 (이/그/저/어느)',
+    formula: 'この / その / あの / どの + 명사',
+    summary: 'これ/それ/あれ와 달리 혼자 쓸 수 없고, 항상 뒤에 명사를 붙여 "이 책", "그 가게"처럼 꾸며 줍니다.',
+    compare: [
+      { label: 'これ vs この', desc: 'これは ほん(이것은 책) / この ほん(이 책)' },
+      { label: '주의점', desc: 'この は~ 처럼 바로 뒤에 조사를 붙일 수 없음' }
+    ],
+    tip: '식당이나 가게에서 "この メニュー(이 메뉴)", "あの せき(저 자리)"처럼 자주 씁니다.',
+    examples: [
+      { jp: 'この コーヒーは おいしいです。', romaji: 'kono koohii wa oishii desu.', meaning: '이 커피는 맛있습니다.' },
+      { jp: 'その ほんは だれの ですか。', romaji: 'sono hon wa dare no desu ka.', meaning: '그 책은 누구의 것인가요?' },
+      { jp: 'あの ひとを しって いますか。', romaji: 'ano hito o shitte imasu ka.', meaning: '저 사람을 알고 있나요?' }
+    ]
+  },
+  {
+    id: 'g_bs_koko_soko_asoko',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: 'ここ / そこ / あそこ / どこ (여기/거기/저기/어디)',
+    formula: '장소 + は + ここ / そこ / あそこ / どこ です',
+    summary: '장소나 위치를 가리키는 지시어입니다. 길을 묻거나 화장실·역 위치를 물어볼 때 필수입니다.',
+    compare: [
+      { label: 'ここ / そこ / あそこ', desc: '여기(내 근처) / 거기(상대 근처) / 저기(먼 곳)' },
+      { label: 'どこ', desc: '어디 (의문사)' }
+    ],
+    tip: '화장실·역·출구 위치를 물어볼 때 "〜は どこですか" 하나면 충분합니다.',
+    examples: [
+      { jp: 'トイレは どこですか。', romaji: 'toire wa doko desu ka.', meaning: '화장실은 어디인가요?' },
+      { jp: 'ここは しずかな カフェです。', romaji: 'koko wa shizukana kafe desu.', meaning: '여기는 조용한 카페입니다.' },
+      { jp: 'えきは あそこです。', romaji: 'eki wa asoko desu.', meaning: '역은 저기입니다.' }
+    ]
+  },
+  {
+    id: 'g_bs_kochira',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: 'こちら / そちら / あちら / どちら (이쪽/그쪽/저쪽/어느 쪽)',
+    formula: 'こちら / そちら / あちら / どちら + です',
+    summary: '방향이나 위치를 가리키는 말이지만, 여기(ここ)·이것(これ)보다 훨씬 정중한 표현입니다. 사람을 소개하거나 출신을 물을 때도 씁니다.',
+    compare: [
+      { label: '방향·장소', desc: 'でぐちは あちらです (출구는 저쪽입니다)' },
+      { label: '정중한 질문', desc: 'ごしゅっしんは どちらですか (고향이 어디세요?)' }
+    ],
+    tip: '가게 직원이 "こちらへ どうぞ(이쪽으로 오세요)"라고 안내할 때 자주 듣습니다.',
+    examples: [
+      { jp: 'こちらへ どうぞ。', romaji: 'kochira e douzo.', meaning: '이쪽으로 오세요.' },
+      { jp: 'レジは あちらに あります。', romaji: 'reji wa achira ni arimasu.', meaning: '계산대는 저쪽에 있습니다.' },
+      { jp: 'おみやげは どちらに しますか。', romaji: 'omiyage wa dochira ni shimasu ka.', meaning: '선물은 어느 쪽으로 하시겠어요?' }
+    ]
+  },
+
+  // ==================== 3. 존재·위치 표현 ====================
+  {
+    id: 'g_bs_arimasu',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun', 'verb'],
+    title: '~が あります (있다 — 사물·식물)',
+    formula: '장소 に 사물 が あります  |  부정: ありません',
+    summary: '움직이지 않는 사물, 건물, 식물, 시간, 약속 등이 "있다"고 말할 때 씁니다.',
+    compare: [
+      { label: '긍정 / 부정', desc: 'あります (있습니다) / ありません (없습니다)' },
+      { label: '조사 포인트', desc: '장소 뒤에는 に, 있는 대상 뒤에는 が를 씀' }
+    ],
+    tip: '"じかんが あります(시간이 있습니다)", "おかねが ありません(돈이 없습니다)"처럼 추상 명사에도 씁니다.',
+    examples: [
+      { jp: 'えきの まえに コンビニが あります。', romaji: 'eki no mae ni konbini ga arimasu.', meaning: '역 앞에 편의점이 있습니다.' },
+      { jp: 'かばんの なかに かぎが あります。', romaji: 'kaban no naka ni kagi ga arimasu.', meaning: '가방 안에 열쇠가 있습니다.' },
+      { jp: 'きょうは やくそくが ありません。', romaji: 'kyou wa yakusoku ga arimasen.', meaning: '오늘은 약속이 없습니다.' }
+    ]
+  },
+  {
+    id: 'g_bs_imasu',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun', 'verb'],
+    title: '~が います (있다 — 사람·동물)',
+    formula: '장소 に 사람/동물 が います  |  부정: いません',
+    summary: '스스로 움직일 수 있는 사람이나 동물, 곤충 등이 "있다"고 말할 때 씁니다.',
+    compare: [
+      { label: 'あります vs います', desc: '사물·식물 → あります / 사람·동물 → います' },
+      { label: '긍정 / 부정', desc: 'います (있습니다) / いません (없습니다)' }
+    ],
+    tip: '가족 수를 말할 때도 "あにが いちにん います(형이 한 명 있습니다)"처럼 います를 씁니다.',
+    examples: [
+      { jp: 'へやに ねこが います。', romaji: 'heya ni neko ga imasu.', meaning: '방에 고양이가 있습니다.' },
+      { jp: 'きょうしつに せんせいが います。', romaji: 'kyoushitsu ni sensei ga imasu.', meaning: '교실에 선생님이 있습니다.' },
+      { jp: 'いえに だれも いません。', romaji: 'ie ni daremo imasen.', meaning: '집에 아무도 없습니다.' }
+    ]
+  },
+  {
+    id: 'g_bs_position',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: '위치 표현 (うえ / した / なか / となり / まえ / うしろ)',
+    formula: '명사 の 위치명사 に あります / います',
+    summary: '위(うえ), 아래(した), 안(なか), 옆(となり), 앞(まえ), 뒤(うしろ)를 명사 뒤에 の로 연결해 위치를 자세히 설명합니다.',
+    compare: [
+      { label: '위 / 아래 / 안', desc: 'うえ(위), した(아래), なか(안), そと(밖)' },
+      { label: '앞 / 뒤 / 옆', desc: 'まえ(앞), うしろ(뒤), となり(바로 옆), ちかく(근처)' }
+    ],
+    tip: 'となり는 같은 종류가 바로 붙어 있는 옆(예: 편의점 옆 카페), ちかく는 근처를 뜻합니다.',
+    examples: [
+      { jp: 'つくえの うえに ほんが あります。', romaji: 'tsukue no ue ni hon ga arimasu.', meaning: '책상 위에 책이 있습니다.' },
+      { jp: 'いすの したに ねこが います。', romaji: 'isu no shita ni neko ga imasu.', meaning: '의자 아래에 고양이가 있습니다.' },
+      { jp: 'ホテルの となりに コンビニが あります。', romaji: 'hoteru no tonari ni konbini ga arimasu.', meaning: '호텔 옆에 편의점이 있습니다.' }
+    ]
+  },
+
+  // ==================== 4. 형용사 기본 문형 ====================
+  {
+    id: 'g_bs_i_adj_polite',
+    category: 'grammar',
+    group: 'basic',
+    related: ['i_adj'],
+    title: 'い형용사 정중형 (~いです / ~くないです)',
+    formula: '긍정: ~いです  |  부정: い → くないです  |  과거: い → かったです',
+    summary: 'い로 끝나는 형용사의 기본 활용입니다. 긍정형은 뒤에 です만 붙이고, 부정형은 마지막 い를 く로 바꾼 뒤 ないです를 붙입니다.',
+    compare: [
+      { label: '현재 부정', desc: 'あつい → あつくないです (덥지 않습니다)' },
+      { label: '예외 단어', desc: 'いい(좋다) → よくないです(좋지 않다) / よかったです(좋았다)' }
+    ],
+    tip: 'おいしくないです 대신 おいしく ありません도 쓸 수 있지만 회화에서는 ~くないです가 더 흔합니다.',
+    examples: [
+      { jp: 'この ラーメンは おいしいです。', romaji: 'kono raamen wa oishii desu.', meaning: '이 라멘은 맛있습니다.' },
+      { jp: 'きょうは さむくないです。', romaji: 'kyou wa samukunai desu.', meaning: '오늘은 춥지 않습니다.' },
+      { jp: 'きのうの えいがは おもしろかったです。', romaji: 'kinou no eiga wa omoshirokatta desu.', meaning: '어제 영화는 재미있었습니다.' }
+    ]
+  },
+  {
+    id: 'g_bs_na_adj_polite',
+    category: 'grammar',
+    group: 'basic',
+    related: ['na_adj'],
+    title: 'な형용사 정중형 (~です / ~ではありません)',
+    formula: '긍정: ~です  |  부정: ~ではありません / ~じゃ ないです',
+    summary: 'な형용사는 문장 끝에서 명사와 똑같이 변화합니다. です, ではありません, でした를 그대로 붙이면 됩니다.',
+    compare: [
+      { label: '예외 주의', desc: 'きれい(예쁘다), ゆうめい(유명하다)는 い로 끝나지만 な형용사!' },
+      { label: '과거형', desc: 'しずかでした (조용했습니다)' }
+    ],
+    tip: '부정형을 きれいじゃないです처럼 말하면 자연스러운 일상 회화가 됩니다.',
+    examples: [
+      { jp: 'この まちは しずかです。', romaji: 'kono machi wa shizuka desu.', meaning: '이 동네는 조용합니다.' },
+      { jp: 'かれは あまり ひまじゃ ないです。', romaji: 'kare wa amari hima ja nai desu.', meaning: '그는 별로 한가하지 않습니다.' },
+      { jp: 'りょこうは とても きれいでした。', romaji: 'ryokou wa totemo kirei deshita.', meaning: '여행지는 매우 깨끗하고 예뻤습니다.' }
+    ]
+  },
+  {
+    id: 'g_bs_adj_noun',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun', 'i_adj', 'na_adj'],
+    title: '형용사로 명사 꾸미기 (~い + 명사 / ~な + 명사)',
+    formula: 'い형용사 + 명사  |  な형용사 + な + 명사',
+    summary: '형용사가 명사 앞에 와서 꾸며 줄 때, い형용사는 그대로 붙이고 な형용사는 반드시 가운데 な를 넣습니다.',
+    compare: [
+      { label: 'い형용사', desc: 'あかい りんご (빨간 사과), おおきい かばん (큰 가방)' },
+      { label: 'な형용사', desc: 'しずかな まち (조용한 동네), きれいな へや (깨끗한 방)' }
+    ],
+    tip: 'な형용사라는 이름 자체가 명사를 꾸밀 때 な가 붙기 때문에 붙은 이름입니다.',
+    examples: [
+      { jp: 'つめたい みずを のみたいです。', romaji: 'tsumetai mizu o nomitai desu.', meaning: '차가운 물을 마시고 싶습니다.' },
+      { jp: 'ここは ゆうめいな おみせです。', romaji: 'koko wa yuumeina omise desu.', meaning: '여기는 유명한 가게입니다.' },
+      { jp: 'やさしい ひとに あいました。', romaji: 'yasashii hito ni aimashita.', meaning: '상냥한 사람을 만났습니다.' }
+    ]
+  },
+
+  // ==================== 5. 실전 기초 표현 ====================
+  {
+    id: 'g_bs_kudasai',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: '명사 + を ください (~주세요)',
+    formula: '명사 + を ください',
+    summary: '식당이나 가게에서 물건이나 음식을 주문할 때 가장 먼저 쓰는 필수 표현입니다.',
+    compare: [
+      { label: '수량 붙이기', desc: 'ビールを ひとつ ください (맥주 하나 주세요)' },
+      { label: '보여 달라 할 때', desc: 'メニューを ください (메뉴판 주세요)' }
+    ],
+    tip: '앞에 "すみません(실례합니다)"을 붙이면 더 자연스럽습니다.',
+    examples: [
+      { jp: 'すみません、おみずを ください。', romaji: 'sumimasen, omizu o kudasai.', meaning: '실례합니다, 물 좀 주세요.' },
+      { jp: 'これと それを ください。', romaji: 'kore to sore o kudasai.', meaning: '이것과 그것을 주세요.' },
+      { jp: 'レシートを ください。', romaji: 'reshiito o kudasai.', meaning: '영수증 주세요.' }
+    ]
+  },
+  {
+    id: 'g_bs_onegaishimasu',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: '명사 + を おねがいします (~부탁드립니다)',
+    formula: '명사 + を おねがいします',
+    summary: 'ください보다 한결 정중한 표현으로, 물건 주문뿐 아니라 계산·예약·도움을 부탁할 때 폭넓게 씁니다.',
+    compare: [
+      { label: '주문할 때', desc: 'コーヒーを おねがいします (커피 부탁드립니다)' },
+      { label: '서비스 요청', desc: 'おかいけいを おねがいします (계산 부탁드립니다)' }
+    ],
+    tip: '조사 を를 생략하고 "おかいけい おねがいします"처럼 말해도 자연스럽습니다.',
+    examples: [
+      { jp: 'おかいけいを おねがいします。', romaji: 'okaikei o onegaishimasu.', meaning: '계산 부탁드립니다.' },
+      { jp: 'なまビールを ふたつ おねがいします。', romaji: 'namabiiru o futatsu onegaishimasu.', meaning: '생맥주 두 잔 부탁드립니다.' },
+      { jp: 'きんえんせきを おねがいします。', romaji: 'kinenseki o onegaishimasu.', meaning: '금연석으로 부탁드립니다.' }
+    ]
+  },
+  {
+    id: 'g_bs_nan_dare_doko_no',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: 'なんの / だれの / どこの (무슨 / 누구의 / 어느 나라·곳의)',
+    formula: 'なんの / だれの / どこの + 명사',
+    summary: '의문사에 の를 붙여 명사의 종류·소유자·출신/브랜드를 구체적으로 물어보는 표현입니다.',
+    compare: [
+      { label: 'なんの (무슨)', desc: 'なんの ほん (무슨 책 / 어떤 내용의 책)' },
+      { label: 'だれの / どこの', desc: 'だれの かばん (누구 가방) / どこの くに (어느 나라)' }
+    ],
+    tip: '"何"는 뒤에 の, です 등이 오면 なに가 아니라 なん으로 읽습니다.',
+    examples: [
+      { jp: 'これは だれの かばんですか。', romaji: 'kore wa dare no kaban desu ka.', meaning: '이것은 누구의 가방인가요?' },
+      { jp: 'それは なんの ほんですか。', romaji: 'sore wa nan no hon desu ka.', meaning: '그것은 무슨 책인가요?' },
+      { jp: 'その コーヒーは どこの コーヒーですか。', romaji: 'sono koohii wa doko no koohii desu ka.', meaning: '그 커피는 어디(나라·가게) 커피인가요?' }
+    ]
+  },
+  {
+    id: 'g_bs_time_day',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: '시간·요일 묻기 (なんじですか / なんようびですか)',
+    formula: 'いま なんじですか  |  きょうは なんようびですか',
+    summary: '현재 시각과 요일을 묻고 답하는 가장 기초적인 생활 문형입니다.',
+    compare: [
+      { label: '시간', desc: 'いま なんじですか (지금 몇 시인가요?) → さんじです (3시입니다)' },
+      { label: '요일', desc: 'なんようびですか (무슨 요일인가요?) → きんようびです (금요일입니다)' }
+    ],
+    tip: '午前(ごぜん)은 오전, 午後(ごご)는 오후, 半(はん)은 30분을 뜻합니다.',
+    examples: [
+      { jp: 'すみません、いま なんじですか。', romaji: 'sumimasen, ima nanji desu ka.', meaning: '실례합니다, 지금 몇 시인가요?' },
+      { jp: 'いま ごご さんじはんです。', romaji: 'ima gogo sanji han desu.', meaning: '지금 오후 3시 반입니다.' },
+      { jp: 'きょうは なんようびですか。', romaji: 'kyou wa nanyoubi desu ka.', meaning: '오늘은 무슨 요일인가요?' }
+    ]
+  },
+  {
+    id: 'g_bs_ikura_nansai',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun'],
+    title: '가격·나이 묻기 (いくらですか / なんさいですか)',
+    formula: '대상 は いくらですか  |  おいくつですか / なんさいですか',
+    summary: '쇼핑할 때 가격을 묻는 いくらですか와 나이를 묻는 なんさいですか(정중: おいくつですか)입니다.',
+    compare: [
+      { label: '가격', desc: 'いくらですか (얼마인가요?) → せんえんです (1,000엔입니다)' },
+      { label: '나이', desc: 'なんさいですか (몇 살인가요?) / おいくつですか (연세가 어떻게 되시나요?)' }
+    ],
+    tip: '어른이나 처음 보는 사람에게 나이를 물을 때는 おいくつですか가 더 예의 바릅니다.',
+    examples: [
+      { jp: 'これは いくらですか。', romaji: 'kore wa ikura desu ka.', meaning: '이것은 얼마인가요?' },
+      { jp: 'ぜんぶで にせんえんです。', romaji: 'zenbu de nisenen desu.', meaning: '전부 해서 2,000엔입니다.' },
+      { jp: 'おいくつですか。 — にじゅうごさいです。', romaji: 'oikutsu desu ka. — nijuugosai desu.', meaning: '몇 살이신가요? — 25살입니다.' }
+    ]
+  },
+  {
+    id: 'g_bs_sou_chigaimasu',
+    category: 'grammar',
+    group: 'basic',
+    related: ['noun', 'verb'],
+    title: '맞장구·확인 답하기 (そうです / ちがいます)',
+    formula: 'はい、そうです  |  いいえ、ちがいます / そうじゃ ありません',
+    summary: '상대의 질문이 맞으면 "そうです(맞습니다)", 틀리면 "ちがいます(아닙니다)"로 짧고 명확하게 답하는 표현입니다.',
+    compare: [
+      { label: '맞을 때', desc: 'はい、そうです (네, 그렇습니다)' },
+      { label: '아닐 때', desc: 'いいえ、ちがいます (아니요, 다릅니다/아닙니다)' }
+    ],
+    tip: '질문 속 단어를 반복하지 않고 そうです / ちがいます만 써도 아주 자연스럽습니다.',
+    examples: [
+      { jp: 'かんこくじんですか。 — はい、そうです。', romaji: 'kankokujin desu ka. — hai, sou desu.', meaning: '한국인이신가요? — 네, 맞습니다.' },
+      { jp: 'がくせいですか。 — いいえ、ちがいます。', romaji: 'gakusei desu ka. — iie, chigaimasu.', meaning: '학생이신가요? — 아니요, 아닙니다.' },
+      { jp: 'あ、そうですか。わかりました。', romaji: 'a, sou desu ka. wakarimashita.', meaning: '아, 그렇군요. 알겠습니다.' }
+    ]
+  },
+  // ==================== 6. 숫자 세기 · 조수사 · 날짜 · 시간 · 가족 ====================
   {
     id: 'g_bs_num_basic',
     category: 'grammar',
@@ -172,3 +566,5 @@
       { jp: 'あねが ひとり、おとうとが ひとり います。', romaji: 'ane ga hitori, otouto ga hitori imasu.', meaning: '누나(언니)가 한 명, 남동생이 한 명 있습니다.' }
     ]
   }
+];
+
