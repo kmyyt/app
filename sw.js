@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jp-study-pwa-v14';
+const CACHE_NAME = 'jp-study-pwa-v15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
