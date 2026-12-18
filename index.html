@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>입문부터 기초 작문까지: 인터랙티브 일본어 학습기</title>
+  <title>입문부터 기초 작문까지: 일본어 학습기</title>
   <meta name="theme-color" content="#3b6ef6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -187,13 +187,13 @@
           <div id="quizContainer" class="quiz-container"></div>
         </section>
 
-        <!-- 4. 문법 -->
+        <!-- 4. 문법 (전용 모듈: 조사 / 간단 / 초급 / 중급) -->
         <section id="tab-grammar" class="tab-panel">
           <div class="panel-header">
-            <h2 id="grammarPanelTitle">📐 히라가나 문법 · 발음 규칙</h2>
-            <p id="grammarPanelSubtitle">선택한 학습 영역에 맞는 핵심 규칙과 문형을 익힙니다.</p>
+            <h2 id="grammarPanelTitle">📐 일본어 문법 학습</h2>
+            <p id="grammarPanelSubtitle">조사 · 간단 문법 · 초급 문법 · 중급 문법을 단계별로 익힙니다.</p>
           </div>
-          <div id="grammarContainer" class="roadmap-grid"></div>
+          <div id="grammarContainer" class="grammar-hub-container"></div>
         </section>
 
         <!-- 5. 작문 -->
@@ -277,10 +277,9 @@
 <script src="data/noun-part5.js"></script>
 <script src="data/i-adj-basic100.js"></script>
 <script src="data/na-adj-basic150.js"></script>
-<script src="data/verb-basic150.js"></script>  
 <script src="data/vocab.js"></script>
 <script src="data/grammar.js"></script>
-<script src="data/strokes.js"></script>        <!-- 분리 1: 획순 SVG 데이터 -->
+<script src="data/strokes.js"></script>
 
 <!-- 2. 사용자 DB 및 통합 데이터 허브 로드 -->
 <script src="js/db.js"></script>
@@ -288,11 +287,19 @@
 <script src="js/listFilter.js"></script>
 
 <!-- 3. 학습 모듈 (하위 뷰 먼저 로드 후 메인 study.js 로드) -->
-<script src="js/study-kana.js"></script>     <!-- 분리 2: 히라가나·가타카나 뷰 -->
-<script src="js/study-vocab.js"></script>    <!-- 분리 3: 명사·형용사·동사 조합 필터 뷰 -->
-<script src="js/study.js"></script>          <!-- 메인 허브: 플래시카드·상세모달·획순제어 -->
+<script src="js/study-kana.js"></script>
+<script src="js/study-vocab.js"></script>
+<script src="js/study.js"></script>
 
-<!-- 4. 퀴즈 및 앱 컨트롤러 로드 -->
+<!-- 4. 문법 전용 데이터 및 모듈 (조사 / 간단 / 초급 / 중급) -->
+<script src="data/grammar-particles.js"></script>
+<script src="data/grammar-basic.js"></script>
+<script src="data/grammar-beginner.js"></script>
+<script src="data/grammar-intermediate.js"></script>
+<script src="js/grammar-data.js"></script>
+<script src="js/grammar.js"></script>
+
+<!-- 5. 퀴즈 및 앱 컨트롤러 로드 -->
 <script src="js/quiz.js"></script>
 <script src="js/app.js"></script>
 
@@ -307,4 +314,4 @@
     }
   </script>
 </body>
-</html>[cite: 11]
+</html>
