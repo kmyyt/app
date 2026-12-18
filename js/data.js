@@ -154,7 +154,45 @@
         };
       });
   }
+// 7. 동사 전용 DB (window.VERB_DATA) + VOCAB_DATA 내 verb 병합
+  function normalizeVerbItems(rawList) {
+    return (Array.isArray(rawList) ? rawList : [])
+      .filter(Boolean)
+      .map(item => {
+        const lvl = Number(item.level) >= 1 && Number(item.level) <= 5 ? Number(item.level) : 1;
+        const situations = Array.isArray(item.situation)
+          ? item.situation.filter(Boolean)
+          : (item.situation ? [String(item.situation)] : ['일상대화']);
 
+        return {
+          ...item,
+          category: 'verb',
+          situation: situations,
+          row: item.row || situations[0] || '일상대화',
+          level: lvl,
+          examples: Array.isArray(item.examples) ? item.examples : []
+        };
+      });
+  }
+
+  const rawVerbData =
+    global.VERB_DATA || (typeof VERB_DATA !== 'undefined' ? VERB_DATA : []);
+  const dedicatedVerbs = normalizeVerbItems(rawVerbData);
+  const dedicatedVerbIds = new Set(dedicatedVerbs.map(v => v.id));
+
+  const extraVocabVerbs = normalizeVerbItems(
+    rawVocabItems.filter(v => v && v.category === 'verb' && !dedicatedVerbIds.has(v.id))
+  );
+
+  const verbItems = [
+    ...dedicatedVerbs,
+    ...extraVocabVerbs
+  ];
+
+  // 8. 그 외 품사
+  const otherVocabItems = rawVocabItems.filter(
+    v => v && v.category !== 'noun' && v.category !== 'i_adj' && v.category !== 'na_adj' && v.category !== 'verb'
+  );
   const rawNaAdjData =
     global.NA_ADJ_DATA || (typeof NA_ADJ_DATA !== 'undefined' ? NA_ADJ_DATA : []);
   const dedicatedNaAdj = normalizeNaAdjItems(rawNaAdjData);
@@ -169,20 +207,7 @@
     ...extraVocabNaAdj
   ];
 
-  // 7. 그 외 품사(verb 등)
-  const otherVocabItems = rawVocabItems.filter(
-    v => v && v.category !== 'noun' && v.category !== 'i_adj' && v.category !== 'na_adj'
-  );
-
-  const baseNounSituations =
-    global.NOUN_SITUATIONS || (typeof NOUN_SITUATIONS !== 'undefined' ? NOUN_SITUATIONS : []);
-  const nounSituations = Array.from(
-    new Set([
-      ...baseNounSituations,
-      ...nounItems.flatMap(n => n.situation)
-    ])
-  );
-
+  
   // 전체 통합 배열
   const items = [
     ...hiraganaBasicItems,
@@ -191,6 +216,7 @@
     ...nounItems,
     ...iAdjItems,
     ...naAdjItems,
+    ...verbItems,
     ...otherVocabItems
   ];
 
